@@ -1,0 +1,166 @@
+{
+  "_meta": {
+    "note": {
+      "en": "Colours follow the KSSM table. In a real laboratory methyl orange already looks yellow at pH 7, because it changes between pH 3.1 and 4.4.",
+      "ms": "Warna mengikut jadual KSSM. Dalam makmal sebenar, metil jingga sudah kelihatan kuning pada pH 7 kerana ia bertukar warna antara pH 3.1 hingga 4.4."
+    }
+  },
+  "indicators": [
+    {
+      "id": "litmus",
+      "name": {
+        "en": "Litmus solution",
+        "ms": "Larutan litmus"
+      },
+      "bands": [
+        {
+          "below": 6.5,
+          "color": "#e0393e",
+          "label": {
+            "en": "red",
+            "ms": "merah"
+          }
+        },
+        {
+          "below": 7.5,
+          "color": "#8f4fb5",
+          "label": {
+            "en": "purple",
+            "ms": "ungu"
+          }
+        },
+        {
+          "below": 99,
+          "color": "#2f63d8",
+          "label": {
+            "en": "blue",
+            "ms": "biru"
+          }
+        }
+      ]
+    },
+    {
+      "id": "phenolphthalein",
+      "name": {
+        "en": "Phenolphthalein",
+        "ms": "Fenolftalein"
+      },
+      "bands": [
+        {
+          "below": 8.3,
+          "color": "#f4f7f6",
+          "label": {
+            "en": "colourless",
+            "ms": "tidak berwarna"
+          }
+        },
+        {
+          "below": 99,
+          "color": "#f0368f",
+          "label": {
+            "en": "pink",
+            "ms": "merah jambu"
+          }
+        }
+      ]
+    },
+    {
+      "id": "methyl_orange",
+      "name": {
+        "en": "Methyl orange",
+        "ms": "Metil jingga"
+      },
+      "bands": [
+        {
+          "below": 6.5,
+          "color": "#e2402f",
+          "label": {
+            "en": "red",
+            "ms": "merah"
+          }
+        },
+        {
+          "below": 7.5,
+          "color": "#f58a1f",
+          "label": {
+            "en": "orange",
+            "ms": "jingga"
+          }
+        },
+        {
+          "below": 99,
+          "color": "#f7d22d",
+          "label": {
+            "en": "yellow",
+            "ms": "kuning"
+          }
+        }
+      ]
+    },
+    {
+      "id": "universal",
+      "name": {
+        "en": "Universal indicator",
+        "ms": "Penunjuk universal"
+      },
+      "bands": [
+        {
+          "below": 2.5,
+          "color": "#d9282b",
+          "label": {
+            "en": "red",
+            "ms": "merah"
+          }
+        },
+        {
+          "below": 4.5,
+          "color": "#ef7b22",
+          "label": {
+            "en": "orange",
+            "ms": "jingga"
+          }
+        },
+        {
+          "below": 6.5,
+          "color": "#f3cf2c",
+          "label": {
+            "en": "yellow",
+            "ms": "kuning"
+          }
+        },
+        {
+          "below": 7.5,
+          "color": "#45ad48",
+          "label": {
+            "en": "green",
+            "ms": "hijau"
+          }
+        },
+        {
+          "below": 9.5,
+          "color": "#1f9c96",
+          "label": {
+            "en": "greenish-blue",
+            "ms": "biru kehijauan"
+          }
+        },
+        {
+          "below": 11.5,
+          "color": "#2c62c9",
+          "label": {
+            "en": "blue",
+            "ms": "biru"
+          }
+        },
+        {
+          "below": 99,
+          "color": "#6b35a6",
+          "label": {
+            "en": "purple",
+            "ms": "ungu"
+          }
+        }
+      ]
+    }
+  ]
+}

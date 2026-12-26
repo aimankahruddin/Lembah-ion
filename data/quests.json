@@ -1,0 +1,468 @@
+{
+  "_meta": {
+    "use": "on = bus event, where = fields that must match, count + distinct = how many different values are needed, at = place name in layout.js or [x, z]"
+  },
+  "quests": [
+    {
+      "id": "q1",
+      "subtopic": "6.1",
+      "zone": "z1",
+      "title": {
+        "en": "The valley where acid does nothing",
+        "ms": "Lembah tempat asid tidak berfungsi"
+      },
+      "steps": [
+        {
+          "on": "dry_hit",
+          "text": {
+            "en": "Switch to Vitra (2) and attack the Litmus Totem with dry HCl",
+            "ms": "Tukar kepada Vitra (2) dan serang Totem Litmus dengan HCl kering"
+          },
+          "where": {
+            "target": "totem"
+          },
+          "at": "totem"
+        },
+        {
+          "on": "totem",
+          "text": {
+            "en": "Switch to Tirta (1) and press E at the totem to add water",
+            "ms": "Tukar kepada Tirta (1) dan tekan E pada totem untuk menambah air"
+          },
+          "where": {
+            "result": "acid"
+          },
+          "at": "totem"
+        },
+        {
+          "on": "totem",
+          "text": {
+            "en": "Turn the totem blue with Mei Lye (3)",
+            "ms": "Tukarkan totem menjadi biru dengan Mei Lye (3)"
+          },
+          "where": {
+            "result": "alkali"
+          },
+          "at": "totem"
+        },
+        {
+          "on": "defeat",
+          "text": {
+            "en": "Wet a Dry Acid Slime, then defeat it",
+            "ms": "Basahkan Lendir Asid Kering, kemudian kalahkannya"
+          },
+          "where": {
+            "kind": "drySlime"
+          },
+          "at": [
+            -13,
+            104
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "subtopic": "6.2",
+      "zone": "z1",
+      "title": {
+        "en": "Read the pH Basin",
+        "ms": "Baca Lembangan pH"
+      },
+      "steps": [
+        {
+          "on": "indicator_read",
+          "text": {
+            "en": "Read the indicators on all three soils",
+            "ms": "Baca penunjuk pada ketiga-tiga tanah"
+          },
+          "where": {
+            "ok": true
+          },
+          "count": 3,
+          "distinct": "patch",
+          "at": [
+            -38,
+            82
+          ]
+        },
+        {
+          "on": "calc",
+          "text": {
+            "en": "Solve 3 calculations at the pH Tablet",
+            "ms": "Selesaikan 3 pengiraan di Prasasti pH"
+          },
+          "where": {
+            "station": "shrine",
+            "ok": true
+          },
+          "count": 3,
+          "distinct": "n",
+          "at": "shrine"
+        }
+      ]
+    },
+    {
+      "id": "q3",
+      "subtopic": "6.3",
+      "zone": "z1",
+      "title": {
+        "en": "The Ion Lanterns",
+        "ms": "Tanglung Ion"
+      },
+      "steps": [
+        {
+          "on": "lantern",
+          "text": {
+            "en": "Light each lantern with the acid that gives the H+ ions it asks for",
+            "ms": "Nyalakan setiap tanglung dengan asid yang memberi ion H+ yang diminta"
+          },
+          "count": 3,
+          "distinct": "index",
+          "at": "lanterns"
+        }
+      ]
+    },
+    {
+      "id": "q4",
+      "subtopic": "6.4",
+      "zone": "z1",
+      "title": {
+        "en": "Five core reactions",
+        "ms": "Lima tindak balas utama"
+      },
+      "steps": [
+        {
+          "on": "reaction",
+          "text": {
+            "en": "Neutralise an acid aura with an alkali",
+            "ms": "Neutralkan aura asid dengan alkali"
+          },
+          "where": {
+            "family": "neutralisation"
+          },
+          "at": [
+            -13,
+            104
+          ]
+        },
+        {
+          "on": "reaction",
+          "text": {
+            "en": "Pop hydrogen from a Metal Beetle with acid",
+            "ms": "Letupkan hidrogen daripada Kumbang Logam dengan asid"
+          },
+          "where": {
+            "family": "acid_metal",
+            "no_reaction": false
+          },
+          "at": [
+            48,
+            56
+          ]
+        },
+        {
+          "on": "reaction",
+          "text": {
+            "en": "Break a Carbonate Golem shield with acid",
+            "ms": "Pecahkan perisai Golem Karbonat dengan asid"
+          },
+          "where": {
+            "family": "acid_carbonate"
+          },
+          "at": [
+            -52,
+            58
+          ]
+        },
+        {
+          "on": "reaction",
+          "text": {
+            "en": "Snare an Ion Slime with an alkali precipitate",
+            "ms": "Perangkap Lendir Ion dengan mendakan alkali"
+          },
+          "where": {
+            "family": "alkali_metal_ion"
+          },
+          "at": [
+            -30,
+            104
+          ]
+        },
+        {
+          "on": "reaction",
+          "text": {
+            "en": "Release NH3 from an Ammonium Wisp: strong alkali, then heat",
+            "ms": "Bebaskan NH3 daripada Bayu Ammonium: alkali kuat, kemudian haba"
+          },
+          "where": {
+            "family": "alkali_ammonium"
+          },
+          "at": [
+            28,
+            110
+          ]
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "subtopic": "6.5",
+      "zone": "z2",
+      "title": {
+        "en": "Two units, one solution",
+        "ms": "Dua unit, satu larutan"
+      },
+      "steps": [
+        {
+          "on": "calc",
+          "text": {
+            "en": "Solve 3 conversions at the Molarity Obelisk",
+            "ms": "Selesaikan 3 penukaran di Tugu Kemolaran"
+          },
+          "where": {
+            "station": "obelisk",
+            "ok": true
+          },
+          "count": 3,
+          "distinct": "n",
+          "at": "obelisk"
+        }
+      ]
+    },
+    {
+      "id": "q6",
+      "subtopic": "6.6",
+      "zone": "z2",
+      "title": {
+        "en": "The Molarity Gate",
+        "ms": "Gerbang Kemolaran"
+      },
+      "steps": [
+        {
+          "on": "standard",
+          "text": {
+            "en": "Prepare a standard solution at the bench",
+            "ms": "Sediakan larutan piawai di meja makmal"
+          },
+          "where": {
+            "ok": true
+          },
+          "at": "bench"
+        },
+        {
+          "on": "dilution",
+          "text": {
+            "en": "Dilute it to the molarity the gate needs",
+            "ms": "Cairkannya kepada kemolaran yang diperlukan gerbang"
+          },
+          "where": {
+            "ok": true
+          },
+          "at": "bench"
+        },
+        {
+          "on": "gate",
+          "text": {
+            "en": "Pour the solution into the Molarity Gate",
+            "ms": "Tuang larutan ke dalam Gerbang Kemolaran"
+          },
+          "at": "gate"
+        }
+      ]
+    },
+    {
+      "id": "q7",
+      "subtopic": "6.7",
+      "zone": "z2",
+      "title": {
+        "en": "Clean the mine spill",
+        "ms": "Rawat tumpahan lombong"
+      },
+      "steps": [
+        {
+          "on": "hazard",
+          "text": {
+            "en": "Neutralise the acidic mine spill exactly",
+            "ms": "Neutralkan tumpahan lombong berasid dengan tepat"
+          },
+          "where": {
+            "id": "spill",
+            "result": "neutral"
+          },
+          "at": "spill"
+        },
+        {
+          "on": "hazard",
+          "text": {
+            "en": "Neutralise the alkaline bog exactly",
+            "ms": "Neutralkan paya beralkali dengan tepat"
+          },
+          "where": {
+            "id": "bog",
+            "result": "neutral"
+          },
+          "at": "bog"
+        }
+      ]
+    },
+    {
+      "id": "q8",
+      "subtopic": "6.8",
+      "zone": "z3",
+      "title": {
+        "en": "The crystal collector",
+        "ms": "Pengumpul hablur"
+      },
+      "steps": [
+        {
+          "on": "crystal",
+          "text": {
+            "en": "Collect all 6 kinds of salt crystal",
+            "ms": "Kumpul kesemua 6 jenis hablur garam"
+          },
+          "count": 6,
+          "distinct": "id",
+          "at": "crystal"
+        }
+      ]
+    },
+    {
+      "id": "q9",
+      "subtopic": "6.9",
+      "zone": "z3",
+      "title": {
+        "en": "The Salt Forge",
+        "ms": "Tempaan Garam"
+      },
+      "steps": [
+        {
+          "on": "salt_made",
+          "text": {
+            "en": "Prepare a salt by titration",
+            "ms": "Sediakan garam melalui pentitratan"
+          },
+          "where": {
+            "path": "A"
+          },
+          "at": "forge"
+        },
+        {
+          "on": "salt_made",
+          "text": {
+            "en": "Prepare a soluble salt from acid and an excess solid",
+            "ms": "Sediakan garam larut daripada asid dan pepejal berlebihan"
+          },
+          "where": {
+            "path": "B"
+          },
+          "at": "forge"
+        },
+        {
+          "on": "salt_made",
+          "text": {
+            "en": "Prepare an insoluble salt by double decomposition",
+            "ms": "Sediakan garam tak larut melalui penguraian ganda dua"
+          },
+          "where": {
+            "path": "C"
+          },
+          "at": "forge"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "subtopic": "6.10",
+      "zone": "z4",
+      "title": {
+        "en": "Trial by heat",
+        "ms": "Ujian haba"
+      },
+      "steps": [
+        {
+          "on": "ore_heated",
+          "text": {
+            "en": "Heat 3 different salts with Bara (4)",
+            "ms": "Panaskan 3 garam berbeza dengan Bara (4)"
+          },
+          "count": 3,
+          "distinct": "salt",
+          "at": "ores"
+        },
+        {
+          "on": "gas_tested",
+          "text": {
+            "en": "Identify 3 different gases",
+            "ms": "Kenal pasti 3 gas berbeza"
+          },
+          "where": {
+            "ok": true
+          },
+          "count": 3,
+          "distinct": "gas",
+          "at": "ores"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "subtopic": "6.11",
+      "zone": "z5",
+      "title": {
+        "en": "The Unknown Salt Golem",
+        "ms": "Golem Garam Misteri"
+      },
+      "steps": [
+        {
+          "on": "boss_start",
+          "text": {
+            "en": "Wake the golem at the arena entrance",
+            "ms": "Bangunkan golem di pintu masuk gelanggang"
+          },
+          "at": "arena"
+        },
+        {
+          "on": "boss_test",
+          "text": {
+            "en": "Test the cation: Mei Lye, tap E and hold E",
+            "ms": "Uji kation: Mei Lye, tekan E dan tahan E"
+          },
+          "where": {
+            "kind": "cation"
+          },
+          "count": 2,
+          "distinct": "key",
+          "at": "arena"
+        },
+        {
+          "on": "boss_test",
+          "text": {
+            "en": "Test the anion at a pillar",
+            "ms": "Uji anion di tiang"
+          },
+          "where": {
+            "kind": "anion"
+          },
+          "at": "arena"
+        },
+        {
+          "on": "boss_solved",
+          "text": {
+            "en": "Open the notebook (N) and submit the salt",
+            "ms": "Buka buku catatan (N) dan hantar jawapan garam"
+          },
+          "at": "arena"
+        },
+        {
+          "on": "boss_defeated",
+          "text": {
+            "en": "Defeat the golem while its shield is down",
+            "ms": "Kalahkan golem semasa perisainya pecah"
+          },
+          "at": "arena"
+        }
+      ]
+    }
+  ]
+}

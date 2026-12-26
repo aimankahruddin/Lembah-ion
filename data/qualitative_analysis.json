@@ -1,0 +1,1135 @@
+{
+  "_meta": {
+    "syllabus": "KSSM Form 4 Chapter 6.11",
+    "note": {
+      "en": "Insoluble salts are dissolved in dilute nitric acid before the cation tests.",
+      "ms": "Garam tak larut dilarutkan dalam asid nitrik cair sebelum ujian kation."
+    },
+    "beyond": "Cells with beyond_syllabus are true chemistry that KSSM does not examine."
+  },
+  "excluded_salts": {
+    "Al2(CO3)3": "does not exist: it breaks down in water",
+    "Fe2(CO3)3": "does not exist: it breaks down in water",
+    "PbSO4": "insoluble even in dilute nitric acid, so no solution can be made for the tests",
+    "CaSO4": "only slightly soluble, treated as insoluble in SPM",
+    "PbCl2": "insoluble in cold water, so no solution can be made for the tests"
+  },
+  "cations": {
+    "Ca": {
+      "ion": "Ca^2+",
+      "name": {
+        "en": "calcium ion",
+        "ms": "ion kalsium"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed, insoluble in excess sodium hydroxide solution.",
+            "ms": "Mendakan putih terbentuk, tidak larut dalam larutan natrium hidroksida berlebihan."
+          }
+        },
+        "ionic_equation": "Ca^2+(aq) + 2OH^-(aq) -> Ca(OH)2(s)",
+        "excess_equation": null
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": false,
+          "observation": {
+            "en": "No precipitate formed.",
+            "ms": "Tiada mendakan terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": false,
+          "observation": {
+            "en": "No precipitate formed.",
+            "ms": "Tiada mendakan terbentuk."
+          }
+        },
+        "ionic_equation": null
+      }
+    },
+    "Mg": {
+      "ion": "Mg^2+",
+      "name": {
+        "en": "magnesium ion",
+        "ms": "ion magnesium"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed, insoluble in excess sodium hydroxide solution.",
+            "ms": "Mendakan putih terbentuk, tidak larut dalam larutan natrium hidroksida berlebihan."
+          }
+        },
+        "ionic_equation": "Mg^2+(aq) + 2OH^-(aq) -> Mg(OH)2(s)",
+        "excess_equation": null
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed, insoluble in excess ammonia solution.",
+            "ms": "Mendakan putih terbentuk, tidak larut dalam larutan ammonia berlebihan."
+          }
+        },
+        "ionic_equation": "Mg^2+(aq) + 2NH3(aq) + 2H2O(l) -> Mg(OH)2(s) + 2NH4^+(aq)",
+        "excess_equation": null
+      }
+    },
+    "Al": {
+      "ion": "Al^3+",
+      "name": {
+        "en": "aluminium ion",
+        "ms": "ion aluminium"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": true,
+          "solution": {
+            "en": "colourless solution",
+            "ms": "larutan tidak berwarna"
+          },
+          "hex": "#dcebf0",
+          "observation": {
+            "en": "White precipitate formed, soluble in excess sodium hydroxide solution to form a colourless solution.",
+            "ms": "Mendakan putih terbentuk, larut dalam larutan natrium hidroksida berlebihan membentuk larutan tidak berwarna."
+          }
+        },
+        "ionic_equation": "Al^3+(aq) + 3OH^-(aq) -> Al(OH)3(s)",
+        "excess_equation": "Al(OH)3(s) + OH^-(aq) -> [Al(OH)4]^-(aq)"
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed, insoluble in excess ammonia solution.",
+            "ms": "Mendakan putih terbentuk, tidak larut dalam larutan ammonia berlebihan."
+          }
+        },
+        "ionic_equation": "Al^3+(aq) + 3NH3(aq) + 3H2O(l) -> Al(OH)3(s) + 3NH4^+(aq)",
+        "excess_equation": null
+      }
+    },
+    "Zn": {
+      "ion": "Zn^2+",
+      "name": {
+        "en": "zinc ion",
+        "ms": "ion zink"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": true,
+          "solution": {
+            "en": "colourless solution",
+            "ms": "larutan tidak berwarna"
+          },
+          "hex": "#dcebf0",
+          "observation": {
+            "en": "White precipitate formed, soluble in excess sodium hydroxide solution to form a colourless solution.",
+            "ms": "Mendakan putih terbentuk, larut dalam larutan natrium hidroksida berlebihan membentuk larutan tidak berwarna."
+          }
+        },
+        "ionic_equation": "Zn^2+(aq) + 2OH^-(aq) -> Zn(OH)2(s)",
+        "excess_equation": "Zn(OH)2(s) + 2OH^-(aq) -> [Zn(OH)4]^2-(aq)"
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": true,
+          "solution": {
+            "en": "colourless solution",
+            "ms": "larutan tidak berwarna"
+          },
+          "hex": "#dcebf0",
+          "observation": {
+            "en": "White precipitate formed, soluble in excess ammonia solution to form a colourless solution.",
+            "ms": "Mendakan putih terbentuk, larut dalam larutan ammonia berlebihan membentuk larutan tidak berwarna."
+          }
+        },
+        "ionic_equation": "Zn^2+(aq) + 2NH3(aq) + 2H2O(l) -> Zn(OH)2(s) + 2NH4^+(aq)",
+        "excess_equation": "Zn(OH)2(s) + 4NH3(aq) -> [Zn(NH3)4]^2+(aq) + 2OH^-(aq)"
+      }
+    },
+    "Pb": {
+      "ion": "Pb^2+",
+      "name": {
+        "en": "lead(II) ion",
+        "ms": "ion plumbum(II)"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": true,
+          "solution": {
+            "en": "colourless solution",
+            "ms": "larutan tidak berwarna"
+          },
+          "hex": "#dcebf0",
+          "observation": {
+            "en": "White precipitate formed, soluble in excess sodium hydroxide solution to form a colourless solution.",
+            "ms": "Mendakan putih terbentuk, larut dalam larutan natrium hidroksida berlebihan membentuk larutan tidak berwarna."
+          }
+        },
+        "ionic_equation": "Pb^2+(aq) + 2OH^-(aq) -> Pb(OH)2(s)",
+        "excess_equation": "Pb(OH)2(s) + 2OH^-(aq) -> [Pb(OH)4]^2-(aq)"
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed.",
+            "ms": "Mendakan putih terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "white",
+          "hex": "#f3f5f4",
+          "observation": {
+            "en": "White precipitate formed, insoluble in excess ammonia solution.",
+            "ms": "Mendakan putih terbentuk, tidak larut dalam larutan ammonia berlebihan."
+          }
+        },
+        "ionic_equation": "Pb^2+(aq) + 2NH3(aq) + 2H2O(l) -> Pb(OH)2(s) + 2NH4^+(aq)",
+        "excess_equation": null
+      }
+    },
+    "Fe2": {
+      "ion": "Fe^2+",
+      "name": {
+        "en": "iron(II) ion",
+        "ms": "ion ferum(II)"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "green",
+          "hex": "#5f8a5b",
+          "observation": {
+            "en": "Dirty green precipitate formed.",
+            "ms": "Mendakan hijau kotor terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "green",
+          "hex": "#5f8a5b",
+          "observation": {
+            "en": "Dirty green precipitate formed, insoluble in excess sodium hydroxide solution.",
+            "ms": "Mendakan hijau kotor terbentuk, tidak larut dalam larutan natrium hidroksida berlebihan."
+          }
+        },
+        "ionic_equation": "Fe^2+(aq) + 2OH^-(aq) -> Fe(OH)2(s)",
+        "excess_equation": null
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "green",
+          "hex": "#5f8a5b",
+          "observation": {
+            "en": "Dirty green precipitate formed.",
+            "ms": "Mendakan hijau kotor terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "green",
+          "hex": "#5f8a5b",
+          "observation": {
+            "en": "Dirty green precipitate formed, insoluble in excess ammonia solution.",
+            "ms": "Mendakan hijau kotor terbentuk, tidak larut dalam larutan ammonia berlebihan."
+          }
+        },
+        "ionic_equation": "Fe^2+(aq) + 2NH3(aq) + 2H2O(l) -> Fe(OH)2(s) + 2NH4^+(aq)",
+        "excess_equation": null
+      }
+    },
+    "Fe3": {
+      "ion": "Fe^3+",
+      "name": {
+        "en": "iron(III) ion",
+        "ms": "ion ferum(III)"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "brown",
+          "hex": "#96501f",
+          "observation": {
+            "en": "Brown precipitate formed.",
+            "ms": "Mendakan perang terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "brown",
+          "hex": "#96501f",
+          "observation": {
+            "en": "Brown precipitate formed, insoluble in excess sodium hydroxide solution.",
+            "ms": "Mendakan perang terbentuk, tidak larut dalam larutan natrium hidroksida berlebihan."
+          }
+        },
+        "ionic_equation": "Fe^3+(aq) + 3OH^-(aq) -> Fe(OH)3(s)",
+        "excess_equation": null
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "brown",
+          "hex": "#96501f",
+          "observation": {
+            "en": "Brown precipitate formed.",
+            "ms": "Mendakan perang terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "brown",
+          "hex": "#96501f",
+          "observation": {
+            "en": "Brown precipitate formed, insoluble in excess ammonia solution.",
+            "ms": "Mendakan perang terbentuk, tidak larut dalam larutan ammonia berlebihan."
+          }
+        },
+        "ionic_equation": "Fe^3+(aq) + 3NH3(aq) + 3H2O(l) -> Fe(OH)3(s) + 3NH4^+(aq)",
+        "excess_equation": null
+      }
+    },
+    "Cu": {
+      "ion": "Cu^2+",
+      "name": {
+        "en": "copper(II) ion",
+        "ms": "ion kuprum(II)"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "blue",
+          "hex": "#4d9be8",
+          "observation": {
+            "en": "Blue precipitate formed.",
+            "ms": "Mendakan biru terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": true,
+          "dissolves": false,
+          "colour": "blue",
+          "hex": "#4d9be8",
+          "observation": {
+            "en": "Blue precipitate formed, insoluble in excess sodium hydroxide solution.",
+            "ms": "Mendakan biru terbentuk, tidak larut dalam larutan natrium hidroksida berlebihan."
+          }
+        },
+        "ionic_equation": "Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s)",
+        "excess_equation": null
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": true,
+          "colour": "blue",
+          "hex": "#4d9be8",
+          "observation": {
+            "en": "Blue precipitate formed.",
+            "ms": "Mendakan biru terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": true,
+          "solution": {
+            "en": "dark blue solution",
+            "ms": "larutan biru tua"
+          },
+          "hex": "#1b3fa8",
+          "observation": {
+            "en": "Blue precipitate formed, soluble in excess ammonia solution to form a dark blue solution.",
+            "ms": "Mendakan biru terbentuk, larut dalam larutan ammonia berlebihan membentuk larutan biru tua."
+          }
+        },
+        "ionic_equation": "Cu^2+(aq) + 2NH3(aq) + 2H2O(l) -> Cu(OH)2(s) + 2NH4^+(aq)",
+        "excess_equation": "Cu(OH)2(s) + 4NH3(aq) -> [Cu(NH3)4]^2+(aq) + 2OH^-(aq)"
+      }
+    },
+    "NH4": {
+      "ion": "NH4^+",
+      "name": {
+        "en": "ammonium ion",
+        "ms": "ion ammonium"
+      },
+      "naoh": {
+        "few_drops": {
+          "precipitate": false,
+          "observation": {
+            "en": "No precipitate formed.",
+            "ms": "Tiada mendakan terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": false,
+          "observation": {
+            "en": "No precipitate formed. When heated, a pungent gas turns moist red litmus paper blue.",
+            "ms": "Tiada mendakan terbentuk. Apabila dipanaskan, gas berbau sengit menukarkan kertas litmus merah lembap menjadi biru."
+          }
+        },
+        "ionic_equation": "NH4^+(aq) + OH^-(aq) -> NH3(g) + H2O(l)"
+      },
+      "nh3": {
+        "few_drops": {
+          "precipitate": false,
+          "observation": {
+            "en": "No precipitate formed.",
+            "ms": "Tiada mendakan terbentuk."
+          }
+        },
+        "in_excess": {
+          "precipitate": false,
+          "dissolves": false,
+          "observation": {
+            "en": "No precipitate formed.",
+            "ms": "Tiada mendakan terbentuk."
+          }
+        },
+        "ionic_equation": null
+      }
+    }
+  },
+  "confirmatory": {
+    "KI": {
+      "formula": "KI(aq)",
+      "name": {
+        "en": "potassium iodide solution",
+        "ms": "larutan kalium iodida"
+      },
+      "hex": "#f5cf1b",
+      "results": {
+        "Pb": {
+          "positive": true,
+          "confirms": "Pb",
+          "hex": "#f5cf1b",
+          "observation": {
+            "en": "Yellow precipitate formed. It dissolves in hot water and recrystallises on cooling.",
+            "ms": "Mendakan kuning terbentuk. Mendakan larut dalam air panas dan menghablur semula apabila disejukkan."
+          },
+          "ionic_equation": "Pb^2+(aq) + 2I^-(aq) -> PbI2(s)"
+        },
+        "Al": {
+          "positive": false,
+          "observation": {
+            "en": "No yellow precipitate formed.",
+            "ms": "Tiada mendakan kuning terbentuk."
+          }
+        },
+        "Cu": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "A brown mixture with a white solid forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Campuran perang dengan pepejal putih terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        },
+        "Fe3": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "The solution turns darker brown because iodine forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Larutan menjadi lebih perang kerana iodin terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        }
+      },
+      "default": {
+        "positive": false,
+        "observation": {
+          "en": "No yellow precipitate formed.",
+          "ms": "Tiada mendakan kuning terbentuk."
+        }
+      }
+    },
+    "K4FeCN6": {
+      "formula": "K4Fe(CN)6(aq)",
+      "name": {
+        "en": "potassium hexacyanoferrate(II) solution",
+        "ms": "larutan kalium heksasianoferat(II)"
+      },
+      "hex": "#e9dc7a",
+      "results": {
+        "Fe2": {
+          "positive": true,
+          "confirms": "Fe2",
+          "hex": "#8fc3ee",
+          "observation": {
+            "en": "Light blue precipitate formed.",
+            "ms": "Mendakan biru muda terbentuk."
+          }
+        },
+        "Fe3": {
+          "positive": true,
+          "confirms": "Fe3",
+          "hex": "#173a8f",
+          "observation": {
+            "en": "Dark blue precipitate formed.",
+            "ms": "Mendakan biru tua terbentuk."
+          }
+        },
+        "Cu": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "A reddish-brown precipitate forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Mendakan perang kemerahan terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        },
+        "Zn": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "A white precipitate forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Mendakan putih terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        },
+        "Pb": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "A white precipitate forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Mendakan putih terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        }
+      },
+      "default": {
+        "positive": false,
+        "observation": {
+          "en": "No change.",
+          "ms": "Tiada perubahan."
+        }
+      }
+    },
+    "K3FeCN6": {
+      "formula": "K3Fe(CN)6(aq)",
+      "name": {
+        "en": "potassium hexacyanoferrate(III) solution",
+        "ms": "larutan kalium heksasianoferat(III)"
+      },
+      "hex": "#d99a2b",
+      "results": {
+        "Fe2": {
+          "positive": true,
+          "confirms": "Fe2",
+          "hex": "#173a8f",
+          "observation": {
+            "en": "Dark blue precipitate formed.",
+            "ms": "Mendakan biru tua terbentuk."
+          }
+        },
+        "Fe3": {
+          "positive": true,
+          "confirms": "Fe3",
+          "hex": "#6b5a28",
+          "observation": {
+            "en": "Greenish-brown solution formed.",
+            "ms": "Larutan perang kehijauan terbentuk."
+          }
+        },
+        "Cu": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "A greenish-yellow precipitate forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Mendakan kuning kehijauan terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        },
+        "Zn": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "A yellowish precipitate forms. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Mendakan kekuningan terbentuk. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        }
+      },
+      "default": {
+        "positive": false,
+        "observation": {
+          "en": "No change.",
+          "ms": "Tiada perubahan."
+        }
+      }
+    },
+    "KSCN": {
+      "formula": "KSCN(aq)",
+      "name": {
+        "en": "potassium thiocyanate solution",
+        "ms": "larutan kalium tiosianat"
+      },
+      "hex": "#b3122a",
+      "results": {
+        "Fe3": {
+          "positive": true,
+          "confirms": "Fe3",
+          "hex": "#a30d20",
+          "observation": {
+            "en": "Blood-red solution formed.",
+            "ms": "Larutan merah darah terbentuk."
+          },
+          "ionic_equation": "Fe^3+(aq) + SCN^-(aq) -> [FeSCN]^2+(aq)"
+        },
+        "Fe2": {
+          "positive": false,
+          "observation": {
+            "en": "No blood-red colour formed.",
+            "ms": "Tiada warna merah darah terbentuk."
+          }
+        },
+        "Cu": {
+          "positive": false,
+          "beyond_syllabus": true,
+          "observation": {
+            "en": "The solution turns dark green. This is outside the KSSM table and is not a confirmatory test.",
+            "ms": "Larutan bertukar menjadi hijau gelap. Pemerhatian ini di luar jadual KSSM dan bukan ujian pengesahan."
+          }
+        }
+      },
+      "default": {
+        "positive": false,
+        "observation": {
+          "en": "No blood-red colour formed.",
+          "ms": "Tiada warna merah darah terbentuk."
+        }
+      }
+    },
+    "Nessler": {
+      "formula": "Nessler",
+      "name": {
+        "en": "Nessler reagent",
+        "ms": "bahan uji Nessler"
+      },
+      "hex": "#a4652a",
+      "results": {
+        "NH4": {
+          "positive": true,
+          "confirms": "NH4",
+          "hex": "#8b4a18",
+          "observation": {
+            "en": "Brown precipitate formed.",
+            "ms": "Mendakan perang terbentuk."
+          }
+        }
+      },
+      "default": {
+        "positive": false,
+        "observation": {
+          "en": "No brown precipitate that confirms ammonium. Nessler reagent is alkaline, so a metal ion may only show its hydroxide.",
+          "ms": "Tiada mendakan perang yang mengesahkan ammonium. Bahan uji Nessler beralkali, jadi ion logam mungkin hanya menunjukkan hidroksidanya."
+        }
+      }
+    }
+  },
+  "anions": {
+    "CO3": {
+      "ion": "CO3^2-",
+      "name": {
+        "en": "carbonate ion",
+        "ms": "ion karbonat"
+      },
+      "pillar": "P_CO3",
+      "reagents": {
+        "en": "Dilute nitric acid, then pass the gas into limewater",
+        "ms": "Asid nitrik cair, kemudian alirkan gas ke dalam air kapur"
+      },
+      "positive": {
+        "en": "Effervescence occurs. The gas released turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Gas yang dibebaskan mengeruhkan air kapur."
+      },
+      "negative": {
+        "en": "No effervescence. Limewater stays clear.",
+        "ms": "Tiada pembuakan. Air kapur kekal jernih."
+      },
+      "ionic_equation": "CO3^2-(aq) + 2H^+(aq) -> CO2(g) + H2O(l)",
+      "extra_equation": "CO2(g) + Ca(OH)2(aq) -> CaCO3(s) + H2O(l)"
+    },
+    "Cl": {
+      "ion": "Cl^-",
+      "name": {
+        "en": "chloride ion",
+        "ms": "ion klorida"
+      },
+      "pillar": "P_Cl",
+      "reagents": {
+        "en": "Excess dilute nitric acid, then silver nitrate solution",
+        "ms": "Asid nitrik cair berlebihan, kemudian larutan argentum nitrat"
+      },
+      "positive": {
+        "en": "White precipitate formed.",
+        "ms": "Mendakan putih terbentuk."
+      },
+      "negative": {
+        "en": "No precipitate formed.",
+        "ms": "Tiada mendakan terbentuk."
+      },
+      "ionic_equation": "Ag^+(aq) + Cl^-(aq) -> AgCl(s)"
+    },
+    "SO4": {
+      "ion": "SO4^2-",
+      "name": {
+        "en": "sulphate ion",
+        "ms": "ion sulfat"
+      },
+      "pillar": "P_SO4",
+      "reagents": {
+        "en": "Dilute hydrochloric acid, then barium chloride solution",
+        "ms": "Asid hidroklorik cair, kemudian larutan barium klorida"
+      },
+      "positive": {
+        "en": "White precipitate formed.",
+        "ms": "Mendakan putih terbentuk."
+      },
+      "negative": {
+        "en": "No precipitate formed.",
+        "ms": "Tiada mendakan terbentuk."
+      },
+      "ionic_equation": "Ba^2+(aq) + SO4^2-(aq) -> BaSO4(s)"
+    },
+    "NO3": {
+      "ion": "NO3^-",
+      "name": {
+        "en": "nitrate ion",
+        "ms": "ion nitrat"
+      },
+      "pillar": "P_NO3",
+      "reagents": {
+        "en": "Dilute sulphuric acid and iron(II) sulphate solution, then concentrated sulphuric acid slowly down the side of the slanted test tube",
+        "ms": "Asid sulfurik cair dan larutan ferum(II) sulfat, kemudian asid sulfurik pekat secara perlahan melalui dinding tabung uji yang dicondongkan"
+      },
+      "positive": {
+        "en": "A brown ring forms between the two layers of liquid.",
+        "ms": "Cincin perang terbentuk di antara dua lapisan cecair."
+      },
+      "negative": {
+        "en": "No brown ring formed.",
+        "ms": "Tiada cincin perang terbentuk."
+      },
+      "ionic_equation": null
+    }
+  },
+  "cross_effects": [
+    {
+      "id": "co3_in_acid",
+      "when": {
+        "anion": [
+          "CO3"
+        ],
+        "pillar": [
+          "P_Cl",
+          "P_SO4",
+          "P_NO3"
+        ]
+      },
+      "observation": {
+        "en": "Effervescence occurs as soon as the acid is added. After that there is no positive result.",
+        "ms": "Pembuakan berlaku sebaik sahaja asid ditambah. Selepas itu tiada keputusan positif."
+      }
+    },
+    {
+      "id": "pb_with_hcl",
+      "when": {
+        "cation": [
+          "Pb"
+        ],
+        "pillar": [
+          "P_SO4"
+        ]
+      },
+      "observation": {
+        "en": "A white precipitate appears with the hydrochloric acid, before barium chloride is added. That is PbCl2, not BaSO4. Repeated with HNO3 and Ba(NO3)2: no precipitate, so sulphate is absent.",
+        "ms": "Mendakan putih muncul dengan asid hidroklorik sebelum barium klorida ditambah. Itu PbCl2, bukan BaSO4. Ujian diulang dengan HNO3 dan Ba(NO3)2: tiada mendakan, jadi ion sulfat tidak hadir."
+      }
+    },
+    {
+      "id": "pb_with_h2so4",
+      "when": {
+        "cation": [
+          "Pb"
+        ],
+        "pillar": [
+          "P_NO3"
+        ]
+      },
+      "prefix": true,
+      "observation": {
+        "en": "A white precipitate forms with the dilute sulphuric acid and is filtered off first.",
+        "ms": "Mendakan putih terbentuk dengan asid sulfurik cair dan dituras dahulu."
+      }
+    }
+  ],
+  "gases": {
+    "CO2": {
+      "name": {
+        "en": "carbon dioxide",
+        "ms": "karbon dioksida"
+      },
+      "look": {
+        "en": "colourless, no smell",
+        "ms": "tidak berwarna, tidak berbau"
+      },
+      "test": "limewater"
+    },
+    "O2": {
+      "name": {
+        "en": "oxygen",
+        "ms": "oksigen"
+      },
+      "look": {
+        "en": "colourless, no smell",
+        "ms": "tidak berwarna, tidak berbau"
+      },
+      "test": "glowing_splinter"
+    },
+    "H2": {
+      "name": {
+        "en": "hydrogen",
+        "ms": "hidrogen"
+      },
+      "look": {
+        "en": "colourless, no smell",
+        "ms": "tidak berwarna, tidak berbau"
+      },
+      "test": "burning_splinter"
+    },
+    "NH3": {
+      "name": {
+        "en": "ammonia",
+        "ms": "ammonia"
+      },
+      "look": {
+        "en": "colourless, pungent smell",
+        "ms": "tidak berwarna, bau sengit"
+      },
+      "test": "moist_red_litmus"
+    },
+    "NO2": {
+      "name": {
+        "en": "nitrogen dioxide",
+        "ms": "nitrogen dioksida"
+      },
+      "look": {
+        "en": "brown fumes, pungent smell",
+        "ms": "wasap perang, bau sengit"
+      },
+      "test": "moist_blue_litmus"
+    },
+    "Cl2": {
+      "name": {
+        "en": "chlorine",
+        "ms": "klorin"
+      },
+      "look": {
+        "en": "greenish-yellow, pungent smell",
+        "ms": "kuning kehijauan, bau sengit"
+      },
+      "test": "moist_blue_litmus"
+    },
+    "HCl": {
+      "name": {
+        "en": "hydrogen chloride",
+        "ms": "hidrogen klorida"
+      },
+      "look": {
+        "en": "colourless, pungent smell",
+        "ms": "tidak berwarna, bau sengit"
+      },
+      "test": "conc_ammonia_rod"
+    },
+    "SO2": {
+      "name": {
+        "en": "sulphur dioxide",
+        "ms": "sulfur dioksida"
+      },
+      "look": {
+        "en": "colourless, pungent smell",
+        "ms": "tidak berwarna, bau sengit"
+      },
+      "test": "acidified_kmno4"
+    }
+  },
+  "gas_tests": {
+    "limewater": {
+      "name": {
+        "en": "Limewater",
+        "ms": "Air kapur"
+      },
+      "results": {
+        "CO2": {
+          "positive": true,
+          "equation": "CO2(g) + Ca(OH)2(aq) -> CaCO3(s) + H2O(l)",
+          "observation": {
+            "en": "Limewater turns chalky.",
+            "ms": "Air kapur menjadi keruh."
+          }
+        },
+        "SO2": {
+          "observation": {
+            "en": "Limewater turns chalky too, but this gas has a pungent smell. This test alone cannot name it.",
+            "ms": "Air kapur menjadi keruh juga, tetapi gas ini berbau sengit. Ujian ini sahaja tidak dapat mengenal pastinya."
+          }
+        }
+      }
+    },
+    "glowing_splinter": {
+      "name": {
+        "en": "Glowing wooden splinter",
+        "ms": "Kayu uji berbara"
+      },
+      "results": {
+        "O2": {
+          "positive": true,
+          "observation": {
+            "en": "The glowing wooden splinter relights.",
+            "ms": "Kayu uji berbara menyala semula."
+          }
+        },
+        "CO2": {
+          "observation": {
+            "en": "The glow goes out.",
+            "ms": "Bara terpadam."
+          }
+        }
+      }
+    },
+    "burning_splinter": {
+      "name": {
+        "en": "Burning wooden splinter",
+        "ms": "Kayu uji menyala"
+      },
+      "results": {
+        "H2": {
+          "positive": true,
+          "equation": "2H2(g) + O2(g) -> 2H2O(l)",
+          "observation": {
+            "en": "A \"pop\" sound is produced.",
+            "ms": "Bunyi \"pop\" terhasil."
+          }
+        },
+        "CO2": {
+          "observation": {
+            "en": "The flame goes out.",
+            "ms": "Api terpadam."
+          }
+        },
+        "O2": {
+          "observation": {
+            "en": "The flame burns more brightly.",
+            "ms": "Api menyala dengan lebih terang."
+          }
+        }
+      }
+    },
+    "moist_red_litmus": {
+      "name": {
+        "en": "Moist red litmus paper",
+        "ms": "Kertas litmus merah lembap"
+      },
+      "results": {
+        "NH3": {
+          "positive": true,
+          "equation": "NH3(g) + H2O(l) <=> NH4^+(aq) + OH^-(aq)",
+          "observation": {
+            "en": "Moist red litmus paper turns blue.",
+            "ms": "Kertas litmus merah lembap bertukar menjadi biru."
+          }
+        },
+        "Cl2": {
+          "observation": {
+            "en": "The paper is bleached white.",
+            "ms": "Kertas dilunturkan menjadi putih."
+          }
+        }
+      }
+    },
+    "moist_blue_litmus": {
+      "name": {
+        "en": "Moist blue litmus paper",
+        "ms": "Kertas litmus biru lembap"
+      },
+      "results": {
+        "NO2": {
+          "positive": true,
+          "observation": {
+            "en": "Moist blue litmus paper turns red.",
+            "ms": "Kertas litmus biru lembap bertukar menjadi merah."
+          }
+        },
+        "Cl2": {
+          "positive": true,
+          "observation": {
+            "en": "Moist blue litmus paper turns red, then is bleached white.",
+            "ms": "Kertas litmus biru lembap bertukar menjadi merah, kemudian dilunturkan menjadi putih."
+          }
+        },
+        "HCl": {
+          "observation": {
+            "en": "Moist blue litmus paper turns red.",
+            "ms": "Kertas litmus biru lembap bertukar menjadi merah."
+          }
+        },
+        "SO2": {
+          "observation": {
+            "en": "Moist blue litmus paper turns red.",
+            "ms": "Kertas litmus biru lembap bertukar menjadi merah."
+          }
+        },
+        "CO2": {
+          "observation": {
+            "en": "The paper turns slightly reddish.",
+            "ms": "Kertas bertukar sedikit kemerahan."
+          }
+        }
+      }
+    },
+    "conc_ammonia_rod": {
+      "name": {
+        "en": "Glass rod dipped in concentrated ammonia solution",
+        "ms": "Rod kaca dicelup larutan ammonia pekat"
+      },
+      "results": {
+        "HCl": {
+          "positive": true,
+          "equation": "NH3(g) + HCl(g) -> NH4Cl(s)",
+          "observation": {
+            "en": "Dense white fumes form.",
+            "ms": "Wasap putih tebal terbentuk."
+          }
+        },
+        "Cl2": {
+          "observation": {
+            "en": "White fumes form, but this gas is greenish-yellow.",
+            "ms": "Wasap putih terbentuk, tetapi gas ini berwarna kuning kehijauan."
+          }
+        }
+      }
+    },
+    "acidified_kmno4": {
+      "name": {
+        "en": "Acidified potassium manganate(VII) solution",
+        "ms": "Larutan kalium manganat(VII) berasid"
+      },
+      "results": {
+        "SO2": {
+          "positive": true,
+          "observation": {
+            "en": "The purple solution turns colourless.",
+            "ms": "Larutan ungu bertukar menjadi tidak berwarna."
+          }
+        },
+        "HCl": {
+          "observation": {
+            "en": "The purple colour fades slowly. This test is used for sulphur dioxide.",
+            "ms": "Warna ungu pudar perlahan-lahan. Ujian ini digunakan untuk sulfur dioksida."
+          }
+        }
+      }
+    }
+  },
+  "no_change": {
+    "en": "No visible change.",
+    "ms": "Tiada perubahan yang dapat dilihat."
+  }
+}

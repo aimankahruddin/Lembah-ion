@@ -1,0 +1,283 @@
+{
+  "_meta": {
+    "use": "title goes to the teacher report. clue is shown to the student after the same mistake happens twice, and never gives the answer."
+  },
+  "items": [
+    {
+      "id": "dry_reagent",
+      "subtopic_id": "6.1",
+      "title": {
+        "en": "Expects an acid or alkali to work without water",
+        "ms": "Menganggap asid atau alkali berfungsi tanpa air"
+      },
+      "clue": {
+        "en": "Look at the state symbol of your reagent. What must be present before its molecules can split into ions that move?",
+        "ms": "Lihat simbol keadaan bahan uji anda. Apakah yang mesti hadir sebelum molekulnya boleh menjadi ion yang bergerak bebas?"
+      }
+    },
+    {
+      "id": "ph_poh_swap",
+      "subtopic_id": "6.2",
+      "title": {
+        "en": "Swaps pH and pOH",
+        "ms": "Menukar pH dengan pOH"
+      },
+      "clue": {
+        "en": "Check which ion the question gives you. One of the two logs needs an extra step that uses 14.",
+        "ms": "Semak ion yang diberikan dalam soalan. Salah satu log memerlukan langkah tambahan yang menggunakan 14."
+      }
+    },
+    {
+      "id": "ph_direction",
+      "subtopic_id": "6.2",
+      "title": {
+        "en": "Thinks a higher H+ concentration means a higher pH",
+        "ms": "Menganggap kepekatan H+ lebih tinggi bermaksud pH lebih tinggi"
+      },
+      "clue": {
+        "en": "There is a minus sign in front of the log. What happens to pH when there are more H+ ions?",
+        "ms": "Ada tanda tolak di hadapan log. Apa yang berlaku kepada pH apabila ion H+ bertambah?"
+      }
+    },
+    {
+      "id": "indicator_misread",
+      "subtopic_id": "6.2",
+      "title": {
+        "en": "Misreads an indicator colour",
+        "ms": "Tersalah tafsir warna penunjuk"
+      },
+      "clue": {
+        "en": "Some indicators have only two or three colours, so they show a range and not an exact pH. Which one shows many colours?",
+        "ms": "Sesetengah penunjuk hanya ada dua atau tiga warna, jadi ia menunjukkan julat dan bukan nilai pH tepat. Yang manakah menunjukkan banyak warna?"
+      }
+    },
+    {
+      "id": "weak_means_dilute",
+      "subtopic_id": "6.3",
+      "title": {
+        "en": "Confuses strength with concentration",
+        "ms": "Mengelirukan kekuatan dengan kepekatan"
+      },
+      "clue": {
+        "en": "Strength is about how many molecules ionise, not how much acid you dissolved. At equal molarity, which acid splits fully?",
+        "ms": "Kekuatan berkaitan dengan bilangan molekul yang mengion, bukan jumlah asid yang dilarutkan. Pada kemolaran sama, asid manakah yang mengion lengkap?"
+      }
+    },
+    {
+      "id": "diprotic_ignored",
+      "subtopic_id": "6.3",
+      "title": {
+        "en": "Ignores that H2SO4 is diprotic",
+        "ms": "Mengabaikan H2SO4 sebagai asid diprotik"
+      },
+      "clue": {
+        "en": "Count the H+ ions that one molecule of the acid gives. Does your mole ratio show that number?",
+        "ms": "Kira ion H+ yang dihasilkan oleh satu molekul asid. Adakah nisbah mol anda menunjukkan bilangan itu?"
+      }
+    },
+    {
+      "id": "cu_dilute_acid",
+      "subtopic_id": "6.4",
+      "title": {
+        "en": "Tries to react copper with dilute acid",
+        "ms": "Cuba menindakbalaskan kuprum dengan asid cair"
+      },
+      "clue": {
+        "en": "Compare the metal with hydrogen in the reactivity series. Could another compound of this metal react with the acid?",
+        "ms": "Bandingkan logam itu dengan hidrogen dalam siri kereaktifan. Bolehkah sebatian lain logam ini bertindak balas dengan asid?"
+      }
+    },
+    {
+      "id": "caso4_coating",
+      "subtopic_id": "6.4",
+      "title": {
+        "en": "Uses sulphuric acid on calcium carbonate",
+        "ms": "Menggunakan asid sulfurik pada kalsium karbonat"
+      },
+      "clue": {
+        "en": "The bubbles started, then stopped. Is the salt that formed soluble in water?",
+        "ms": "Gelembung terhasil, kemudian terhenti. Adakah garam yang terbentuk larut dalam air?"
+      }
+    },
+    {
+      "id": "ammonium_no_heat",
+      "subtopic_id": "6.4",
+      "title": {
+        "en": "Forgets to heat an alkali with an ammonium salt",
+        "ms": "Terlupa memanaskan alkali dengan garam ammonium"
+      },
+      "clue": {
+        "en": "The reactants are right but no gas comes out. Which condition is written above the arrow?",
+        "ms": "Bahan tindak balas sudah betul tetapi tiada gas dibebaskan. Apakah syarat yang ditulis di atas anak panah?"
+      }
+    },
+    {
+      "id": "unit_conversion",
+      "subtopic_id": "6.5",
+      "title": {
+        "en": "Converts g dm^-3 and mol dm^-3 the wrong way round",
+        "ms": "Menukar g dm^-3 dan mol dm^-3 secara terbalik"
+      },
+      "clue": {
+        "en": "One mole has a mass of many grams. Should the number in mol dm^-3 be bigger or smaller than the number in g dm^-3?",
+        "ms": "Satu mol mempunyai jisim banyak gram. Patutkah nilai dalam mol dm^-3 lebih besar atau lebih kecil daripada nilai dalam g dm^-3?"
+      }
+    },
+    {
+      "id": "volume_unit",
+      "subtopic_id": "6.6",
+      "title": {
+        "en": "Uses cm^3 where dm^3 is needed",
+        "ms": "Menggunakan cm^3 apabila dm^3 diperlukan"
+      },
+      "clue": {
+        "en": "Molarity is per dm^3. How many cm^3 are in 1 dm^3?",
+        "ms": "Kemolaran ialah per dm^3. Berapakah cm^3 dalam 1 dm^3?"
+      }
+    },
+    {
+      "id": "dilution_moles",
+      "subtopic_id": "6.6",
+      "title": {
+        "en": "Swaps the volumes or concentrations in M1V1 = M2V2",
+        "ms": "Menukar isi padu atau kepekatan dalam M1V1 = M2V2"
+      },
+      "clue": {
+        "en": "Dilution adds only water, so the number of moles of solute stays the same. Should you need more or less of the stock than the final volume?",
+        "ms": "Pencairan hanya menambah air, jadi bilangan mol bahan larut kekal sama. Adakah isi padu larutan stok lebih banyak atau lebih sedikit daripada isi padu akhir?"
+      }
+    },
+    {
+      "id": "calibration_mark",
+      "subtopic_id": "6.6",
+      "title": {
+        "en": "Overfills past the calibration mark",
+        "ms": "Menambah air melebihi tanda senggatan"
+      },
+      "clue": {
+        "en": "Extra water changes the volume. What does a bigger volume do to the concentration? A dropper helps near the mark.",
+        "ms": "Air berlebihan mengubah isi padu. Apakah kesan isi padu lebih besar kepada kepekatan? Penitis membantu apabila hampir dengan tanda."
+      }
+    },
+    {
+      "id": "overshoot",
+      "subtopic_id": "6.7",
+      "title": {
+        "en": "Adds too much acid or alkali past neutral",
+        "ms": "Menambah asid atau alkali melebihi takat neutral"
+      },
+      "clue": {
+        "en": "The zone flipped because one reactant was in excess. Work out the exact volume from the mole ratio before you open the valve.",
+        "ms": "Zon bertukar kerana satu bahan berlebihan. Kira isi padu tepat daripada nisbah mol sebelum membuka injap."
+      }
+    },
+    {
+      "id": "wrong_salt_method",
+      "subtopic_id": "6.9",
+      "title": {
+        "en": "Picks the wrong method to prepare a salt",
+        "ms": "Memilih kaedah penyediaan garam yang salah"
+      },
+      "clue": {
+        "en": "Ask two questions first. Is the salt soluble? If yes, is it a sodium, potassium or ammonium salt?",
+        "ms": "Tanya dua soalan dahulu. Adakah garam itu larut? Jika ya, adakah ia garam natrium, kalium atau ammonium?"
+      }
+    },
+    {
+      "id": "insoluble_reactant",
+      "subtopic_id": "6.9",
+      "title": {
+        "en": "Uses an insoluble salt as a solution",
+        "ms": "Menggunakan garam tak larut sebagai larutan"
+      },
+      "clue": {
+        "en": "Double decomposition needs ions that move freely. Which salts of that metal always dissolve?",
+        "ms": "Penguraian ganda dua memerlukan ion yang bebas bergerak. Garam logam itu yang manakah sentiasa larut?"
+      }
+    },
+    {
+      "id": "salt_procedure",
+      "subtopic_id": "6.9",
+      "title": {
+        "en": "Mixes up the order of steps in salt preparation",
+        "ms": "Tersalah susunan langkah dalam penyediaan garam"
+      },
+      "clue": {
+        "en": "Think about what is still mixed with your salt at this stage, and which step removes it.",
+        "ms": "Fikirkan apa yang masih bercampur dengan garam anda pada peringkat ini, dan langkah yang menyingkirkannya."
+      }
+    },
+    {
+      "id": "stable_carbonate",
+      "subtopic_id": "6.10",
+      "title": {
+        "en": "Expects every carbonate to decompose on heating",
+        "ms": "Menganggap semua karbonat terurai apabila dipanaskan"
+      },
+      "clue": {
+        "en": "Carbonates of two Group 1 metals behave differently from the rest. Which group is this metal in?",
+        "ms": "Karbonat bagi dua logam Kumpulan 1 berbeza daripada yang lain. Logam ini berada dalam kumpulan mana?"
+      }
+    },
+    {
+      "id": "gas_test_mixup",
+      "subtopic_id": "6.10",
+      "title": {
+        "en": "Uses the wrong test for a gas",
+        "ms": "Menggunakan ujian yang salah untuk gas"
+      },
+      "clue": {
+        "en": "Start with colour and smell. A coloured gas already narrows the list, and a pungent smell points to litmus paper.",
+        "ms": "Mulakan dengan warna dan bau. Gas berwarna sudah mengecilkan senarai, dan bau sengit menunjukkan ujian kertas litmus."
+      }
+    },
+    {
+      "id": "qa_cation",
+      "subtopic_id": "6.11",
+      "title": {
+        "en": "Submits the wrong cation",
+        "ms": "Menghantar kation yang salah"
+      },
+      "clue": {
+        "en": "White precipitates look the same with a few drops. What do you learn when you add the reagent in excess?",
+        "ms": "Mendakan putih kelihatan sama dengan beberapa titis. Apa yang anda pelajari apabila bahan uji ditambah berlebihan?"
+      }
+    },
+    {
+      "id": "al_pb",
+      "subtopic_id": "6.11",
+      "title": {
+        "en": "Fails to distinguish Al3+ from Pb2+",
+        "ms": "Gagal membezakan Al3+ daripada Pb2+"
+      },
+      "clue": {
+        "en": "These two behave the same with NaOH and with NH3. One of them makes a yellow salt you may have prepared at the forge.",
+        "ms": "Kedua-duanya memberi pemerhatian sama dengan NaOH dan NH3. Salah satunya menghasilkan garam kuning yang mungkin pernah anda sediakan di tempaan."
+      }
+    },
+    {
+      "id": "fe2_fe3",
+      "subtopic_id": "6.11",
+      "title": {
+        "en": "Fails to distinguish Fe2+ from Fe3+",
+        "ms": "Gagal membezakan Fe2+ daripada Fe3+"
+      },
+      "clue": {
+        "en": "Look at the colour of the hydroxide precipitate again, then use a reagent that gives a blood-red colour with only one of them.",
+        "ms": "Lihat semula warna mendakan hidroksida, kemudian gunakan bahan uji yang memberi warna merah darah dengan salah satu sahaja."
+      }
+    },
+    {
+      "id": "qa_anion",
+      "subtopic_id": "6.11",
+      "title": {
+        "en": "Submits the wrong anion",
+        "ms": "Menghantar anion yang salah"
+      },
+      "clue": {
+        "en": "Every anion has one test with a positive result. Which pillars have you not tried yet?",
+        "ms": "Setiap anion mempunyai satu ujian yang memberi keputusan positif. Tiang manakah yang belum anda cuba?"
+      }
+    }
+  ]
+}

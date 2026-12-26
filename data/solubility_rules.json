@@ -1,0 +1,302 @@
+{
+  "_meta": {
+    "syllabus": "KSSM Form 4 Chapter 6.9",
+    "how_it_is_read": "The first rule whose cation or anion list matches decides, unless the pair is in \"except\"."
+  },
+  "rules": [
+    {
+      "id": "group1_ammonium",
+      "cations": [
+        "Na",
+        "K",
+        "NH4"
+      ],
+      "soluble": true,
+      "except": [],
+      "text": {
+        "en": "All sodium, potassium and ammonium salts are soluble in water.",
+        "ms": "Semua garam natrium, kalium dan ammonium larut dalam air."
+      }
+    },
+    {
+      "id": "nitrates",
+      "anions": [
+        "NO3"
+      ],
+      "soluble": true,
+      "except": [],
+      "text": {
+        "en": "All nitrate salts are soluble in water.",
+        "ms": "Semua garam nitrat larut dalam air."
+      }
+    },
+    {
+      "id": "ethanoates",
+      "anions": [
+        "CH3COO"
+      ],
+      "soluble": true,
+      "except": [],
+      "text": {
+        "en": "All ethanoate salts are soluble in water.",
+        "ms": "Semua garam etanoat larut dalam air."
+      }
+    },
+    {
+      "id": "chlorides",
+      "anions": [
+        "Cl"
+      ],
+      "soluble": true,
+      "except": [
+        [
+          "Ag",
+          "Cl"
+        ],
+        [
+          "Pb",
+          "Cl"
+        ]
+      ],
+      "text": {
+        "en": "All chloride salts are soluble except silver chloride, AgCl and lead(II) chloride, PbCl2.",
+        "ms": "Semua garam klorida larut kecuali argentum klorida, AgCl dan plumbum(II) klorida, PbCl2."
+      }
+    },
+    {
+      "id": "sulphates",
+      "anions": [
+        "SO4"
+      ],
+      "soluble": true,
+      "except": [
+        [
+          "Pb",
+          "SO4"
+        ],
+        [
+          "Ba",
+          "SO4"
+        ],
+        [
+          "Ca",
+          "SO4"
+        ]
+      ],
+      "text": {
+        "en": "All sulphate salts are soluble except lead(II) sulphate, PbSO4, barium sulphate, BaSO4 and calcium sulphate, CaSO4.",
+        "ms": "Semua garam sulfat larut kecuali plumbum(II) sulfat, PbSO4, barium sulfat, BaSO4 dan kalsium sulfat, CaSO4."
+      }
+    },
+    {
+      "id": "carbonates",
+      "anions": [
+        "CO3"
+      ],
+      "soluble": false,
+      "except": [],
+      "text": {
+        "en": "All carbonate salts are insoluble except sodium, potassium and ammonium carbonate.",
+        "ms": "Semua garam karbonat tak larut kecuali natrium, kalium dan ammonium karbonat."
+      }
+    },
+    {
+      "id": "iodides",
+      "anions": [
+        "I"
+      ],
+      "soluble": true,
+      "except": [
+        [
+          "Pb",
+          "I"
+        ],
+        [
+          "Ag",
+          "I"
+        ]
+      ],
+      "text": {
+        "en": "Lead(II) iodide, PbI2 is an insoluble yellow salt. It dissolves in hot water and recrystallises on cooling.",
+        "ms": "Plumbum(II) iodida, PbI2 ialah garam kuning yang tak larut. Ia larut dalam air panas dan menghablur semula apabila disejukkan."
+      }
+    },
+    {
+      "id": "chromates",
+      "anions": [
+        "CrO4"
+      ],
+      "soluble": false,
+      "except": [],
+      "text": {
+        "en": "Lead(II) chromate(VI), PbCrO4 and barium chromate(VI), BaCrO4 are insoluble yellow salts.",
+        "ms": "Plumbum(II) kromat(VI), PbCrO4 dan barium kromat(VI), BaCrO4 ialah garam kuning yang tak larut."
+      }
+    },
+    {
+      "id": "hydroxides",
+      "anions": [
+        "OH"
+      ],
+      "soluble": false,
+      "except": [],
+      "text": {
+        "en": "Metal hydroxides are insoluble except NaOH and KOH. Ca(OH)2 and Ba(OH)2 are slightly soluble.",
+        "ms": "Hidroksida logam tak larut kecuali NaOH dan KOH. Ca(OH)2 dan Ba(OH)2 sedikit larut."
+      }
+    }
+  ],
+  "soluble_in_hot_water": [
+    "PbCl2",
+    "PbI2"
+  ],
+  "colours": {
+    "default": {
+      "name": {
+        "en": "white",
+        "ms": "putih"
+      },
+      "hex": "#f3f5f4"
+    },
+    "CuSO4": {
+      "name": {
+        "en": "blue",
+        "ms": "biru"
+      },
+      "hex": "#2277d6"
+    },
+    "Cu(NO3)2": {
+      "name": {
+        "en": "blue",
+        "ms": "biru"
+      },
+      "hex": "#2a86dd"
+    },
+    "CuCl2": {
+      "name": {
+        "en": "green",
+        "ms": "hijau"
+      },
+      "hex": "#3fae8a"
+    },
+    "CuCO3": {
+      "name": {
+        "en": "green",
+        "ms": "hijau"
+      },
+      "hex": "#3f9e6d"
+    },
+    "CuO": {
+      "name": {
+        "en": "black",
+        "ms": "hitam"
+      },
+      "hex": "#1d1e22"
+    },
+    "Cu(OH)2": {
+      "name": {
+        "en": "blue",
+        "ms": "biru"
+      },
+      "hex": "#4d9be8"
+    },
+    "FeSO4": {
+      "name": {
+        "en": "pale green",
+        "ms": "hijau muda"
+      },
+      "hex": "#a9d8a6"
+    },
+    "FeCl2": {
+      "name": {
+        "en": "pale green",
+        "ms": "hijau muda"
+      },
+      "hex": "#a4d49b"
+    },
+    "Fe(NO3)2": {
+      "name": {
+        "en": "pale green",
+        "ms": "hijau muda"
+      },
+      "hex": "#b0dcab"
+    },
+    "FeCO3": {
+      "name": {
+        "en": "green",
+        "ms": "hijau"
+      },
+      "hex": "#93b98a"
+    },
+    "Fe(OH)2": {
+      "name": {
+        "en": "dirty green",
+        "ms": "hijau kotor"
+      },
+      "hex": "#5f8a5b"
+    },
+    "Fe2(SO4)3": {
+      "name": {
+        "en": "brown",
+        "ms": "perang"
+      },
+      "hex": "#b57a3c"
+    },
+    "FeCl3": {
+      "name": {
+        "en": "brown",
+        "ms": "perang"
+      },
+      "hex": "#b3702c"
+    },
+    "Fe(NO3)3": {
+      "name": {
+        "en": "brown",
+        "ms": "perang"
+      },
+      "hex": "#bb8046"
+    },
+    "Fe(OH)3": {
+      "name": {
+        "en": "brown",
+        "ms": "perang"
+      },
+      "hex": "#96501f"
+    },
+    "Fe2O3": {
+      "name": {
+        "en": "reddish-brown",
+        "ms": "perang kemerahan"
+      },
+      "hex": "#8a3b22"
+    },
+    "PbI2": {
+      "name": {
+        "en": "yellow",
+        "ms": "kuning"
+      },
+      "hex": "#f5cf1b"
+    },
+    "PbCrO4": {
+      "name": {
+        "en": "yellow",
+        "ms": "kuning"
+      },
+      "hex": "#f2bd17"
+    },
+    "BaCrO4": {
+      "name": {
+        "en": "yellow",
+        "ms": "kuning"
+      },
+      "hex": "#f0dc5a"
+    },
+    "AgI": {
+      "name": {
+        "en": "yellow",
+        "ms": "kuning"
+      },
+      "hex": "#efe07a"
+    }
+  }
+}

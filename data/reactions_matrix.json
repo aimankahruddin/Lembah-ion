@@ -1,0 +1,2948 @@
+{
+  "_meta": {
+    "syllabus": "KSSM Form 4 Chapter 6",
+    "schema": "trigger.needs lists the tags that must all be present on a target. Reactants, products and state symbols are read from balanced_equation, so they can never disagree with it. \"^\" marks a charge and \"<=>\" a reversible arrow.",
+    "tags": "dry:X, water, acid:X, alkali:X, solid:X, ion:X, heat"
+  },
+  "reactions": [
+    {
+      "id": "ionise_HCl",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets hydrochloric acid ionise",
+        "ms": "Air membolehkan asid hidroklorik mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:HCl",
+          "water"
+        ]
+      },
+      "balanced_equation": "HCl(g) + H2O(l) -> H3O^+(aq) + Cl^-(aq)",
+      "ionic_equation": "HCl(aq) -> H^+(aq) + Cl^-(aq)",
+      "observation": {
+        "en": "Moist blue litmus paper turns red. Without water, the blue litmus paper does not change.",
+        "ms": "Kertas litmus biru lembap bertukar menjadi merah. Tanpa air, kertas litmus biru tidak berubah."
+      },
+      "takeaway": {
+        "en": "Without water the acid stays as molecules, so no free moving H+ ions and no acidic properties.",
+        "ms": "Tanpa air, asid kekal sebagai molekul, maka tiada ion H+ yang bebas bergerak dan tiada sifat asid."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "ionise_H2SO4",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets sulphuric acid ionise",
+        "ms": "Air membolehkan asid sulfurik mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:H2SO4",
+          "water"
+        ]
+      },
+      "balanced_equation": "H2SO4(l) + 2H2O(l) -> 2H3O^+(aq) + SO4^2-(aq)",
+      "ionic_equation": "H2SO4(aq) -> 2H^+(aq) + SO4^2-(aq)",
+      "observation": {
+        "en": "Moist blue litmus paper turns red. Without water, the blue litmus paper does not change.",
+        "ms": "Kertas litmus biru lembap bertukar menjadi merah. Tanpa air, kertas litmus biru tidak berubah."
+      },
+      "takeaway": {
+        "en": "Without water the acid stays as molecules, so no free moving H+ ions and no acidic properties.",
+        "ms": "Tanpa air, asid kekal sebagai molekul, maka tiada ion H+ yang bebas bergerak dan tiada sifat asid."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "ionise_HNO3",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets nitric acid ionise",
+        "ms": "Air membolehkan asid nitrik mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:HNO3",
+          "water"
+        ]
+      },
+      "balanced_equation": "HNO3(l) + H2O(l) -> H3O^+(aq) + NO3^-(aq)",
+      "ionic_equation": "HNO3(aq) -> H^+(aq) + NO3^-(aq)",
+      "observation": {
+        "en": "Moist blue litmus paper turns red. Without water, the blue litmus paper does not change.",
+        "ms": "Kertas litmus biru lembap bertukar menjadi merah. Tanpa air, kertas litmus biru tidak berubah."
+      },
+      "takeaway": {
+        "en": "Without water the acid stays as molecules, so no free moving H+ ions and no acidic properties.",
+        "ms": "Tanpa air, asid kekal sebagai molekul, maka tiada ion H+ yang bebas bergerak dan tiada sifat asid."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "ionise_CH3COOH",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets ethanoic acid ionise",
+        "ms": "Air membolehkan asid etanoik mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:CH3COOH",
+          "water"
+        ]
+      },
+      "balanced_equation": "CH3COOH(l) + H2O(l) <=> CH3COO^-(aq) + H3O^+(aq)",
+      "ionic_equation": "CH3COOH(aq) <=> CH3COO^-(aq) + H^+(aq)",
+      "observation": {
+        "en": "Moist blue litmus paper turns red. Without water, the blue litmus paper does not change.",
+        "ms": "Kertas litmus biru lembap bertukar menjadi merah. Tanpa air, kertas litmus biru tidak berubah."
+      },
+      "takeaway": {
+        "en": "H+ ions form only when water is present, and a weak acid ionises partially.",
+        "ms": "Ion H+ terbentuk hanya apabila air hadir, dan asid lemah mengion separa."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "ionise_NaOH",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets sodium hydroxide ionise",
+        "ms": "Air membolehkan natrium hidroksida mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:NaOH",
+          "water"
+        ]
+      },
+      "balanced_equation": "NaOH(s) -> Na^+(aq) + OH^-(aq)",
+      "ionic_equation": "NaOH(aq) -> Na^+(aq) + OH^-(aq)",
+      "observation": {
+        "en": "Moist red litmus paper turns blue. Without water, the red litmus paper does not change.",
+        "ms": "Kertas litmus merah lembap bertukar menjadi biru. Tanpa air, kertas litmus merah tidak berubah."
+      },
+      "takeaway": {
+        "en": "Without water the ions are fixed in the solid lattice, so no free moving OH- ions and no alkaline properties.",
+        "ms": "Tanpa air, ion terikat dalam kekisi pepejal, maka tiada ion OH- yang bebas bergerak dan tiada sifat alkali."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "ionise_KOH",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets potassium hydroxide ionise",
+        "ms": "Air membolehkan kalium hidroksida mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:KOH",
+          "water"
+        ]
+      },
+      "balanced_equation": "KOH(s) -> K^+(aq) + OH^-(aq)",
+      "ionic_equation": "KOH(aq) -> K^+(aq) + OH^-(aq)",
+      "observation": {
+        "en": "Moist red litmus paper turns blue. Without water, the red litmus paper does not change.",
+        "ms": "Kertas litmus merah lembap bertukar menjadi biru. Tanpa air, kertas litmus merah tidak berubah."
+      },
+      "takeaway": {
+        "en": "Without water the ions are fixed in the solid lattice, so no free moving OH- ions and no alkaline properties.",
+        "ms": "Tanpa air, ion terikat dalam kekisi pepejal, maka tiada ion OH- yang bebas bergerak dan tiada sifat alkali."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "ionise_NH3",
+      "subtopic_id": "6.1",
+      "family": "ionisation",
+      "name": {
+        "en": "Water lets ammonia ionise",
+        "ms": "Air membolehkan ammonia mengion"
+      },
+      "trigger": {
+        "needs": [
+          "dry:NH3",
+          "water"
+        ]
+      },
+      "balanced_equation": "NH3(g) + H2O(l) <=> NH4^+(aq) + OH^-(aq)",
+      "ionic_equation": "NH3(aq) + H2O(l) <=> NH4^+(aq) + OH^-(aq)",
+      "observation": {
+        "en": "Moist red litmus paper turns blue. Without water, the red litmus paper does not change.",
+        "ms": "Kertas litmus merah lembap bertukar menjadi biru. Tanpa air, kertas litmus merah tidak berubah."
+      },
+      "takeaway": {
+        "en": "OH- ions form only when water is present, and a weak alkali ionises partially.",
+        "ms": "Ion OH- terbentuk hanya apabila air hadir, dan alkali lemah mengion separa."
+      },
+      "effect": {
+        "type": "ionise",
+        "damage": 6,
+        "vfx": "ions"
+      }
+    },
+    {
+      "id": "neut_HCl_NaOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "hydrochloric acid + sodium hydroxide",
+        "ms": "asid hidroklorik + natrium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "alkali:NaOH"
+        ]
+      },
+      "balanced_equation": "HCl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l)",
+      "ionic_equation": "H^+(aq) + OH^-(aq) -> H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + alkali gives salt and water only.",
+        "ms": "Asid + alkali menghasilkan garam dan air sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_HCl_KOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "hydrochloric acid + potassium hydroxide",
+        "ms": "asid hidroklorik + kalium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "alkali:KOH"
+        ]
+      },
+      "balanced_equation": "HCl(aq) + KOH(aq) -> KCl(aq) + H2O(l)",
+      "ionic_equation": "H^+(aq) + OH^-(aq) -> H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + alkali gives salt and water only.",
+        "ms": "Asid + alkali menghasilkan garam dan air sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_HCl_NH3",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "hydrochloric acid + ammonia",
+        "ms": "asid hidroklorik + ammonia"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "alkali:NH3"
+        ]
+      },
+      "balanced_equation": "HCl(aq) + NH3(aq) -> NH4Cl(aq)",
+      "ionic_equation": "H^+(aq) + NH3(aq) -> NH4^+(aq)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + ammonia solution gives an ammonium salt only.",
+        "ms": "Asid + larutan ammonia menghasilkan garam ammonium sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_H2SO4_NaOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 2
+      },
+      "name": {
+        "en": "sulphuric acid + sodium hydroxide",
+        "ms": "asid sulfurik + natrium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "alkali:NaOH"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + 2NaOH(aq) -> Na2SO4(aq) + 2H2O(l)",
+      "ionic_equation": "H^+(aq) + OH^-(aq) -> H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Sulphuric acid is diprotic: 1 mol of acid needs 2 mol of this alkali.",
+        "ms": "Asid sulfurik ialah asid diprotik: 1 mol asid memerlukan 2 mol alkali ini."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_H2SO4_KOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 2
+      },
+      "name": {
+        "en": "sulphuric acid + potassium hydroxide",
+        "ms": "asid sulfurik + kalium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "alkali:KOH"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + 2KOH(aq) -> K2SO4(aq) + 2H2O(l)",
+      "ionic_equation": "H^+(aq) + OH^-(aq) -> H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Sulphuric acid is diprotic: 1 mol of acid needs 2 mol of this alkali.",
+        "ms": "Asid sulfurik ialah asid diprotik: 1 mol asid memerlukan 2 mol alkali ini."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_H2SO4_NH3",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 2
+      },
+      "name": {
+        "en": "sulphuric acid + ammonia",
+        "ms": "asid sulfurik + ammonia"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "alkali:NH3"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + 2NH3(aq) -> (NH4)2SO4(aq)",
+      "ionic_equation": "H^+(aq) + NH3(aq) -> NH4^+(aq)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Sulphuric acid is diprotic: 1 mol of acid needs 2 mol of this alkali.",
+        "ms": "Asid sulfurik ialah asid diprotik: 1 mol asid memerlukan 2 mol alkali ini."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_HNO3_NaOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "nitric acid + sodium hydroxide",
+        "ms": "asid nitrik + natrium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "alkali:NaOH"
+        ]
+      },
+      "balanced_equation": "HNO3(aq) + NaOH(aq) -> NaNO3(aq) + H2O(l)",
+      "ionic_equation": "H^+(aq) + OH^-(aq) -> H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + alkali gives salt and water only.",
+        "ms": "Asid + alkali menghasilkan garam dan air sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_HNO3_KOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "nitric acid + potassium hydroxide",
+        "ms": "asid nitrik + kalium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "alkali:KOH"
+        ]
+      },
+      "balanced_equation": "HNO3(aq) + KOH(aq) -> KNO3(aq) + H2O(l)",
+      "ionic_equation": "H^+(aq) + OH^-(aq) -> H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + alkali gives salt and water only.",
+        "ms": "Asid + alkali menghasilkan garam dan air sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_HNO3_NH3",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "nitric acid + ammonia",
+        "ms": "asid nitrik + ammonia"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "alkali:NH3"
+        ]
+      },
+      "balanced_equation": "HNO3(aq) + NH3(aq) -> NH4NO3(aq)",
+      "ionic_equation": "H^+(aq) + NH3(aq) -> NH4^+(aq)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + ammonia solution gives an ammonium salt only.",
+        "ms": "Asid + larutan ammonia menghasilkan garam ammonium sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_CH3COOH_NaOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "ethanoic acid + sodium hydroxide",
+        "ms": "asid etanoik + natrium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "alkali:NaOH"
+        ]
+      },
+      "balanced_equation": "CH3COOH(aq) + NaOH(aq) -> CH3COONa(aq) + H2O(l)",
+      "ionic_equation": "CH3COOH(aq) + OH^-(aq) -> CH3COO^-(aq) + H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + alkali gives salt and water only.",
+        "ms": "Asid + alkali menghasilkan garam dan air sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_CH3COOH_KOH",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "ethanoic acid + potassium hydroxide",
+        "ms": "asid etanoik + kalium hidroksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "alkali:KOH"
+        ]
+      },
+      "balanced_equation": "CH3COOH(aq) + KOH(aq) -> CH3COOK(aq) + H2O(l)",
+      "ionic_equation": "CH3COOH(aq) + OH^-(aq) -> CH3COO^-(aq) + H2O(l)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + alkali gives salt and water only.",
+        "ms": "Asid + alkali menghasilkan garam dan air sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "neut_CH3COOH_NH3",
+      "subtopic_id": "6.4",
+      "also": [
+        "6.7"
+      ],
+      "family": "neutralisation",
+      "mole_ratio": {
+        "a": 1,
+        "b": 1
+      },
+      "name": {
+        "en": "ethanoic acid + ammonia",
+        "ms": "asid etanoik + ammonia"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "alkali:NH3"
+        ]
+      },
+      "balanced_equation": "CH3COOH(aq) + NH3(aq) -> CH3COONH4(aq)",
+      "ionic_equation": "CH3COOH(aq) + NH3(aq) -> CH3COO^-(aq) + NH4^+(aq)",
+      "observation": {
+        "en": "The colourless mixture becomes warm. Its pH moves towards 7.",
+        "ms": "Campuran tidak berwarna menjadi panas. Nilai pH menghampiri 7."
+      },
+      "takeaway": {
+        "en": "Acid + ammonia solution gives an ammonium salt only.",
+        "ms": "Asid + larutan ammonia menghasilkan garam ammonium sahaja."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 34,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "metal_Mg_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "hydrochloric acid + magnesium",
+        "ms": "asid hidroklorik + magnesium"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:Mg"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + Mg(s) -> MgCl2(aq) + H2(g)",
+      "ionic_equation": "Mg(s) + 2H^+(aq) -> Mg^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The magnesium dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Magnesium melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Mg_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "sulphuric acid + magnesium",
+        "ms": "asid sulfurik + magnesium"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:Mg"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + Mg(s) -> MgSO4(aq) + H2(g)",
+      "ionic_equation": "Mg(s) + 2H^+(aq) -> Mg^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The magnesium dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Magnesium melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Mg_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "nitric acid + magnesium",
+        "ms": "asid nitrik + magnesium"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:Mg"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + Mg(s) -> Mg(NO3)2(aq) + H2(g)",
+      "ionic_equation": "Mg(s) + 2H^+(aq) -> Mg^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The magnesium dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Magnesium melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      },
+      "simplification": {
+        "en": "SPM-level equation. Real nitric acid is also an oxidising agent, so it can give nitrogen oxides instead of hydrogen.",
+        "ms": "Persamaan peringkat SPM. Asid nitrik sebenar juga agen pengoksidaan, jadi ia boleh menghasilkan oksida nitrogen dan bukan hidrogen."
+      }
+    },
+    {
+      "id": "metal_Mg_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "ethanoic acid + magnesium",
+        "ms": "asid etanoik + magnesium"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:Mg"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + Mg(s) -> (CH3COO)2Mg(aq) + H2(g)",
+      "ionic_equation": "Mg(s) + 2CH3COOH(aq) -> Mg^2+(aq) + 2CH3COO^-(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The magnesium dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Magnesium melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 22,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Zn_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "hydrochloric acid + zinc",
+        "ms": "asid hidroklorik + zink"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:Zn"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + Zn(s) -> ZnCl2(aq) + H2(g)",
+      "ionic_equation": "Zn(s) + 2H^+(aq) -> Zn^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The zinc dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Zink melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Zn_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "sulphuric acid + zinc",
+        "ms": "asid sulfurik + zink"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:Zn"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + Zn(s) -> ZnSO4(aq) + H2(g)",
+      "ionic_equation": "Zn(s) + 2H^+(aq) -> Zn^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The zinc dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Zink melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Zn_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "nitric acid + zinc",
+        "ms": "asid nitrik + zink"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:Zn"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + Zn(s) -> Zn(NO3)2(aq) + H2(g)",
+      "ionic_equation": "Zn(s) + 2H^+(aq) -> Zn^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The zinc dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Zink melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      },
+      "simplification": {
+        "en": "SPM-level equation. Real nitric acid is also an oxidising agent, so it can give nitrogen oxides instead of hydrogen.",
+        "ms": "Persamaan peringkat SPM. Asid nitrik sebenar juga agen pengoksidaan, jadi ia boleh menghasilkan oksida nitrogen dan bukan hidrogen."
+      }
+    },
+    {
+      "id": "metal_Zn_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "ethanoic acid + zinc",
+        "ms": "asid etanoik + zink"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:Zn"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + Zn(s) -> (CH3COO)2Zn(aq) + H2(g)",
+      "ionic_equation": "Zn(s) + 2CH3COOH(aq) -> Zn^2+(aq) + 2CH3COO^-(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The zinc dissolves to form a colourless solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Zink melarut membentuk larutan tidak berwarna. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 22,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Fe_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "hydrochloric acid + iron",
+        "ms": "asid hidroklorik + besi"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:Fe"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + Fe(s) -> FeCl2(aq) + H2(g)",
+      "ionic_equation": "Fe(s) + 2H^+(aq) -> Fe^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The iron dissolves to form a pale green solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Besi melarut membentuk larutan hijau muda. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Fe_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "sulphuric acid + iron",
+        "ms": "asid sulfurik + besi"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:Fe"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + Fe(s) -> FeSO4(aq) + H2(g)",
+      "ionic_equation": "Fe(s) + 2H^+(aq) -> Fe^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The iron dissolves to form a pale green solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Besi melarut membentuk larutan hijau muda. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Fe_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "nitric acid + iron",
+        "ms": "asid nitrik + besi"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:Fe"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + Fe(s) -> Fe(NO3)2(aq) + H2(g)",
+      "ionic_equation": "Fe(s) + 2H^+(aq) -> Fe^2+(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The iron dissolves to form a pale green solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Besi melarut membentuk larutan hijau muda. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 38,
+        "vfx": "hydrogen"
+      },
+      "simplification": {
+        "en": "SPM-level equation. Real nitric acid is also an oxidising agent, so it can give nitrogen oxides instead of hydrogen.",
+        "ms": "Persamaan peringkat SPM. Asid nitrik sebenar juga agen pengoksidaan, jadi ia boleh menghasilkan oksida nitrogen dan bukan hidrogen."
+      }
+    },
+    {
+      "id": "metal_Fe_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "name": {
+        "en": "ethanoic acid + iron",
+        "ms": "asid etanoik + besi"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:Fe"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + Fe(s) -> (CH3COO)2Fe(aq) + H2(g)",
+      "ionic_equation": "Fe(s) + 2CH3COOH(aq) -> Fe^2+(aq) + 2CH3COO^-(aq) + H2(g)",
+      "observation": {
+        "en": "Effervescence occurs. The iron dissolves to form a pale green solution. The gas gives a \"pop\" sound with a burning wooden splinter.",
+        "ms": "Pembuakan berlaku. Besi melarut membentuk larutan hijau muda. Gas menghasilkan bunyi \"pop\" dengan kayu uji menyala."
+      },
+      "takeaway": {
+        "en": "Acid + reactive metal gives salt and hydrogen gas. Metals below hydrogen, such as copper, do not react with dilute acid.",
+        "ms": "Asid + logam reaktif menghasilkan garam dan gas hidrogen. Logam di bawah hidrogen seperti kuprum tidak bertindak balas dengan asid cair."
+      },
+      "gas": "H2",
+      "effect": {
+        "type": "explosion",
+        "damage": 22,
+        "vfx": "hydrogen"
+      }
+    },
+    {
+      "id": "metal_Cu_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "no_reaction": true,
+      "name": {
+        "en": "hydrochloric acid + copper",
+        "ms": "asid hidroklorik + kuprum"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:Cu"
+        ]
+      },
+      "balanced_equation": null,
+      "ionic_equation": null,
+      "observation": {
+        "en": "No change. No gas bubbles are released and the copper stays brown.",
+        "ms": "Tiada perubahan. Tiada gelembung gas dibebaskan dan kuprum kekal berwarna perang."
+      },
+      "takeaway": {
+        "en": "Copper is less reactive than hydrogen, so it does not displace hydrogen from a dilute acid. Use copper(II) oxide or copper(II) carbonate instead.",
+        "ms": "Kuprum kurang reaktif daripada hidrogen, jadi ia tidak menyesarkan hidrogen daripada asid cair. Gunakan kuprum(II) oksida atau kuprum(II) karbonat."
+      },
+      "effect": {
+        "type": "none",
+        "damage": 0,
+        "vfx": "none"
+      }
+    },
+    {
+      "id": "metal_Cu_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "no_reaction": true,
+      "name": {
+        "en": "sulphuric acid + copper",
+        "ms": "asid sulfurik + kuprum"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:Cu"
+        ]
+      },
+      "balanced_equation": null,
+      "ionic_equation": null,
+      "observation": {
+        "en": "No change. No gas bubbles are released and the copper stays brown.",
+        "ms": "Tiada perubahan. Tiada gelembung gas dibebaskan dan kuprum kekal berwarna perang."
+      },
+      "takeaway": {
+        "en": "Copper is less reactive than hydrogen, so it does not displace hydrogen from a dilute acid. Use copper(II) oxide or copper(II) carbonate instead.",
+        "ms": "Kuprum kurang reaktif daripada hidrogen, jadi ia tidak menyesarkan hidrogen daripada asid cair. Gunakan kuprum(II) oksida atau kuprum(II) karbonat."
+      },
+      "effect": {
+        "type": "none",
+        "damage": 0,
+        "vfx": "none"
+      }
+    },
+    {
+      "id": "metal_Cu_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "no_reaction": true,
+      "name": {
+        "en": "nitric acid + copper",
+        "ms": "asid nitrik + kuprum"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:Cu"
+        ]
+      },
+      "balanced_equation": null,
+      "ionic_equation": null,
+      "observation": {
+        "en": "No change. No gas bubbles are released and the copper stays brown.",
+        "ms": "Tiada perubahan. Tiada gelembung gas dibebaskan dan kuprum kekal berwarna perang."
+      },
+      "takeaway": {
+        "en": "Copper is less reactive than hydrogen, so it does not displace hydrogen from a dilute acid. Use copper(II) oxide or copper(II) carbonate instead.",
+        "ms": "Kuprum kurang reaktif daripada hidrogen, jadi ia tidak menyesarkan hidrogen daripada asid cair. Gunakan kuprum(II) oksida atau kuprum(II) karbonat."
+      },
+      "simplification": {
+        "en": "Beyond SPM: nitric acid can slowly oxidise copper and give nitrogen oxides, but it still gives no hydrogen.",
+        "ms": "Luar silibus SPM: asid nitrik boleh mengoksidakan kuprum secara perlahan dan memberi oksida nitrogen, tetapi tetap tiada hidrogen."
+      },
+      "effect": {
+        "type": "none",
+        "damage": 0,
+        "vfx": "none"
+      }
+    },
+    {
+      "id": "metal_Cu_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_metal",
+      "no_reaction": true,
+      "name": {
+        "en": "ethanoic acid + copper",
+        "ms": "asid etanoik + kuprum"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:Cu"
+        ]
+      },
+      "balanced_equation": null,
+      "ionic_equation": null,
+      "observation": {
+        "en": "No change. No gas bubbles are released and the copper stays brown.",
+        "ms": "Tiada perubahan. Tiada gelembung gas dibebaskan dan kuprum kekal berwarna perang."
+      },
+      "takeaway": {
+        "en": "Copper is less reactive than hydrogen, so it does not displace hydrogen from a dilute acid. Use copper(II) oxide or copper(II) carbonate instead.",
+        "ms": "Kuprum kurang reaktif daripada hidrogen, jadi ia tidak menyesarkan hidrogen daripada asid cair. Gunakan kuprum(II) oksida atau kuprum(II) karbonat."
+      },
+      "effect": {
+        "type": "none",
+        "damage": 0,
+        "vfx": "none"
+      }
+    },
+    {
+      "id": "carb_Ca_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "hydrochloric acid + calcium carbonate",
+        "ms": "asid hidroklorik + kalsium karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:CaCO3"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + CaCO3(s) -> CaCl2(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CaCO3(s) + 2H^+(aq) -> Ca^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Ca_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "sulphuric acid + calcium carbonate",
+        "ms": "asid sulfurik + kalsium karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:CaCO3"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + CaCO3(s) -> CaSO4(s) + CO2(g) + H2O(l)",
+      "ionic_equation": "CaCO3(s) + 2H^+(aq) + SO4^2-(aq) -> CaSO4(s) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs, then slows and stops. A layer of insoluble white calcium sulphate covers the solid.",
+        "ms": "Pembuakan berlaku, kemudian perlahan dan terhenti. Lapisan kalsium sulfat putih yang tak larut menyaluti pepejal."
+      },
+      "takeaway": {
+        "en": "CaSO4 is insoluble, so it coats the marble and stops the reaction. Pick HCl or HNO3 for calcium carbonate.",
+        "ms": "CaSO4 tak larut, jadi ia menyaluti marmar dan menghentikan tindak balas. Pilih HCl atau HNO3 untuk kalsium karbonat."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 8,
+        "vfx": "fizz",
+        "shield": 15
+      }
+    },
+    {
+      "id": "carb_Ca_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "nitric acid + calcium carbonate",
+        "ms": "asid nitrik + kalsium karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:CaCO3"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + CaCO3(s) -> Ca(NO3)2(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CaCO3(s) + 2H^+(aq) -> Ca^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Ca_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "ethanoic acid + calcium carbonate",
+        "ms": "asid etanoik + kalsium karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:CaCO3"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + CaCO3(s) -> (CH3COO)2Ca(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CaCO3(s) + 2CH3COOH(aq) -> Ca^2+(aq) + 2CH3COO^-(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 18,
+        "vfx": "fizz",
+        "shield": 35
+      }
+    },
+    {
+      "id": "carb_Cu_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "hydrochloric acid + copper(II) carbonate",
+        "ms": "asid hidroklorik + kuprum(II) karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:CuCO3"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + CuCO3(s) -> CuCl2(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CuCO3(s) + 2H^+(aq) -> Cu^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The green solid dissolves to form a blue solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal hijau melarut membentuk larutan biru. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Cu_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "sulphuric acid + copper(II) carbonate",
+        "ms": "asid sulfurik + kuprum(II) karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:CuCO3"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + CuCO3(s) -> CuSO4(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CuCO3(s) + 2H^+(aq) -> Cu^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The green solid dissolves to form a blue solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal hijau melarut membentuk larutan biru. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Cu_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "nitric acid + copper(II) carbonate",
+        "ms": "asid nitrik + kuprum(II) karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:CuCO3"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + CuCO3(s) -> Cu(NO3)2(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CuCO3(s) + 2H^+(aq) -> Cu^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The green solid dissolves to form a blue solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal hijau melarut membentuk larutan biru. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Cu_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "ethanoic acid + copper(II) carbonate",
+        "ms": "asid etanoik + kuprum(II) karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:CuCO3"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + CuCO3(s) -> (CH3COO)2Cu(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "CuCO3(s) + 2CH3COOH(aq) -> Cu^2+(aq) + 2CH3COO^-(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The green solid dissolves to form a blue solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal hijau melarut membentuk larutan biru. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 18,
+        "vfx": "fizz",
+        "shield": 35
+      }
+    },
+    {
+      "id": "carb_Zn_HCl",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "hydrochloric acid + zinc carbonate",
+        "ms": "asid hidroklorik + zink karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:ZnCO3"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + ZnCO3(s) -> ZnCl2(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "ZnCO3(s) + 2H^+(aq) -> Zn^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Zn_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "sulphuric acid + zinc carbonate",
+        "ms": "asid sulfurik + zink karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:ZnCO3"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + ZnCO3(s) -> ZnSO4(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "ZnCO3(s) + 2H^+(aq) -> Zn^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Zn_HNO3",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "nitric acid + zinc carbonate",
+        "ms": "asid nitrik + zink karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:ZnCO3"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + ZnCO3(s) -> Zn(NO3)2(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "ZnCO3(s) + 2H^+(aq) -> Zn^2+(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 32,
+        "vfx": "fizz",
+        "shield": 100
+      }
+    },
+    {
+      "id": "carb_Zn_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "acid_carbonate",
+      "name": {
+        "en": "ethanoic acid + zinc carbonate",
+        "ms": "asid etanoik + zink karbonat"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:ZnCO3"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + ZnCO3(s) -> (CH3COO)2Zn(aq) + CO2(g) + H2O(l)",
+      "ionic_equation": "ZnCO3(s) + 2CH3COOH(aq) -> Zn^2+(aq) + 2CH3COO^-(aq) + CO2(g) + H2O(l)",
+      "observation": {
+        "en": "Effervescence occurs. The white solid dissolves to form a colourless solution. The gas turns limewater chalky.",
+        "ms": "Pembuakan berlaku. Pepejal putih melarut membentuk larutan tidak berwarna. Gas mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Acid + metal carbonate gives salt, water and carbon dioxide gas.",
+        "ms": "Asid + karbonat logam menghasilkan garam, air dan gas karbon dioksida."
+      },
+      "gas": "CO2",
+      "effect": {
+        "type": "shield_break",
+        "damage": 18,
+        "vfx": "fizz",
+        "shield": 35
+      }
+    },
+    {
+      "id": "heat_Cu",
+      "subtopic_id": "6.4",
+      "family": "oxide",
+      "name": {
+        "en": "Heating copper in air",
+        "ms": "Memanaskan kuprum dalam udara"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Cu"
+        ]
+      },
+      "balanced_equation": "2Cu(s) + O2(g) -> 2CuO(s)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The brown copper becomes coated with a black solid, copper(II) oxide.",
+        "ms": "Kuprum berwarna perang disaluti pepejal hitam, iaitu kuprum(II) oksida."
+      },
+      "takeaway": {
+        "en": "Copper does not react with dilute acid, but copper(II) oxide is a base and does.",
+        "ms": "Kuprum tidak bertindak balas dengan asid cair, tetapi kuprum(II) oksida ialah bes dan bertindak balas."
+      },
+      "effect": {
+        "type": "transform",
+        "damage": 10,
+        "vfx": "heat",
+        "becomes": "CuO"
+      }
+    },
+    {
+      "id": "oxide_Cu_HCl",
+      "subtopic_id": "6.4",
+      "family": "oxide",
+      "name": {
+        "en": "hydrochloric acid + copper(II) oxide",
+        "ms": "asid hidroklorik + kuprum(II) oksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HCl",
+          "solid:CuO"
+        ]
+      },
+      "balanced_equation": "2HCl(aq) + CuO(s) -> CuCl2(aq) + H2O(l)",
+      "ionic_equation": "CuO(s) + 2H^+(aq) -> Cu^2+(aq) + H2O(l)",
+      "observation": {
+        "en": "The black solid dissolves to form a blue solution.",
+        "ms": "Pepejal hitam melarut membentuk larutan biru."
+      },
+      "takeaway": {
+        "en": "Acid + base (metal oxide) gives salt and water. No gas is released.",
+        "ms": "Asid + bes (oksida logam) menghasilkan garam dan air. Tiada gas dibebaskan."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 46,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "oxide_Cu_H2SO4",
+      "subtopic_id": "6.4",
+      "family": "oxide",
+      "name": {
+        "en": "sulphuric acid + copper(II) oxide",
+        "ms": "asid sulfurik + kuprum(II) oksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:H2SO4",
+          "solid:CuO"
+        ]
+      },
+      "balanced_equation": "H2SO4(aq) + CuO(s) -> CuSO4(aq) + H2O(l)",
+      "ionic_equation": "CuO(s) + 2H^+(aq) -> Cu^2+(aq) + H2O(l)",
+      "observation": {
+        "en": "The black solid dissolves to form a blue solution.",
+        "ms": "Pepejal hitam melarut membentuk larutan biru."
+      },
+      "takeaway": {
+        "en": "Acid + base (metal oxide) gives salt and water. No gas is released.",
+        "ms": "Asid + bes (oksida logam) menghasilkan garam dan air. Tiada gas dibebaskan."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 46,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "oxide_Cu_HNO3",
+      "subtopic_id": "6.4",
+      "family": "oxide",
+      "name": {
+        "en": "nitric acid + copper(II) oxide",
+        "ms": "asid nitrik + kuprum(II) oksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:HNO3",
+          "solid:CuO"
+        ]
+      },
+      "balanced_equation": "2HNO3(aq) + CuO(s) -> Cu(NO3)2(aq) + H2O(l)",
+      "ionic_equation": "CuO(s) + 2H^+(aq) -> Cu^2+(aq) + H2O(l)",
+      "observation": {
+        "en": "The black solid dissolves to form a blue solution.",
+        "ms": "Pepejal hitam melarut membentuk larutan biru."
+      },
+      "takeaway": {
+        "en": "Acid + base (metal oxide) gives salt and water. No gas is released.",
+        "ms": "Asid + bes (oksida logam) menghasilkan garam dan air. Tiada gas dibebaskan."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 46,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "oxide_Cu_CH3COOH",
+      "subtopic_id": "6.4",
+      "family": "oxide",
+      "name": {
+        "en": "ethanoic acid + copper(II) oxide",
+        "ms": "asid etanoik + kuprum(II) oksida"
+      },
+      "trigger": {
+        "needs": [
+          "acid:CH3COOH",
+          "solid:CuO"
+        ]
+      },
+      "balanced_equation": "2CH3COOH(aq) + CuO(s) -> (CH3COO)2Cu(aq) + H2O(l)",
+      "ionic_equation": "CuO(s) + 2CH3COOH(aq) -> Cu^2+(aq) + 2CH3COO^-(aq) + H2O(l)",
+      "observation": {
+        "en": "The black solid dissolves to form a blue solution.",
+        "ms": "Pepejal hitam melarut membentuk larutan biru."
+      },
+      "takeaway": {
+        "en": "Acid + base (metal oxide) gives salt and water. No gas is released.",
+        "ms": "Asid + bes (oksida logam) menghasilkan garam dan air. Tiada gas dibebaskan."
+      },
+      "effect": {
+        "type": "neutralise",
+        "damage": 46,
+        "vfx": "neutral"
+      }
+    },
+    {
+      "id": "ammonium_NaOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_ammonium",
+      "name": {
+        "en": "ammonium chloride + sodium hydroxide + heat",
+        "ms": "ammonium klorida + natrium hidroksida + haba"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NaOH",
+          "ion:NH4",
+          "heat"
+        ]
+      },
+      "balanced_equation": "NH4Cl(aq) + NaOH(aq) -> NaCl(aq) + H2O(l) + NH3(g)",
+      "ionic_equation": "NH4^+(aq) + OH^-(aq) -> NH3(g) + H2O(l)",
+      "observation": {
+        "en": "A colourless gas with a pungent smell is released. It turns moist red litmus paper blue.",
+        "ms": "Gas tidak berwarna dengan bau sengit dibebaskan. Gas ini menukarkan kertas litmus merah lembap menjadi biru."
+      },
+      "takeaway": {
+        "en": "Alkali + ammonium salt releases ammonia gas only when the mixture is heated.",
+        "ms": "Alkali + garam ammonium membebaskan gas ammonia hanya apabila campuran dipanaskan."
+      },
+      "gas": "NH3",
+      "effect": {
+        "type": "gas_cloud",
+        "damage": 44,
+        "vfx": "ammonia"
+      }
+    },
+    {
+      "id": "ammonium_KOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_ammonium",
+      "name": {
+        "en": "ammonium chloride + potassium hydroxide + heat",
+        "ms": "ammonium klorida + kalium hidroksida + haba"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:KOH",
+          "ion:NH4",
+          "heat"
+        ]
+      },
+      "balanced_equation": "NH4Cl(aq) + KOH(aq) -> KCl(aq) + H2O(l) + NH3(g)",
+      "ionic_equation": "NH4^+(aq) + OH^-(aq) -> NH3(g) + H2O(l)",
+      "observation": {
+        "en": "A colourless gas with a pungent smell is released. It turns moist red litmus paper blue.",
+        "ms": "Gas tidak berwarna dengan bau sengit dibebaskan. Gas ini menukarkan kertas litmus merah lembap menjadi biru."
+      },
+      "takeaway": {
+        "en": "Alkali + ammonium salt releases ammonia gas only when the mixture is heated.",
+        "ms": "Alkali + garam ammonium membebaskan gas ammonia hanya apabila campuran dipanaskan."
+      },
+      "gas": "NH3",
+      "effect": {
+        "type": "gas_cloud",
+        "damage": 44,
+        "vfx": "ammonia"
+      }
+    },
+    {
+      "id": "ppt_Cu_NaOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "sodium hydroxide + copper(II) ion",
+        "ms": "natrium hidroksida + ion kuprum(II)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NaOH",
+          "ion:Cu"
+        ]
+      },
+      "balanced_equation": "CuSO4(aq) + 2NaOH(aq) -> Cu(OH)2(s) + Na2SO4(aq)",
+      "ionic_equation": "Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s)",
+      "observation": {
+        "en": "Blue precipitate formed.",
+        "ms": "Mendakan biru terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#4d9be8"
+      }
+    },
+    {
+      "id": "ppt_Cu_KOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "potassium hydroxide + copper(II) ion",
+        "ms": "kalium hidroksida + ion kuprum(II)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:KOH",
+          "ion:Cu"
+        ]
+      },
+      "balanced_equation": "CuSO4(aq) + 2KOH(aq) -> Cu(OH)2(s) + K2SO4(aq)",
+      "ionic_equation": "Cu^2+(aq) + 2OH^-(aq) -> Cu(OH)2(s)",
+      "observation": {
+        "en": "Blue precipitate formed.",
+        "ms": "Mendakan biru terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#4d9be8"
+      }
+    },
+    {
+      "id": "ppt_Cu_NH3",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "ammonia + copper(II) ion",
+        "ms": "ammonia + ion kuprum(II)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NH3",
+          "ion:Cu"
+        ]
+      },
+      "balanced_equation": "CuSO4(aq) + 2NH3(aq) + 2H2O(l) -> Cu(OH)2(s) + (NH4)2SO4(aq)",
+      "ionic_equation": "Cu^2+(aq) + 2NH3(aq) + 2H2O(l) -> Cu(OH)2(s) + 2NH4^+(aq)",
+      "observation": {
+        "en": "Blue precipitate formed.",
+        "ms": "Mendakan biru terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#4d9be8"
+      }
+    },
+    {
+      "id": "ppt_Fe2_NaOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "sodium hydroxide + iron(II) ion",
+        "ms": "natrium hidroksida + ion ferum(II)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NaOH",
+          "ion:Fe2"
+        ]
+      },
+      "balanced_equation": "FeSO4(aq) + 2NaOH(aq) -> Fe(OH)2(s) + Na2SO4(aq)",
+      "ionic_equation": "Fe^2+(aq) + 2OH^-(aq) -> Fe(OH)2(s)",
+      "observation": {
+        "en": "Dirty green precipitate formed.",
+        "ms": "Mendakan hijau kotor terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#5f8a5b"
+      }
+    },
+    {
+      "id": "ppt_Fe2_KOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "potassium hydroxide + iron(II) ion",
+        "ms": "kalium hidroksida + ion ferum(II)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:KOH",
+          "ion:Fe2"
+        ]
+      },
+      "balanced_equation": "FeSO4(aq) + 2KOH(aq) -> Fe(OH)2(s) + K2SO4(aq)",
+      "ionic_equation": "Fe^2+(aq) + 2OH^-(aq) -> Fe(OH)2(s)",
+      "observation": {
+        "en": "Dirty green precipitate formed.",
+        "ms": "Mendakan hijau kotor terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#5f8a5b"
+      }
+    },
+    {
+      "id": "ppt_Fe2_NH3",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "ammonia + iron(II) ion",
+        "ms": "ammonia + ion ferum(II)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NH3",
+          "ion:Fe2"
+        ]
+      },
+      "balanced_equation": "FeSO4(aq) + 2NH3(aq) + 2H2O(l) -> Fe(OH)2(s) + (NH4)2SO4(aq)",
+      "ionic_equation": "Fe^2+(aq) + 2NH3(aq) + 2H2O(l) -> Fe(OH)2(s) + 2NH4^+(aq)",
+      "observation": {
+        "en": "Dirty green precipitate formed.",
+        "ms": "Mendakan hijau kotor terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#5f8a5b"
+      }
+    },
+    {
+      "id": "ppt_Fe3_NaOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "sodium hydroxide + iron(III) ion",
+        "ms": "natrium hidroksida + ion ferum(III)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NaOH",
+          "ion:Fe3"
+        ]
+      },
+      "balanced_equation": "FeCl3(aq) + 3NaOH(aq) -> Fe(OH)3(s) + 3NaCl(aq)",
+      "ionic_equation": "Fe^3+(aq) + 3OH^-(aq) -> Fe(OH)3(s)",
+      "observation": {
+        "en": "Brown precipitate formed.",
+        "ms": "Mendakan perang terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#96501f"
+      }
+    },
+    {
+      "id": "ppt_Fe3_KOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "potassium hydroxide + iron(III) ion",
+        "ms": "kalium hidroksida + ion ferum(III)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:KOH",
+          "ion:Fe3"
+        ]
+      },
+      "balanced_equation": "FeCl3(aq) + 3KOH(aq) -> Fe(OH)3(s) + 3KCl(aq)",
+      "ionic_equation": "Fe^3+(aq) + 3OH^-(aq) -> Fe(OH)3(s)",
+      "observation": {
+        "en": "Brown precipitate formed.",
+        "ms": "Mendakan perang terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#96501f"
+      }
+    },
+    {
+      "id": "ppt_Fe3_NH3",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "ammonia + iron(III) ion",
+        "ms": "ammonia + ion ferum(III)"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NH3",
+          "ion:Fe3"
+        ]
+      },
+      "balanced_equation": "FeCl3(aq) + 3NH3(aq) + 3H2O(l) -> Fe(OH)3(s) + 3NH4Cl(aq)",
+      "ionic_equation": "Fe^3+(aq) + 3NH3(aq) + 3H2O(l) -> Fe(OH)3(s) + 3NH4^+(aq)",
+      "observation": {
+        "en": "Brown precipitate formed.",
+        "ms": "Mendakan perang terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#96501f"
+      }
+    },
+    {
+      "id": "ppt_Zn_NaOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "sodium hydroxide + zinc ion",
+        "ms": "natrium hidroksida + ion zink"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NaOH",
+          "ion:Zn"
+        ]
+      },
+      "balanced_equation": "ZnSO4(aq) + 2NaOH(aq) -> Zn(OH)2(s) + Na2SO4(aq)",
+      "ionic_equation": "Zn^2+(aq) + 2OH^-(aq) -> Zn(OH)2(s)",
+      "observation": {
+        "en": "White precipitate formed.",
+        "ms": "Mendakan putih terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#f3f5f4"
+      }
+    },
+    {
+      "id": "ppt_Zn_KOH",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "potassium hydroxide + zinc ion",
+        "ms": "kalium hidroksida + ion zink"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:KOH",
+          "ion:Zn"
+        ]
+      },
+      "balanced_equation": "ZnSO4(aq) + 2KOH(aq) -> Zn(OH)2(s) + K2SO4(aq)",
+      "ionic_equation": "Zn^2+(aq) + 2OH^-(aq) -> Zn(OH)2(s)",
+      "observation": {
+        "en": "White precipitate formed.",
+        "ms": "Mendakan putih terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#f3f5f4"
+      }
+    },
+    {
+      "id": "ppt_Zn_NH3",
+      "subtopic_id": "6.4",
+      "family": "alkali_metal_ion",
+      "name": {
+        "en": "ammonia + zinc ion",
+        "ms": "ammonia + ion zink"
+      },
+      "trigger": {
+        "needs": [
+          "alkali:NH3",
+          "ion:Zn"
+        ]
+      },
+      "balanced_equation": "ZnSO4(aq) + 2NH3(aq) + 2H2O(l) -> Zn(OH)2(s) + (NH4)2SO4(aq)",
+      "ionic_equation": "Zn^2+(aq) + 2NH3(aq) + 2H2O(l) -> Zn(OH)2(s) + 2NH4^+(aq)",
+      "observation": {
+        "en": "White precipitate formed.",
+        "ms": "Mendakan putih terbentuk."
+      },
+      "takeaway": {
+        "en": "Alkali + metal ion gives an insoluble metal hydroxide. Its colour helps identify the cation.",
+        "ms": "Alkali + ion logam menghasilkan hidroksida logam yang tak larut. Warnanya membantu mengenal pasti kation."
+      },
+      "effect": {
+        "type": "snare",
+        "damage": 26,
+        "vfx": "precipitate",
+        "duration_s": 4,
+        "color": "#f3f5f4"
+      }
+    },
+    {
+      "id": "heat_CaCO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "name": {
+        "en": "Heating CaCO3",
+        "ms": "Pemanasan CaCO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:CaCO3"
+        ]
+      },
+      "balanced_equation": "CaCO3(s) -> CaO(s) + CO2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid stays white. A colourless gas turns limewater chalky.",
+        "ms": "Pepejal putih kekal putih. Gas tidak berwarna mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Most metal carbonates decompose into metal oxide and carbon dioxide. Na2CO3 and K2CO3 do not decompose.",
+        "ms": "Kebanyakan karbonat logam terurai menjadi oksida logam dan karbon dioksida. Na2CO3 dan K2CO3 tidak terurai."
+      },
+      "gas": "CO2",
+      "gases": [
+        "CO2"
+      ],
+      "heating": {
+        "salt": "CaCO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "CaO",
+        "hot": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f3f5f4",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_ZnCO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "name": {
+        "en": "Heating ZnCO3",
+        "ms": "Pemanasan ZnCO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:ZnCO3"
+        ]
+      },
+      "balanced_equation": "ZnCO3(s) -> ZnO(s) + CO2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid leaves a residue that is yellow when hot and white when cold. A colourless gas turns limewater chalky.",
+        "ms": "Pepejal putih meninggalkan baki yang berwarna kuning semasa panas dan putih apabila sejuk. Gas tidak berwarna mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Most metal carbonates decompose into metal oxide and carbon dioxide. Na2CO3 and K2CO3 do not decompose.",
+        "ms": "Kebanyakan karbonat logam terurai menjadi oksida logam dan karbon dioksida. Na2CO3 dan K2CO3 tidak terurai."
+      },
+      "gas": "CO2",
+      "gases": [
+        "CO2"
+      ],
+      "heating": {
+        "salt": "ZnCO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "ZnO",
+        "hot": {
+          "en": "yellow",
+          "ms": "kuning"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f4d03a",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_PbCO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "name": {
+        "en": "Heating PbCO3",
+        "ms": "Pemanasan PbCO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:PbCO3"
+        ]
+      },
+      "balanced_equation": "PbCO3(s) -> PbO(s) + CO2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid leaves a residue that is brown when hot and yellow when cold. A colourless gas turns limewater chalky.",
+        "ms": "Pepejal putih meninggalkan baki yang berwarna perang semasa panas dan kuning apabila sejuk. Gas tidak berwarna mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Most metal carbonates decompose into metal oxide and carbon dioxide. Na2CO3 and K2CO3 do not decompose.",
+        "ms": "Kebanyakan karbonat logam terurai menjadi oksida logam dan karbon dioksida. Na2CO3 dan K2CO3 tidak terurai."
+      },
+      "gas": "CO2",
+      "gases": [
+        "CO2"
+      ],
+      "heating": {
+        "salt": "PbCO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "PbO",
+        "hot": {
+          "en": "brown",
+          "ms": "perang"
+        },
+        "cold": {
+          "en": "yellow",
+          "ms": "kuning"
+        },
+        "hot_hex": "#8a4a1f",
+        "cold_hex": "#f0c92f"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_CuCO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "name": {
+        "en": "Heating CuCO3",
+        "ms": "Pemanasan CuCO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:CuCO3"
+        ]
+      },
+      "balanced_equation": "CuCO3(s) -> CuO(s) + CO2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The green solid turns black. A colourless gas turns limewater chalky.",
+        "ms": "Pepejal hijau bertukar menjadi hitam. Gas tidak berwarna mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Most metal carbonates decompose into metal oxide and carbon dioxide. Na2CO3 and K2CO3 do not decompose.",
+        "ms": "Kebanyakan karbonat logam terurai menjadi oksida logam dan karbon dioksida. Na2CO3 dan K2CO3 tidak terurai."
+      },
+      "gas": "CO2",
+      "gases": [
+        "CO2"
+      ],
+      "heating": {
+        "salt": "CuCO3",
+        "solid": {
+          "en": "green",
+          "ms": "hijau"
+        },
+        "residue": "CuO",
+        "hot": {
+          "en": "black",
+          "ms": "hitam"
+        },
+        "cold": {
+          "en": "black",
+          "ms": "hitam"
+        },
+        "hot_hex": "#1d1e22",
+        "cold_hex": "#1d1e22"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_MgCO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "name": {
+        "en": "Heating MgCO3",
+        "ms": "Pemanasan MgCO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:MgCO3"
+        ]
+      },
+      "balanced_equation": "MgCO3(s) -> MgO(s) + CO2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid stays white. A colourless gas turns limewater chalky.",
+        "ms": "Pepejal putih kekal putih. Gas tidak berwarna mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Most metal carbonates decompose into metal oxide and carbon dioxide. Na2CO3 and K2CO3 do not decompose.",
+        "ms": "Kebanyakan karbonat logam terurai menjadi oksida logam dan karbon dioksida. Na2CO3 dan K2CO3 tidak terurai."
+      },
+      "gas": "CO2",
+      "gases": [
+        "CO2"
+      ],
+      "heating": {
+        "salt": "MgCO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "MgO",
+        "hot": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f3f5f4",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_Zn(NO3)2",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating Zn(NO3)2",
+        "ms": "Pemanasan Zn(NO3)2"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Zn(NO3)2"
+        ]
+      },
+      "balanced_equation": "2Zn(NO3)2(s) -> 2ZnO(s) + 4NO2(g) + O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid leaves a residue that is yellow when hot and white when cold. Brown fumes turn moist blue litmus paper red. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal putih meninggalkan baki yang berwarna kuning semasa panas dan putih apabila sejuk. Wasap perang menukarkan kertas litmus biru lembap menjadi merah. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Most metal nitrates decompose into metal oxide, brown nitrogen dioxide and oxygen.",
+        "ms": "Kebanyakan nitrat logam terurai menjadi oksida logam, nitrogen dioksida berwarna perang dan oksigen."
+      },
+      "gas": "NO2",
+      "gases": [
+        "NO2",
+        "O2"
+      ],
+      "heating": {
+        "salt": "Zn(NO3)2",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "ZnO",
+        "hot": {
+          "en": "yellow",
+          "ms": "kuning"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f4d03a",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "brown_gas"
+      }
+    },
+    {
+      "id": "heat_Pb(NO3)2",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating Pb(NO3)2",
+        "ms": "Pemanasan Pb(NO3)2"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Pb(NO3)2"
+        ]
+      },
+      "balanced_equation": "2Pb(NO3)2(s) -> 2PbO(s) + 4NO2(g) + O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid leaves a residue that is brown when hot and yellow when cold. Brown fumes turn moist blue litmus paper red. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal putih meninggalkan baki yang berwarna perang semasa panas dan kuning apabila sejuk. Wasap perang menukarkan kertas litmus biru lembap menjadi merah. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Most metal nitrates decompose into metal oxide, brown nitrogen dioxide and oxygen.",
+        "ms": "Kebanyakan nitrat logam terurai menjadi oksida logam, nitrogen dioksida berwarna perang dan oksigen."
+      },
+      "gas": "NO2",
+      "gases": [
+        "NO2",
+        "O2"
+      ],
+      "heating": {
+        "salt": "Pb(NO3)2",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "PbO",
+        "hot": {
+          "en": "brown",
+          "ms": "perang"
+        },
+        "cold": {
+          "en": "yellow",
+          "ms": "kuning"
+        },
+        "hot_hex": "#8a4a1f",
+        "cold_hex": "#f0c92f"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "brown_gas"
+      }
+    },
+    {
+      "id": "heat_Cu(NO3)2",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating Cu(NO3)2",
+        "ms": "Pemanasan Cu(NO3)2"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Cu(NO3)2"
+        ]
+      },
+      "balanced_equation": "2Cu(NO3)2(s) -> 2CuO(s) + 4NO2(g) + O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The blue solid turns black. Brown fumes turn moist blue litmus paper red. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal biru bertukar menjadi hitam. Wasap perang menukarkan kertas litmus biru lembap menjadi merah. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Most metal nitrates decompose into metal oxide, brown nitrogen dioxide and oxygen.",
+        "ms": "Kebanyakan nitrat logam terurai menjadi oksida logam, nitrogen dioksida berwarna perang dan oksigen."
+      },
+      "gas": "NO2",
+      "gases": [
+        "NO2",
+        "O2"
+      ],
+      "heating": {
+        "salt": "Cu(NO3)2",
+        "solid": {
+          "en": "blue",
+          "ms": "biru"
+        },
+        "residue": "CuO",
+        "hot": {
+          "en": "black",
+          "ms": "hitam"
+        },
+        "cold": {
+          "en": "black",
+          "ms": "hitam"
+        },
+        "hot_hex": "#1d1e22",
+        "cold_hex": "#1d1e22"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "brown_gas"
+      }
+    },
+    {
+      "id": "heat_Mg(NO3)2",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating Mg(NO3)2",
+        "ms": "Pemanasan Mg(NO3)2"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Mg(NO3)2"
+        ]
+      },
+      "balanced_equation": "2Mg(NO3)2(s) -> 2MgO(s) + 4NO2(g) + O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid stays white. Brown fumes turn moist blue litmus paper red. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal putih kekal putih. Wasap perang menukarkan kertas litmus biru lembap menjadi merah. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Most metal nitrates decompose into metal oxide, brown nitrogen dioxide and oxygen.",
+        "ms": "Kebanyakan nitrat logam terurai menjadi oksida logam, nitrogen dioksida berwarna perang dan oksigen."
+      },
+      "gas": "NO2",
+      "gases": [
+        "NO2",
+        "O2"
+      ],
+      "heating": {
+        "salt": "Mg(NO3)2",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "MgO",
+        "hot": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f3f5f4",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "brown_gas"
+      }
+    },
+    {
+      "id": "heat_Fe(NO3)3",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating Fe(NO3)3",
+        "ms": "Pemanasan Fe(NO3)3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Fe(NO3)3"
+        ]
+      },
+      "balanced_equation": "4Fe(NO3)3(s) -> 2Fe2O3(s) + 12NO2(g) + 3O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The brown solid turns reddish-brown. Brown fumes turn moist blue litmus paper red. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal perang bertukar menjadi perang kemerahan. Wasap perang menukarkan kertas litmus biru lembap menjadi merah. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Most metal nitrates decompose into metal oxide, brown nitrogen dioxide and oxygen.",
+        "ms": "Kebanyakan nitrat logam terurai menjadi oksida logam, nitrogen dioksida berwarna perang dan oksigen."
+      },
+      "gas": "NO2",
+      "gases": [
+        "NO2",
+        "O2"
+      ],
+      "heating": {
+        "salt": "Fe(NO3)3",
+        "solid": {
+          "en": "brown",
+          "ms": "perang"
+        },
+        "residue": "Fe2O3",
+        "hot": {
+          "en": "reddish-brown",
+          "ms": "perang kemerahan"
+        },
+        "cold": {
+          "en": "reddish-brown",
+          "ms": "perang kemerahan"
+        },
+        "hot_hex": "#8a3b22",
+        "cold_hex": "#8a3b22"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "brown_gas"
+      }
+    },
+    {
+      "id": "heat_KNO3",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating KNO3",
+        "ms": "Pemanasan KNO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:KNO3"
+        ]
+      },
+      "balanced_equation": "2KNO3(s) -> 2KNO2(s) + O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid stays white. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal putih kekal putih. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Sodium and potassium nitrate give a nitrite and oxygen only. There are no brown fumes.",
+        "ms": "Natrium dan kalium nitrat menghasilkan nitrit dan oksigen sahaja. Tiada wasap perang."
+      },
+      "gas": "O2",
+      "gases": [
+        "O2"
+      ],
+      "heating": {
+        "salt": "KNO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "KNO2",
+        "hot": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f3f5f4",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_NaNO3",
+      "subtopic_id": "6.10",
+      "family": "heat_nitrate",
+      "name": {
+        "en": "Heating NaNO3",
+        "ms": "Pemanasan NaNO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:NaNO3"
+        ]
+      },
+      "balanced_equation": "2NaNO3(s) -> 2NaNO2(s) + O2(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid stays white. A colourless gas relights a glowing wooden splinter.",
+        "ms": "Pepejal putih kekal putih. Gas tidak berwarna menyalakan semula kayu uji berbara."
+      },
+      "takeaway": {
+        "en": "Sodium and potassium nitrate give a nitrite and oxygen only. There are no brown fumes.",
+        "ms": "Natrium dan kalium nitrat menghasilkan nitrit dan oksigen sahaja. Tiada wasap perang."
+      },
+      "gas": "O2",
+      "gases": [
+        "O2"
+      ],
+      "heating": {
+        "salt": "NaNO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": "NaNO2",
+        "hot": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "cold": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "hot_hex": "#f3f5f4",
+        "cold_hex": "#f3f5f4"
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_(NH4)2CO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "name": {
+        "en": "Heating (NH4)2CO3",
+        "ms": "Pemanasan (NH4)2CO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:(NH4)2CO3"
+        ]
+      },
+      "balanced_equation": "(NH4)2CO3(s) -> 2NH3(g) + CO2(g) + H2O(g)",
+      "ionic_equation": null,
+      "observation": {
+        "en": "The white solid disappears and leaves no residue. A pungent gas turns moist red litmus paper blue. A colourless gas turns limewater chalky.",
+        "ms": "Pepejal putih hilang tanpa meninggalkan baki. Gas berbau sengit menukarkan kertas litmus merah lembap menjadi biru. Gas tidak berwarna mengeruhkan air kapur."
+      },
+      "takeaway": {
+        "en": "Ammonium carbonate breaks down completely into gases.",
+        "ms": "Ammonium karbonat terurai sepenuhnya menjadi gas."
+      },
+      "gas": "NH3",
+      "gases": [
+        "NH3",
+        "CO2"
+      ],
+      "heating": {
+        "salt": "(NH4)2CO3",
+        "solid": {
+          "en": "white",
+          "ms": "putih"
+        },
+        "residue": null,
+        "hot": null,
+        "cold": null,
+        "hot_hex": null,
+        "cold_hex": null
+      },
+      "simplification": {
+        "en": "Heating and cooling take seconds here. In the laboratory, wait for the residue to cool before you record its colour.",
+        "ms": "Pemanasan dan penyejukan mengambil masa beberapa saat di sini. Dalam makmal, tunggu baki menjadi sejuk sebelum merekod warnanya."
+      },
+      "effect": {
+        "type": "decompose",
+        "damage": 30,
+        "vfx": "gas"
+      }
+    },
+    {
+      "id": "heat_Na2CO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "no_reaction": true,
+      "name": {
+        "en": "Heating Na2CO3",
+        "ms": "Pemanasan Na2CO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:Na2CO3"
+        ]
+      },
+      "balanced_equation": null,
+      "ionic_equation": null,
+      "observation": {
+        "en": "No change. The white solid does not decompose and no gas is released.",
+        "ms": "Tiada perubahan. Pepejal putih tidak terurai dan tiada gas dibebaskan."
+      },
+      "takeaway": {
+        "en": "Sodium carbonate and potassium carbonate are not decomposed by heat.",
+        "ms": "Natrium karbonat dan kalium karbonat tidak terurai oleh haba."
+      },
+      "effect": {
+        "type": "none",
+        "damage": 0,
+        "vfx": "heat"
+      }
+    },
+    {
+      "id": "heat_K2CO3",
+      "subtopic_id": "6.10",
+      "family": "heat_carbonate",
+      "no_reaction": true,
+      "name": {
+        "en": "Heating K2CO3",
+        "ms": "Pemanasan K2CO3"
+      },
+      "trigger": {
+        "needs": [
+          "heat",
+          "solid:K2CO3"
+        ]
+      },
+      "balanced_equation": null,
+      "ionic_equation": null,
+      "observation": {
+        "en": "No change. The white solid does not decompose and no gas is released.",
+        "ms": "Tiada perubahan. Pepejal putih tidak terurai dan tiada gas dibebaskan."
+      },
+      "takeaway": {
+        "en": "Sodium carbonate and potassium carbonate are not decomposed by heat.",
+        "ms": "Natrium karbonat dan kalium karbonat tidak terurai oleh haba."
+      },
+      "effect": {
+        "type": "none",
+        "damage": 0,
+        "vfx": "heat"
+      }
+    }
+  ]
+}

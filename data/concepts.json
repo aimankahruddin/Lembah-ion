@@ -1,0 +1,233 @@
+{
+  "_meta": {
+    "use": "Codex entries that are ideas and formulas rather than reactions."
+  },
+  "items": [
+    {
+      "id": "c_dry",
+      "subtopic_id": "6.1",
+      "title": {
+        "en": "Acid or alkali without water",
+        "ms": "Asid atau alkali tanpa air"
+      },
+      "formula": null,
+      "observation": {
+        "en": "Dry blue litmus paper stays blue in dry hydrogen chloride gas or glacial ethanoic acid. Dry red litmus paper stays red on solid sodium hydroxide.",
+        "ms": "Kertas litmus biru kering kekal biru dalam gas hidrogen klorida kering atau asid etanoik glasial. Kertas litmus merah kering kekal merah pada pepejal natrium hidroksida."
+      },
+      "takeaway": {
+        "en": "No water means no ionisation, so there are no free moving H+ or OH- ions.",
+        "ms": "Tiada air bermaksud tiada pengionan, jadi tiada ion H+ atau OH- yang bebas bergerak."
+      }
+    },
+    {
+      "id": "c_ph",
+      "subtopic_id": "6.2",
+      "title": {
+        "en": "Calculating pH",
+        "ms": "Mengira nilai pH"
+      },
+      "formula": [
+        "pH = -log [H^+]",
+        "pOH = -log [OH^-]",
+        "pH + pOH = 14"
+      ],
+      "observation": {
+        "en": "Acid: pH less than 7. Neutral: pH 7. Alkali: pH more than 7.",
+        "ms": "Asid: pH kurang daripada 7. Neutral: pH 7. Alkali: pH lebih daripada 7."
+      },
+      "takeaway": {
+        "en": "The higher the concentration of H+ ions, the lower the pH value.",
+        "ms": "Semakin tinggi kepekatan ion H+, semakin rendah nilai pH."
+      }
+    },
+    {
+      "id": "c_strength",
+      "subtopic_id": "6.3",
+      "title": {
+        "en": "Strong and weak",
+        "ms": "Kuat dan lemah"
+      },
+      "formula": [
+        "HCl(aq) -> H^+(aq) + Cl^-(aq)",
+        "CH3COOH(aq) <=> CH3COO^-(aq) + H^+(aq)"
+      ],
+      "observation": {
+        "en": "At equal molarity, hydrochloric acid has a lower pH than ethanoic acid.",
+        "ms": "Pada kemolaran yang sama, asid hidroklorik mempunyai nilai pH lebih rendah daripada asid etanoik."
+      },
+      "takeaway": {
+        "en": "Strong acids ionise completely in water. Weak acids ionise partially. Strength is not the same as concentration.",
+        "ms": "Asid kuat mengion lengkap dalam air. Asid lemah mengion separa. Kekuatan tidak sama dengan kepekatan."
+      }
+    },
+    {
+      "id": "c_basicity",
+      "subtopic_id": "6.3",
+      "title": {
+        "en": "Basicity of an acid",
+        "ms": "Kebesan asid"
+      },
+      "formula": [
+        "HCl(aq) -> H^+(aq) + Cl^-(aq)",
+        "H2SO4(aq) -> 2H^+(aq) + SO4^2-(aq)"
+      ],
+      "observation": {
+        "en": "0.1 mol dm^-3 sulphuric acid has a lower pH than 0.1 mol dm^-3 hydrochloric acid.",
+        "ms": "Asid sulfurik 0.1 mol dm^-3 mempunyai pH lebih rendah daripada asid hidroklorik 0.1 mol dm^-3."
+      },
+      "takeaway": {
+        "en": "Basicity is the number of moles of H+ ions that 1 mole of acid produces. H2SO4 is diprotic, so it gives 2 mol. Ethanoic acid is monoprotic because only one of its H atoms ionises.",
+        "ms": "Kebesan ialah bilangan mol ion H+ yang dihasilkan oleh 1 mol asid. H2SO4 ialah asid diprotik, jadi ia memberi 2 mol. Asid etanoik ialah monoprotik kerana hanya satu atom H yang mengion."
+      }
+    },
+    {
+      "id": "c_concentration",
+      "subtopic_id": "6.5",
+      "title": {
+        "en": "Two units of concentration",
+        "ms": "Dua unit kepekatan"
+      },
+      "formula": [
+        "concentration (g dm^-3) = mass (g) / volume (dm^3)",
+        "molarity (mol dm^-3) = moles (mol) / volume (dm^3)",
+        "molarity = concentration (g dm^-3) / molar mass"
+      ],
+      "observation": {
+        "en": "The more solute dissolved in 1 dm^3 of solution, the higher its concentration.",
+        "ms": "Semakin banyak bahan larut dalam 1 dm^3 larutan, semakin tinggi kepekatannya."
+      },
+      "takeaway": {
+        "en": "Divide by molar mass to go from g dm^-3 to mol dm^-3. Multiply to go back.",
+        "ms": "Bahagi dengan jisim molar untuk menukar g dm^-3 kepada mol dm^-3. Darab untuk menukar semula."
+      }
+    },
+    {
+      "id": "c_standard",
+      "subtopic_id": "6.6",
+      "title": {
+        "en": "Preparing a standard solution",
+        "ms": "Penyediaan larutan piawai"
+      },
+      "formula": [
+        "mass = M x V x molar mass"
+      ],
+      "observation": {
+        "en": "The bottom of the meniscus sits on the calibration mark of the volumetric flask.",
+        "ms": "Dasar meniskus berada pada tanda senggatan kelalang volumetrik."
+      },
+      "takeaway": {
+        "en": "A standard solution has a known concentration. Weigh, dissolve, transfer with rinsing, top up to the mark, then stopper and invert.",
+        "ms": "Larutan piawai mempunyai kepekatan yang diketahui. Timbang, larutkan, pindahkan dengan bilasan, tambah air hingga tanda, kemudian tutup dan telangkupkan."
+      }
+    },
+    {
+      "id": "c_dilution",
+      "subtopic_id": "6.6",
+      "title": {
+        "en": "Dilution",
+        "ms": "Pencairan"
+      },
+      "formula": [
+        "M1V1 = M2V2"
+      ],
+      "observation": {
+        "en": "The solution becomes paler or less concentrated as distilled water is added.",
+        "ms": "Larutan menjadi lebih cair apabila air suling ditambah."
+      },
+      "takeaway": {
+        "en": "Dilution adds water only, so the number of moles of solute does not change.",
+        "ms": "Pencairan hanya menambah air, jadi bilangan mol bahan larut tidak berubah."
+      }
+    },
+    {
+      "id": "c_titration",
+      "subtopic_id": "6.7",
+      "title": {
+        "en": "Neutralisation by calculation",
+        "ms": "Pengiraan peneutralan"
+      },
+      "formula": [
+        "(Ma x Va) / (Mb x Vb) = a / b"
+      ],
+      "observation": {
+        "en": "The indicator changes colour at the end point. Methyl orange changes from yellow to orange when acid is added to alkali.",
+        "ms": "Penunjuk bertukar warna pada takat akhir. Metil jingga bertukar daripada kuning kepada jingga apabila asid ditambah kepada alkali."
+      },
+      "takeaway": {
+        "en": "Take a and b from the balanced equation. For H2SO4 with NaOH, a = 1 and b = 2.",
+        "ms": "Ambil a dan b daripada persamaan seimbang. Bagi H2SO4 dengan NaOH, a = 1 dan b = 2."
+      }
+    },
+    {
+      "id": "c_daily_neut",
+      "subtopic_id": "6.7",
+      "title": {
+        "en": "Neutralisation in daily life",
+        "ms": "Peneutralan dalam kehidupan harian"
+      },
+      "formula": [
+        "Ca(OH)2(aq) + H2SO4(aq) -> CaSO4(s) + 2H2O(l)"
+      ],
+      "observation": {
+        "en": "Slaked lime raises the pH of acidic soil and acidic mine water.",
+        "ms": "Kapur mati menaikkan pH tanah berasid dan air lombong berasid."
+      },
+      "takeaway": {
+        "en": "Bee stings are acidic, so baking powder soothes them. Wasp stings are alkaline, so vinegar is used. Antacids neutralise excess stomach acid.",
+        "ms": "Sengatan lebah berasid, jadi serbuk penaik melegakannya. Sengatan tebuan beralkali, jadi cuka digunakan. Antasid meneutralkan asid perut berlebihan."
+      }
+    },
+    {
+      "id": "c_crystal",
+      "subtopic_id": "6.8",
+      "title": {
+        "en": "Characteristics of salt crystals",
+        "ms": "Ciri-ciri hablur garam"
+      },
+      "formula": null,
+      "observation": {
+        "en": "Flat surfaces, straight edges, sharp vertices and fixed angles between faces.",
+        "ms": "Permukaan rata, sisi lurus, bucu tajam dan sudut yang tetap antara permukaan."
+      },
+      "takeaway": {
+        "en": "Crystals of the same salt have the same shape, even when their sizes differ. Slow cooling gives larger crystals.",
+        "ms": "Hablur garam yang sama mempunyai bentuk yang sama walaupun saiznya berbeza. Penyejukan perlahan menghasilkan hablur lebih besar."
+      }
+    },
+    {
+      "id": "c_methods",
+      "subtopic_id": "6.9",
+      "title": {
+        "en": "Choosing a preparation method",
+        "ms": "Memilih kaedah penyediaan"
+      },
+      "formula": null,
+      "observation": {
+        "en": "Sodium, potassium and ammonium salts: titration. Other soluble salts: acid with excess metal, metal oxide or metal carbonate. Insoluble salts: double decomposition.",
+        "ms": "Garam natrium, kalium dan ammonium: pentitratan. Garam larut lain: asid dengan logam, oksida logam atau karbonat logam berlebihan. Garam tak larut: penguraian ganda dua."
+      },
+      "takeaway": {
+        "en": "Check solubility first. Soluble salts are purified by recrystallisation. Insoluble salts are rinsed with distilled water.",
+        "ms": "Semak keterlarutan dahulu. Garam larut ditulenkan melalui penghabluran semula. Garam tak larut dibilas dengan air suling."
+      }
+    },
+    {
+      "id": "c_qa",
+      "subtopic_id": "6.11",
+      "title": {
+        "en": "Order of a qualitative analysis",
+        "ms": "Susunan analisis kualitatif"
+      },
+      "formula": null,
+      "observation": {
+        "en": "Note the colour, test the solubility, test for the anion, test for the cation, then run a confirmatory test.",
+        "ms": "Catat warna, uji keterlarutan, uji anion, uji kation, kemudian jalankan ujian pengesahan."
+      },
+      "takeaway": {
+        "en": "Write the observation with a few drops and again in excess. One without the other loses the mark.",
+        "ms": "Tulis pemerhatian dengan beberapa titis dan sekali lagi secara berlebihan. Jika salah satu tertinggal, markah hilang."
+      }
+    }
+  ]
+}

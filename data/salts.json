@@ -1,0 +1,166 @@
+{
+  "_meta": {
+    "note": {
+      "en": "Real crystals of one salt share one shape and differ only in size. Sizes here are enlarged.",
+      "ms": "Hablur sebenar bagi satu garam mempunyai bentuk yang sama dan hanya berbeza saiz. Saiz di sini dibesarkan."
+    }
+  },
+  "collectibles": [
+    {
+      "id": "NaCl",
+      "formula": "NaCl",
+      "name": {
+        "en": "Sodium chloride",
+        "ms": "Natrium klorida"
+      },
+      "shape": "cube",
+      "shape_name": {
+        "en": "cube",
+        "ms": "kubus"
+      },
+      "hex": "#f4f7fb",
+      "colour": {
+        "en": "white",
+        "ms": "putih"
+      },
+      "field": {
+        "en": "Food",
+        "ms": "Makanan"
+      },
+      "use": {
+        "en": "Flavours and preserves food such as salted fish and budu.",
+        "ms": "Memberi perisa dan mengawet makanan seperti ikan masin dan budu."
+      }
+    },
+    {
+      "id": "CuSO4",
+      "formula": "CuSO4.5H2O",
+      "name": {
+        "en": "Hydrated copper(II) sulphate",
+        "ms": "Kuprum(II) sulfat terhidrat"
+      },
+      "shape": "rhomb",
+      "shape_name": {
+        "en": "slanted rhombic block",
+        "ms": "blok rombus condong"
+      },
+      "hex": "#1f6fe0",
+      "colour": {
+        "en": "blue",
+        "ms": "biru"
+      },
+      "field": {
+        "en": "Agriculture",
+        "ms": "Pertanian"
+      },
+      "use": {
+        "en": "Used as a fungicide on crops, for example in Bordeaux mixture.",
+        "ms": "Digunakan sebagai racun kulat pada tanaman, contohnya dalam campuran Bordeaux."
+      }
+    },
+    {
+      "id": "FeSO4",
+      "formula": "FeSO4.7H2O",
+      "name": {
+        "en": "Hydrated iron(II) sulphate",
+        "ms": "Ferum(II) sulfat terhidrat"
+      },
+      "shape": "prism",
+      "shape_name": {
+        "en": "sharp-ended prism",
+        "ms": "prisma berhujung tajam"
+      },
+      "hex": "#9bd6a0",
+      "colour": {
+        "en": "pale green",
+        "ms": "hijau muda"
+      },
+      "field": {
+        "en": "Medicine",
+        "ms": "Perubatan"
+      },
+      "use": {
+        "en": "Iron supplement tablets for patients with anaemia.",
+        "ms": "Tablet tambahan zat besi untuk pesakit anemia."
+      }
+    },
+    {
+      "id": "NH4NO3",
+      "formula": "NH4NO3",
+      "name": {
+        "en": "Ammonium nitrate",
+        "ms": "Ammonium nitrat"
+      },
+      "shape": "needles",
+      "shape_name": {
+        "en": "cluster of long needles",
+        "ms": "gugusan jarum panjang"
+      },
+      "hex": "#eef3f7",
+      "colour": {
+        "en": "white",
+        "ms": "putih"
+      },
+      "field": {
+        "en": "Agriculture",
+        "ms": "Pertanian"
+      },
+      "use": {
+        "en": "Nitrogenous fertiliser that supplies nitrogen for leaf growth.",
+        "ms": "Baja bernitrogen yang membekalkan nitrogen untuk pertumbuhan daun."
+      }
+    },
+    {
+      "id": "CaSO4",
+      "formula": "CaSO4.2H2O",
+      "name": {
+        "en": "Hydrated calcium sulphate (gypsum)",
+        "ms": "Kalsium sulfat terhidrat (gipsum)"
+      },
+      "shape": "blades",
+      "shape_name": {
+        "en": "flat blades",
+        "ms": "bilah leper"
+      },
+      "hex": "#f2e9dc",
+      "colour": {
+        "en": "white",
+        "ms": "putih"
+      },
+      "field": {
+        "en": "Medicine and construction",
+        "ms": "Perubatan dan pembinaan"
+      },
+      "use": {
+        "en": "Heated to make plaster of Paris for casts on broken bones, and used in plasterboard and cement.",
+        "ms": "Dipanaskan untuk membuat plaster Paris bagi tulang patah, dan digunakan dalam papan plaster dan simen."
+      }
+    },
+    {
+      "id": "NaHCO3",
+      "formula": "NaHCO3",
+      "name": {
+        "en": "Sodium hydrogen carbonate",
+        "ms": "Natrium hidrogen karbonat"
+      },
+      "shape": "clusters",
+      "shape_name": {
+        "en": "small clustered plates",
+        "ms": "kepingan kecil berkelompok"
+      },
+      "hex": "#fbf6ee",
+      "colour": {
+        "en": "white",
+        "ms": "putih"
+      },
+      "field": {
+        "en": "Medicine and food",
+        "ms": "Perubatan dan makanan"
+      },
+      "use": {
+        "en": "Antacid that relieves gastric pain, and baking powder that makes dough rise.",
+        "ms": "Antasid yang melegakan gastrik, dan serbuk penaik yang menaikkan doh."
+      }
+    }
+  ]
+}

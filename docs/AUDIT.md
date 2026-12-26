@@ -39,6 +39,7 @@ Points that go beyond or differ from the textbook:
 | Online: shared golem tests, wrong and right answers, credit, defeat, late arrival | Pass |
 | Online: host refresh, host leaving in a fight, guest refresh, closed or hidden tab | Pass |
 | Online: over the public PeerJS server | Pass, 2 browsers on one computer |
+| Online: live website, joining by invite link, shared neutralisation | Pass, 2 browsers on one computer |
 | Tap and hold of E at 3 frames per second | Pass |
 
 **Not tested:** online play between two different networks, JSON report export, Export and Import save, real phones, Firefox, Safari, frame rate on a real graphics card (tests used software rendering), sound by ear, and play by real students. The game lowers its own graphics quality when frames are slow.

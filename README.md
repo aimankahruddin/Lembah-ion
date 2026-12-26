@@ -31,7 +31,7 @@ Everyone fights the same enemies in the same valley. One player can add acid and
 - Some school networks block direct connections. Use a phone hotspot there.
 - Everyone needs the same version of the game.
 
-The website is this folder served by GitHub Pages, so any push to `main` updates it. To host it elsewhere, upload the folder to any static HTTPS host and change `SITE` in `src/net/config.js`. Finding each other uses the free public PeerJS server, and game data does not go through it.
+The website is this folder, served by GitHub Pages from the `gh-pages` branch. To update it, commit to `main`, then run `git push origin main main:gh-pages`. To host it elsewhere, upload the folder to any static HTTPS host and change `SITE` in `src/net/config.js`. Finding each other uses the free public PeerJS server, and game data does not go through it.
 
 ## Controls
 

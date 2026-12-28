@@ -1,5 +1,6 @@
 import { THREE, noise, fbm, clamp, lerp, smooth, dist2 } from './util3d.js';
-import { SIZE, WATER_Y, EDGE, ZONES, LAKE, POND, PATCHES, PLACES, PATHS } from './layout.js';
+import { SIZE, WATER_Y, EDGE, ZONES, LAKE, POND, PATCHES, PLACES, PATHS, CITY } from './layout.js';
+import { air } from './air.js';
 
 const N = 200, STEP = SIZE / N, HALF = SIZE / 2;
 
@@ -28,6 +29,8 @@ function rawHeight(x, z) {
   // zone 5: ringed crater
   const d5 = dist2(x, z, PLACES.arena[0], PLACES.arena[1]);
   h = lerp(h, 9 + smooth(27, 38, d5) * 5 * (1 - smooth(0.1, 0.5, clamp(1 - Math.abs(x - 72) / 14) * (z > -100 ? 1 : 0))), w('z5', 32, 60));
+  // the town stands on a low, level shelf
+  h = lerp(h, 8, 1 - smooth(CITY.r, CITY.r + 24, dist2(x, z, CITY.x, CITY.z)));
   // lakes
   const dl = dist2(x, z, LAKE.x, LAKE.z), dp = dist2(x, z, POND.x, POND.z);
   h = lerp(-3.4, h, smooth(LAKE.r * 0.45, LAKE.r + 6, dl));
@@ -42,7 +45,7 @@ function rawHeight(x, z) {
 }
 
 /* flat pads under buildings */
-const PADS = [[...PLACES.totem, 6], [...PLACES.shrine, 5], [...PLACES.lanterns, 6], [...PLACES.obelisk, 5], [...PLACES.bench, 6], [...PLACES.gate, 6], [...PLACES.spill, 13], [...PLACES.bog, 13], [...PLACES.burette, 6], [...PLACES.forge, 13], [...PLACES.ores, 22], [...PLACES.arena, 26], ...PATCHES.map((p) => [p.x, p.z, p.r]), ...ZONES.map((z) => [...z.waypoint, 3])];
+const PADS = [[...PLACES.totem, 6], [...PLACES.shrine, 5], [...PLACES.lanterns, 6], [...PLACES.obelisk, 5], [...PLACES.bench, 6], [...PLACES.gate, 6], [...PLACES.spill, 13], [...PLACES.bog, 13], [...PLACES.burette, 6], [...PLACES.forge, 13], [...PLACES.ores, 22], [...PLACES.arena, 26], [CITY.x, CITY.z, CITY.r + 3], ...PATCHES.map((p) => [p.x, p.z, p.r]), ...ZONES.map((z) => [...z.waypoint, 3])];
 
 const C = (h) => new THREE.Color(h);
 const COL = {
@@ -134,7 +137,7 @@ export class Terrain {
       // grass density: only where the ground is green, gentle and above water
       const green = clamp((c.g - Math.max(c.r, c.b) * 0.92) * 6);
       hf[k * 4] = THREE.DataUtils.toHalfFloat(h);
-      hf[k * 4 + 1] = THREE.DataUtils.toHalfFloat(green * (1 - smooth(0.5, 0.8, s)) * smooth(0.9, 1.5, h));
+      hf[k * 4 + 1] = THREE.DataUtils.toHalfFloat(green * (1 - smooth(0.5, 0.8, s)) * smooth(0.9, 1.5, h) * smooth(CITY.r - 0.5, CITY.r + 3, dist2(x, z, CITY.x, CITY.z)));
       hf[k * 4 + 3] = THREE.DataUtils.toHalfFloat(1);
       tex[k * 4 + 3] = 255;
     }
@@ -160,10 +163,10 @@ export class Terrain {
     const mat = new THREE.MeshLambertMaterial({ vertexColors: true, map }), ck = crackTexture();
     this.crackU = { value: ck };
     mat.onBeforeCompile = (sh) => {
-      sh.uniforms.ck = this.crackU;
+      air(sh); sh.uniforms.ck = this.crackU;
       sh.vertexShader = `attribute float crk; varying float vK; varying vec2 vW;\n${sh.vertexShader}`.replace('#include <begin_vertex>', '#include <begin_vertex>\n vK = crk; vW = position.xz;');
-      sh.fragmentShader = `varying float vK; varying vec2 vW; uniform sampler2D ck;\n${sh.fragmentShader}`
-        .replace('#include <color_fragment>', '#include <color_fragment>\n float cr = texture2D(ck, vW * .105).r; float edge = 1. - smoothstep(.05, .17, cr); if (vK > 0.) diffuseColor.rgb *= 1. - edge * .5 * vK - (1. - texture2D(ck, vW * .031).r) * .22 * vK;')
+      sh.fragmentShader = `varying float vK; varying vec2 vW; uniform sampler2D ck; uniform float uWet;\n${sh.fragmentShader}`
+        .replace('#include <color_fragment>', '#include <color_fragment>\n float cr = texture2D(ck, vW * .105).r; float edge = 1. - smoothstep(.05, .17, cr); if (vK > 0.) diffuseColor.rgb *= 1. - edge * .5 * vK - (1. - texture2D(ck, vW * .031).r) * .22 * vK; diffuseColor.rgb *= 1. - uWet * .16;')
         .replace('#include <opaque_fragment>', '#include <opaque_fragment>\n if (vK < 0.) { float e2 = 1. - smoothstep(.02, .15, texture2D(ck, vW * .062).r); gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(1.3, .36, .05), e2 * -vK * smoothstep(.25, .6, texture2D(ck, vW * .011 + .3).r)); }');
     };
     this.mesh = new THREE.Mesh(g, mat);

@@ -21,7 +21,7 @@ export class Combat {
   color(role = this.role()) { const r = this.reagent(role); return r ? this.g.data.reagents[r].color : role === 'hydro' ? '#58c9f5' : '#ff8a2a'; }
   cycle() {
     const role = this.role(); if (role !== 'acid' && role !== 'alkali') return this.g.hud.note(T('stance.none'));
-    const list = role === 'acid' ? ACID : ALKALI; this.stance[role] = (this.stance[role] + 1) % list.length; sound.play('swap'); this.g.hud.stance(); this.g.player.model.tint?.(this.color());
+    const list = role === 'acid' ? ACID : ALKALI; this.stance[role] = (this.stance[role] + 1) % list.length; sound.play('swap'); this.g.hud.stance();
     bus.emit('stance', { role, reagent: this.reagent() });
   }
   stanceInfo() {
@@ -118,7 +118,7 @@ export class Combat {
     if (t.kind === 'lantern') return g.stations.lantern(t, pay);
     if (t.kind === 'ore') return g.stations.ore(t, pay);
     if (t.dead) return; t.mine = true; g.hitTarget = t; const out = g.engine.apply(t.chem, pay); g.hitTarget = null;
-    const at = { x: t.pos.x, y: t.pos.y + t.h * 0.8, z: t.pos.z };
+    const at = { x: t.pos.x, y: t.pos.y + t.h * 0.8, z: t.pos.z }; g.world.rain.hit(t.pos, t.h * 0.5);
     if (out.inactive) { g.labels.float(at, T('fx.dry'), { color: '#e6d9bd', size: 18 }); this.dryHits++; if (this.dryHits === 1 || this.dryHits % 6 === 0) g.dryLesson(this.dryHits > 1); t.hurt(out.damage); g.coop.hit(t, out.damage); return; }
     if (out.noReaction) { g.labels.float(at, T('fx.none'), { color: '#e6d9bd', size: 18 }); t.hurt(1); g.coop.hit(t, 1); return; }
     if (pay.aqueous && pay.reagent) this.dryHits = 0;

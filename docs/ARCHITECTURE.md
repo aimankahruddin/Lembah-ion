@@ -9,14 +9,14 @@ index.html, play-offline.html
 css/  fonts/  vendor/
 data/              all chemistry, quests and text
   reagents, indicators, solubility_rules, reactions_matrix,
-  qualitative_analysis, salts, concepts, misconceptions, quests
+  qualitative_analysis, salts, concepts, misconceptions, quests, city
   locale/en.json, ms.json
 src/
   main.js          start-up
   core/            data loading, event bus, language, input, sound
   chem/            reaction engine, pH, equations, solubility, forge, QA. No graphics
-  world/           terrain, places, props, effects
-  entities/        characters, player, camera, enemies, boss
+  world/           terrain, places, props, effects, town, sky, light, rain
+  entities/        characters, skeleton, capes, player, enemies, boss
   game/            game loop, combat, stations, boss fight, co-op
   net/             rooms (PeerJS), message format and checks
   learn/           codex, mastery, misconceptions, quests, question generator
@@ -58,6 +58,32 @@ The host's browser connects to each friend (up to 3) with PeerJS data channels. 
 
 If the host's tab is hidden, a small worker keeps the world running. If the host disappears, guests retry for about 30 seconds and then continue alone. The golem has 60% more health for each extra player.
 
+## Graphics
+
+| Feature | File | How it works |
+|---|---|---|
+| Cape | `entities/cloth.js`, `cape.js` | A grid of points pulled by gravity, wind, rain and movement. It is pushed out of the body, the ground, posts, walls and enemies |
+| Characters | `entities/rig.js`, `heroes.js` | 23 bones. Armour plates are part of the skin, with a different set for each element |
+| Town | `world/shapes.js`, `city.js` | Walls, ledges, spires and tiles are built from outlines in code. Words and elements come from `data/city.json` |
+| Materials | `world/pbr.js` | Metal, cloth, stone and glass, lit by a small picture of the sky that is redrawn as the day passes |
+| Lit windows and signs | `world/city.js` | Glow maps that follow the night level |
+| Day and weather | `world/sky.js` | Pure functions of time. In a room everyone uses the same clock, so nothing is sent |
+| Fog and searchlights | `world/air.js`, `beam.js` | Height fog, and light cones sampled in steps through moving fog |
+| Rain | `world/rain.js` | Streaks lean with your speed and burst away from a hit |
+| Puddles | `world/puddles.js` | The town is drawn a second time from below the street and shown in the wet parts |
+
+Quality levels:
+
+| | High | Medium | Low |
+|---|---|---|---|
+| Shadows, grass, hero lantern | Yes | Less grass | No |
+| Puddle reflection | 768 px | 384 px | Simple shine |
+| Bloom | Yes | No | No |
+
+`sky.js`, `cloth.js` and `shapes.js` do not use Three.js, so Node can test them.
+
+A material with `userData.keep` (0 to 1) keeps that much of its true colour at night. Use it for every sample, indicator and residue, because students identify them by colour.
+
 ## Saving
 
 `localStorage` key `lembah-ion.save.v1`: mastery, Codex, quests, misconceptions, boss log, settings. Saved every 12 seconds, when a panel closes and when the page closes.
@@ -72,4 +98,5 @@ If the host's tab is hidden, a small worker keeps the world running. If the host
 | 4 | Crystals, Salt Forge, heating, boss | Done |
 | 5 | Codex, mastery, report, languages, audit | Done |
 | 6 | Online co-op for 4 players | Done |
+| 7 | Ion City, cloth, armour, day and night, rain | Done |
 | Next | Classroom trial, teacher review of terms, then Chapter 7 | Open |

@@ -18,11 +18,12 @@ export class Friend {
     this.to.set(x, y, z); this.toYaw = yaw; this.speed = speed; this.flags = flags; this.hp = hp; this.age = 0; if (jump) this.pos.copy(this.to);
     this.swapped = this.seen && hero !== this.hero; if (hero !== this.hero) { if (this.models[this.hero]) this.models[this.hero].root.visible = false; this.hero = hero; } this.seen = true;
   }
-  update(dt, near) {
-    if (!this.seen) return; this.age += dt; const lead = Math.min(this.age, 0.16), k = 1 - Math.exp(-dt * 13);
+  /** near = drawn, close = near enough for its cape to move. */
+  update(dt, near, close = near) {
+    if (!this.seen) return; this.close = close; this.age += dt; const lead = Math.min(this.age, 0.16), k = 1 - Math.exp(-dt * 13);
     this.pos.x += (this.to.x + this.v.x * lead - this.pos.x) * k; this.pos.z += (this.to.z + this.v.z * lead - this.pos.z) * k; this.pos.y += (this.to.y - this.pos.y) * (1 - Math.exp(-dt * 16));
     this.yaw += Math.atan2(Math.sin(this.toYaw - this.yaw), Math.cos(this.toYaw - this.yaw)) * k;
-    const m = this.model; m.root.visible = near && !this.has('down'); if (!m.root.visible) return; m.root.position.copy(this.pos); m.root.rotation.y = this.yaw; m.animate(dt, { speed: this.speed, grounded: this.has('ground'), gliding: this.has('glide'), vy: 0 });
+    const m = this.model; m.root.visible = near && !this.has('down'); if (!m.root.visible) return; m.root.position.copy(this.pos); m.root.rotation.y = this.yaw; m.animate(dt, { speed: this.speed, grounded: this.has('ground'), gliding: this.has('glide'), vy: 0 }, this.close);
   }
-  remove() { for (const m of this.models) if (m) { this.scene.remove(m.root); m.root.traverse((o) => { if (o.isSprite) return; o.geometry?.dispose(); o.material?.map?.dispose(); }); } this.models = []; }
+  remove() { for (const m of this.models) if (m) { this.scene.remove(m.root); m.dispose(); } this.models = []; }
 }

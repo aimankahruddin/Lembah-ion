@@ -4,7 +4,8 @@ import { THREE, Geo, outlineMaterial, glass, glow, toon, rng } from './util3d.js
 const ink = outlineMaterial(0.03);
 const thin = outlineMaterial(0.014);
 const STONE = '#d6cfbd', STONE2 = '#b9b19c', DARK = '#4c4a4f', BRASS = '#c79a45';
-export const flat = (color, o = {}) => new THREE.MeshToonMaterial({ color, gradientMap: toon().gradientMap, ...o });
+/** One plain colour that is an observation: litmus, indicators, residues, crystals. It stays readable at night. */
+export const flat = (color, o = {}) => { const m = new THREE.MeshToonMaterial({ color, gradientMap: toon().gradientMap, ...o }); m.userData.keep = 1; return m; };
 
 export function waypoint() {
   const g = new THREE.Group();
@@ -79,7 +80,7 @@ export function springFlask() {
   const f = flask(4.1, '#58cbe4', 0.62); f.root.rotation.x = 1.12; f.root.position.set(0, 4.6, -12.4); g.add(f.root);
   g.add(new Geo().ico(4.4, STONE2, { p: [0, 0.4, -9.2], s: [1.5, 0.95, 1] }, 1).ico(2.6, STONE, { p: [5.2, 0.6, -6.8] }, 1).ico(2.3, STONE, { p: [-5.4, 0.4, -7.2] }, 1).ico(3.4, STONE2, { p: [0.6, 0.8, -13.4], s: [1.6, 0.9, 1] }, 1).mesh());
   const u = { t: { value: 0 } };
-  const m = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: `varying vec2 v; uniform float t; float n(vec2 p){ return fract(sin(dot(floor(p), vec2(12.9,78.2))) * 43758.5); } void main(){ float s = n(vec2(v.x * 26., v.y * 7. + t * 5.)) * .5 + n(vec2(v.x * 11. + 3., v.y * 4. + t * 3.4)) * .5; float e = smoothstep(0., .1, v.x) * smoothstep(1., .9, v.x); vec3 c = mix(vec3(.42,.84,.9), vec3(1.), step(.56, s) * .85); gl_FragColor = vec4(c, e * .9); 
+  const m = new THREE.ShaderMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, uniforms: u, vertexShader: 'varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: `varying vec2 v; uniform float t; uniform vec3 uLight; float n(vec2 p){ return fract(sin(dot(floor(p), vec2(12.9,78.2))) * 43758.5); } void main(){ float s = n(vec2(v.x * 26., v.y * 7. + t * 5.)) * .5 + n(vec2(v.x * 11. + 3., v.y * 4. + t * 3.4)) * .5; float e = smoothstep(0., .1, v.x) * smoothstep(1., .9, v.x); vec3 c = mix(vec3(.42,.84,.9), vec3(1.), step(.56, s) * .85) * uLight; gl_FragColor = vec4(c, e * .9); 
     #include <colorspace_fragment>
     }` });
   const curve = (w) => { const pl = new THREE.PlaneGeometry(w, 1, 8, 16), p = pl.attributes.position; for (let i = 0; i < p.count; i++) { const k = 0.5 - p.getY(i), x = p.getX(i); p.setXYZ(i, x * (1 + k * 0.35), 11.2 - k * k * 10 - k * 1.4 - Math.abs(x) * 0.25, 1.4 + k * 3.4 - x * x * 0.12); } pl.computeVertexNormals(); return pl; };
@@ -120,7 +121,7 @@ export function hazardPool(r) {
   for (let i = 0; i < 20; i++) { const a = (i / 20) * 6.283; b.ico(0.85 + (i % 3) * 0.22, i % 2 ? STONE2 : '#9c937f', { p: [Math.cos(a) * (r + 0.4), 0.12, Math.sin(a) * (r + 0.4)], r: [a, i, 0] }); }
   g.add(b.mesh());
   const u = { t: { value: 0 }, a: { value: new THREE.Color('#b33a24') }, b: { value: new THREE.Color('#ef9a2c') } };
-  const m = new THREE.ShaderMaterial({ transparent: true, uniforms: u, vertexShader: 'varying vec2 v; void main(){ v = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: `varying vec2 v; uniform float t; uniform vec3 a, b; void main(){ vec2 p = v * .55; for (int i = 0; i < 3; i++) p += vec2(sin(p.y * 1.4 + t * .5), cos(p.x * 1.3 - t * .4)) * .55; float k = sin(p.x * 1.2) * cos(p.y * 1.1) * .5 + .5; vec3 c = mix(a, b, smoothstep(.35, .7, k)); c += step(.86, k) * .18; gl_FragColor = vec4(c, .95); 
+  const m = new THREE.ShaderMaterial({ transparent: true, uniforms: u, vertexShader: 'varying vec2 v; void main(){ v = position.xz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }', fragmentShader: `varying vec2 v; uniform float t; uniform vec3 a, b, uLight; void main(){ vec2 p = v * .55; for (int i = 0; i < 3; i++) p += vec2(sin(p.y * 1.4 + t * .5), cos(p.x * 1.3 - t * .4)) * .55; float k = sin(p.x * 1.2) * cos(p.y * 1.1) * .5 + .5; vec3 c = mix(a, b, smoothstep(.35, .7, k)); c += step(.86, k) * .18; c *= mix(vec3(1.), uLight, .45); gl_FragColor = vec4(c, .95); 
     #include <colorspace_fragment>
     }` });
   const pool = new THREE.Mesh(new THREE.CircleGeometry(r, 40).rotateX(-Math.PI / 2), m); pool.position.y = 0.32; g.add(pool);
@@ -170,7 +171,7 @@ export function arena() {
 export function anionPillar(hex) {
   const g = new THREE.Group();
   g.add(new Geo().cyl(1, 1.25, 0.4, STONE2, { p: [0, 0.2, 0] }, 8).cyl(0.62, 0.72, 2.2, STONE, { p: [0, 1.5, 0] }, 8).cyl(0.95, 0.7, 0.35, STONE2, { p: [0, 2.75, 0] }, 8).mesh({ outline: ink }));
-  const m = new THREE.MeshToonMaterial({ color: hex, gradientMap: toon().gradientMap, transparent: true, opacity: 0.92 });
+  const m = flat(hex, { transparent: true, opacity: 0.92 });
   const l = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1, 16), m); l.position.y = 3.5; g.add(l);
   const t = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 1.9, 18, 1, true), glass(0xffffff, 0.3)); t.position.y = 3.88; g.add(t);
   const gl = glow(hex, 2.6, 0.35); gl.position.y = 3.5; g.add(gl);

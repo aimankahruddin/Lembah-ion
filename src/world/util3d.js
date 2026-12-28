@@ -1,4 +1,5 @@
 import * as THREE from '../../vendor/three.module.min.js';
+import { air } from './air.js';
 export { THREE };
 
 /* seeded random so the world is the same on every machine */
@@ -27,24 +28,30 @@ ramp.needsUpdate = true;
 
 export const toon = (o = {}) => new THREE.MeshToonMaterial({ gradientMap: ramp, vertexColors: true, ...o });
 export const toonMat = toon();
+/** For anything whose colour is an observation: metals, precipitates, ions, residues. */
+export const chemMat = toon(); chemMat.userData.keep = 1;
 export const glowMat = new THREE.MeshBasicMaterial({ vertexColors: true });
 
 /** Back faces pushed along normals: a cheap ink outline. */
 export function outlineMaterial(width = 0.018, color = 0x1c2b2a) {
   const m = new THREE.MeshBasicMaterial({ color, side: THREE.BackSide });
-  m.onBeforeCompile = (s) => { s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normalize(normal) * ${width.toFixed(4)};`); };
+  m.onBeforeCompile = (s) => { air(s); s.vertexShader = s.vertexShader.replace('#include <begin_vertex>', `vec3 transformed = position + normalize(normal) * ${width.toFixed(4)};`); };
   m.customProgramCacheKey = () => `ol${width}`;
   return m;
 }
 
 /** Merges coloured primitives into one geometry, so a whole body part is a single draw call. */
 export class Geo {
-  constructor() { this.parts = []; }
+  constructor() { this.parts = []; this.bone = null; this.pbr = null; this.base = null; }
   add(g, color, { p = [0, 0, 0], r = [0, 0, 0], s = 1 } = {}) {
-    const m = new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), Array.isArray(s) ? new THREE.Vector3(...s) : new THREE.Vector3(s, s, s));
-    this.parts.push({ g: g.index ? g.toNonIndexed() : g.clone(), color: new THREE.Color(color), m });
+    const m = new THREE.Matrix4().compose(new THREE.Vector3(...p), new THREE.Quaternion().setFromEuler(new THREE.Euler(...r)), Array.isArray(s) ? new THREE.Vector3(...s) : new THREE.Vector3(s, s, s)); if (this.base) m.premultiply(this.base);
+    this.parts.push({ g: g.index ? g.toNonIndexed() : g.clone(), color: new THREE.Color(color), m, bone: this.bone, pbr: this.pbr });
     return this;
   }
+  /** What follows belongs to this bone (an index, or (x, y, z) => [[index, weight], ...]) and is placed from `at`. */
+  on(bone, at = [0, 0, 0], s = 1) { this.bone = bone; this.base = new THREE.Matrix4().makeScale(s, s, s).setPosition(...at); return this; }
+  /** Surface of what follows: [roughness, metalness, glow]. */
+  as(pbr) { this.pbr = pbr; return this; }
   box(w, h, d, c, o) { return this.add(new THREE.BoxGeometry(w, h, d), c, o); }
   ball(r, c, o, seg = 14) { return this.add(new THREE.SphereGeometry(r, seg, Math.max(6, Math.round(seg * 0.7))), c, o); }
   cyl(r1, r2, h, c, o, seg = 14, open = false) { return this.add(new THREE.CylinderGeometry(r1, r2, h, seg, 1, open), c, o); }
@@ -56,19 +63,24 @@ export class Geo {
   build() {
     let n = 0;
     for (const p of this.parts) n += p.g.attributes.position.count;
-    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3);
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), col = new Float32Array(n * 3), rig = this.parts.some((p) => p.bone !== null), phys = this.parts.some((p) => p.pbr);
+    const si = rig && new Uint16Array(n * 4), sw = rig && new Float32Array(n * 4), pb = phys && new Float32Array(n * 3);
     let o = 0;
-    for (const { g, color, m } of this.parts) {
+    for (const { g, color, m, bone, pbr } of this.parts) {
       g.applyMatrix4(m);
       if (m.determinant() < 0) { const a = g.attributes.position.array, b = g.attributes.normal.array; for (let i = 0; i < a.length; i += 9) for (let k = 0; k < 3; k++) { [a[i + k], a[i + 3 + k]] = [a[i + 3 + k], a[i + k]]; [b[i + k], b[i + 3 + k]] = [b[i + 3 + k], b[i + k]]; } }
       pos.set(g.attributes.position.array, o); nor.set(g.attributes.normal.array, o);
       for (let i = 0; i < g.attributes.position.count; i++) { col[o + i * 3] = color.r; col[o + i * 3 + 1] = color.g; col[o + i * 3 + 2] = color.b; }
+      if (phys) for (let i = 0; i < g.attributes.position.count; i++) pb.set(pbr || [0.9, 0, 0], o + i * 3);
+      if (rig) for (let i = 0; i < g.attributes.position.count; i++) { const k = o + i * 3, w = typeof bone === 'function' ? bone(pos[k], pos[k + 1], pos[k + 2]).sort((a, b) => b[1] - a[1]).slice(0, 4) : [[bone || 0, 1]], t = w.reduce((q, x) => q + x[1], 0) || 1; w.forEach(([b, v], j) => { si[(o / 3 + i) * 4 + j] = b; sw[(o / 3 + i) * 4 + j] = v / t; }); }
       o += g.attributes.position.count * 3;
     }
     const out = new THREE.BufferGeometry();
     out.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
     out.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    if (phys) out.setAttribute('pbr', new THREE.BufferAttribute(pb, 3));
+    if (rig) { out.setAttribute('skinIndex', new THREE.BufferAttribute(si, 4)); out.setAttribute('skinWeight', new THREE.BufferAttribute(sw, 4)); }
     this.parts = null;
     return out;
   }

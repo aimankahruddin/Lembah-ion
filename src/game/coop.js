@@ -143,7 +143,7 @@ export class Coop {
   }
   /** Draws a friend's attack. Damage arrives separately. */
   show(f, m) {
-    const g = this.g, C = g.combat, at = v3(m.o); if (!f.seen || !this.near(f, 70)) return; f.model.attack(m.k === 'n' ? 1 + (this.alt = !this.alt) : 3);
+    const g = this.g, C = g.combat, at = v3(m.o); if (!f.seen || !this.near(f, 70)) return; f.model.attack(m.k === 'n' ? 1 + (this.alt = !this.alt) : 3); if (m.k === 'n' && /acid|alkali/.test(f.model.h.role)) f.model.tint(m.q ? m.c : f.model.tinted || f.model.h.accent, m.q ? 1 : 0.12); g.world.rain.hit(at, 0);
     if (m.k === 'n') g.vfx.shoot(at, v3(m.d), { color: m.c, speed: 30, range: 24, size: m.q ? 1 : 0.7, trail: m.q ? 'glow' : 'soft', onStep: (q) => { if (!C.touching(q) && q.y > g.world.heightAt(q.x, q.z) && !g.world.solidAt(q.x, q.y, q.z)) return false; g.vfx.play('dry', q, m.c); return true; } });
     else if (m.k === 'q') { g.vfx.ring(at, 11, m.c, 0.8); C.storms.push({ at, r: m.r, n: 3, t: 0.05, col: m.c, look: m.w, show: true }); } else if (m.w === 'water') C.pour(at, m.r, m.c); else {
       const to = v3(m.d), dir = to.clone().sub(at); dir.y += 0.6; const len = dir.length(), from = at.clone();
@@ -187,7 +187,7 @@ export class Coop {
   clear(x, z, r) { for (const f of this.friends.values()) if (f.seen && dist2(x, z, f.to.x, f.to.z) < r) return false; return true; }
   update(dt) {
     if (!this.on) return; const g = this.g;
-    for (const f of this.friends.values()) { const near = this.near(f, 90); f.update(dt, near); g.labels.plate(f, { show: f.seen && near && !f.has('down'), name: `<span class="mate" style="--c:${f.color}">${f.name}</span>`, hp: f.hp < 1 ? f.hp : null, shield: 0, auras: f.has('busy') ? `<span style="--c:#5d6a67">${T('co.reading')}</span>` : '', y: 2.15 }); }
+    for (const f of this.friends.values()) { const near = this.near(f, 90); f.update(dt, near, this.near(f, 26)); g.labels.plate(f, { show: f.seen && near && !f.has('down'), name: `<span class="mate" style="--c:${f.color}">${f.name}</span>`, hp: f.hp < 1 ? f.hp : null, shield: 0, auras: f.has('busy') ? `<span style="--c:#5d6a67">${T('co.reading')}</span>` : '', y: 2.15 }); }
     const R = this.raid; if (R && !R.done) {
       if (!g.fight && this.inArena()) this.raidEnter(); g.boss.mute = !g.fight;
       if (this.hosting) { const any = g.fight || !this.clear(...PLACES.arena, 62); R.empty = any ? 0 : R.empty + dt; if (R.empty > 8) { this.link.all({ t: 'b', o: 'end' }); this.raidEnd(); } }

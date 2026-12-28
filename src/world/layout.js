@@ -9,7 +9,10 @@ export const ZONES = [
   { id: 'z3', x: 106, z: 12, r: 52, topics: ['6.8', '6.9'], waypoint: [84, 34] },
   { id: 'z4', x: -76, z: -96, r: 52, topics: ['6.10'], waypoint: [-62, -64] },
   { id: 'z5', x: 72, z: -102, r: 48, topics: ['6.11'], waypoint: [72, -62] },
+  { id: 'z6', x: 0, z: -100, r: 34, topics: [], waypoint: [5, -64], tag: [0, -138] }, // Ion City: a place to look at, with no lessons to finish
 ];
+/** The town stands on one level, so its wet streets can share a single mirror. */
+export const CITY = { x: 0, z: -100, r: 32 };
 
 export const SPAWN = [0, 132];
 export const LAKE = { x: 0, z: 58, r: 17 };
@@ -36,7 +39,12 @@ export const PATHS = [
   [[-12, 20], [-30, -20], [-52, -52], [-70, -80]],
   [[12, 20], [34, -20], [66, -52], [72, -80]],
   [[-101, 21], [-104, -8]],
+  [[0, 20], [-6, -14], [-8, -40], [0, -62], [0, -72]],
 ];
+
+const ramp = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+/** 1 where rain never falls: the Anhydrous Valley has to stay dry, and Ember Field stays hot. */
+export const rainShadow = (x, z) => Math.max(ramp(88, 100, z) * (1 - ramp(62, 84, Math.abs(x))), 1 - ramp(40, 54, Math.hypot(x - ZONES[3].x, z - ZONES[3].z)));
 
 export const ENEMY_SPAWNS = [
   ['drySlime', -13, 104, 'HCl'], ['drySlime', 15, 102, 'CH3COOH'], ['drySlime', -24, 116, 'HCl'],

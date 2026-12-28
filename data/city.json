@@ -1,0 +1,35 @@
+{
+ "note": "Ion City. Shop signs show everyday uses of acids, alkalis and salts. Element tiles show the symbol and proton number.",
+ "signs": [
+  {"id": "salt", "formula": "NaCl", "name": {"en": "Table salt", "ms": "Garam dapur"}, "hex": "#7fe9ff"},
+  {"id": "baking", "formula": "NaHCO3", "name": {"en": "Baking powder", "ms": "Serbuk penaik"}, "hex": "#ffd36b"},
+  {"id": "vinegar", "formula": "CH3COOH", "name": {"en": "Vinegar", "ms": "Cuka"}, "hex": "#ff9a5c"},
+  {"id": "soap", "formula": "NaOH", "name": {"en": "Soap making", "ms": "Pembuatan sabun"}, "hex": "#c39bff"},
+  {"id": "fertiliser", "formula": "NH4NO3", "name": {"en": "Fertiliser", "ms": "Baja"}, "hex": "#8dff9a"},
+  {"id": "antacid", "formula": "Mg(OH)2", "name": {"en": "Antacid", "ms": "Antasid"}, "hex": "#ff8fc2"},
+  {"id": "plaster", "formula": "CaSO4", "name": {"en": "Plaster", "ms": "Plaster"}, "hex": "#fff0cf"},
+  {"id": "lime", "formula": "Ca(OH)2", "name": {"en": "Slaked lime", "ms": "Kapur mati"}, "hex": "#b8ffd9"},
+  {"id": "glass", "formula": "NH3", "name": {"en": "Glass cleaner", "ms": "Pencuci kaca"}, "hex": "#86b8ff"},
+  {"id": "battery", "formula": "H2SO4", "name": {"en": "Car battery", "ms": "Bateri kereta"}, "hex": "#ff6b6b"},
+  {"id": "fizzy", "formula": "H2CO3", "name": {"en": "Fizzy drinks", "ms": "Minuman bergas"}, "hex": "#6bffd8"},
+  {"id": "fungicide", "formula": "CuSO4", "name": {"en": "Fungicide", "ms": "Racun kulat"}, "hex": "#5a9bff"}
+ ],
+ "elements": [
+  {"symbol": "H", "number": 1, "hex": "#9fe8ff"},
+  {"symbol": "C", "number": 6, "hex": "#d9d9d9"},
+  {"symbol": "N", "number": 7, "hex": "#7fa8ff"},
+  {"symbol": "O", "number": 8, "hex": "#ff8d7a"},
+  {"symbol": "Na", "number": 11, "hex": "#ffd257"},
+  {"symbol": "Mg", "number": 12, "hex": "#eef6ff"},
+  {"symbol": "Al", "number": 13, "hex": "#c9d6e6"},
+  {"symbol": "S", "number": 16, "hex": "#ffe95c"},
+  {"symbol": "Cl", "number": 17, "hex": "#b6ff7a"},
+  {"symbol": "K", "number": 19, "hex": "#d59bff"},
+  {"symbol": "Ca", "number": 20, "hex": "#ffa36b"},
+  {"symbol": "Fe", "number": 26, "hex": "#ffb27a"},
+  {"symbol": "Cu", "number": 29, "hex": "#5fd6ff"},
+  {"symbol": "Zn", "number": 30, "hex": "#bfe0ff"},
+  {"symbol": "Ba", "number": 56, "hex": "#9dff9d"},
+  {"symbol": "Pb", "number": 82, "hex": "#b7b0ff"}
+ ]
+}

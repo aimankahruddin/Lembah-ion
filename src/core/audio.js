@@ -45,11 +45,16 @@ export class Sound {
       default: break;
     }
   }
+  /** A soft bed of rain that follows the shower. */
+  rain(v) {
+    if (!this.c || !this.noise) return; if (!this.wash) { if (v < 0.02) return; const s = this.c.createBufferSource(), f = this.c.createBiquadFilter(), h = this.c.createBiquadFilter(), a = this.wash = this.c.createGain(); s.buffer = this.noise; s.loop = true; f.type = 'lowpass'; f.frequency.value = 2600; h.type = 'highpass'; h.frequency.value = 420; a.gain.value = 0; s.connect(f).connect(h).connect(a).connect(this.out); s.start(); }
+    if (Math.abs(v - (this.rv ?? -1)) > 0.02) { this.rv = v; this.wash.gain.setTargetAtTime(v * 0.1, this.c.currentTime, 0.6); }
+  }
   /** Call every frame: schedules a few bell notes ahead. */
   tick(zone, tense) {
     if (!this.c || !this.on || !this.music || this.c.state !== 'running') return;
     if (this.next < this.c.currentTime - 1) this.next = this.c.currentTime + 0.1;
-    const scale = { z1: [0, 2, 4, 7, 9], z2: [0, 2, 5, 7, 9], z3: [0, 4, 5, 7, 11], z4: [0, 1, 5, 7, 8], z5: [0, 1, 3, 7, 8] }[zone] || [0, 2, 4, 7, 9];
+    const scale = { z1: [0, 2, 4, 7, 9], z2: [0, 2, 5, 7, 9], z3: [0, 4, 5, 7, 11], z4: [0, 1, 5, 7, 8], z5: [0, 1, 3, 7, 8], z6: [0, 3, 5, 7, 10] }[zone] || [0, 2, 4, 7, 9];
     const beat = tense ? 0.21 : 0.36;
     while (this.next < this.c.currentTime + 0.3) {
       const s = this.step++, t = this.next, hz = (i, o) => 146.8 * 2 ** ((scale[((i % 5) + 5) % 5] + 12 * (o + Math.floor(i / 5))) / 12);

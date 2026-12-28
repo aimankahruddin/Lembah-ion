@@ -18,6 +18,15 @@ Then open http://localhost:8080. Opening `index.html` directly does not work, be
 
 Use a recent Chrome, Edge, Firefox or Safari with WebGL. Phones work in landscape.
 
+**Slow computer or phone?** Open Settings (Esc) and set *Graphics* to Low. On Auto, the game lowers its own quality when frames are slow.
+
+## The world
+
+- **Ion City** is in the north, or use the map. Shop signs show everyday uses of acids, alkalis and salts, and a ring of element tiles turns around the Ion Spire. Climb its ledges and glide down.
+- **Day, night and rain** change by themselves. One day lasts 10 minutes. To fix them for a lesson, use *Time* and *Weather* in Settings.
+- **Rain slowly refills your water**, but it never falls in the dry valley (6.1) or Ember Field (6.10), because those lessons need dry conditions.
+- **Armour follows the element.** It glows while the character has water, and goes dull when the bottles are dry.
+
 ## Play with friends
 
 1. One player presses P, types a nickname and chooses **Create room**.

@@ -11,7 +11,7 @@ const fresh = () => ({
   v: 1, name: '', cls: '', created: Date.now(), play: 0, quest: null,
   subs: Object.fromEntries(SUBTOPICS.map((s) => [s, { keys: {}, right: 0, wrong: 0, recent: [] }])),
   codex: {}, mis: {}, quests: {}, boss: { tries: 0, solved: 0, defeated: 0, log: [] }, bag: { flask: null, crystals: {}, salts: {} }, world: { gate: false },
-  settings: { nick: '', lang: 'en', ize: false, sound: true, music: true, sens: 1, invert: false, quality: 'auto' },
+  settings: { nick: '', lang: 'en', ize: false, sound: true, music: true, sens: 1, invert: false, quality: 'auto', time: 'cycle', weather: 'auto' },
 });
 
 export class Progress {

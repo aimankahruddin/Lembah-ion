@@ -1,7 +1,7 @@
 // Loads every JSON file once. The single-file build puts the same files in window.__LEMBAH_DATA__.
 const FILES = {
   reagents: 'reagents.json', indicators: 'indicators.json', solubility: 'solubility_rules.json', reactions: 'reactions_matrix.json',
-  qa: 'qualitative_analysis.json', salts: 'salts.json', misconceptions: 'misconceptions.json', concepts: 'concepts.json', quests: 'quests.json',
+  qa: 'qualitative_analysis.json', salts: 'salts.json', misconceptions: 'misconceptions.json', concepts: 'concepts.json', quests: 'quests.json', city: 'city.json',
   en: 'locale/en.json', ms: 'locale/ms.json',
 };
 

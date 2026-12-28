@@ -19,7 +19,7 @@ export class Boss {
     const leg = (s) => part(this.root, s * 0.95, 1.9, 0, (g) => g.ico(0.7, B, { p: [0, -0.55, 0], s: [0.95, 1.2, 0.95] }, 1).ico(0.82, A, { p: [0, -1.45, 0.15], s: [1.1, 0.75, 1.3] }, 1));
     this.legL = leg(1); this.legR = leg(-1);
     // crystals of the hidden salt grow out of its back and chest
-    this.saltMat = toon({ color: '#ffffff', transparent: true, opacity: 0.95 });
+    this.saltMat = toon({ color: '#ffffff', transparent: true, opacity: 0.95 }); this.saltMat.userData.keep = 1;
     const k = new Geo(); for (let i = 0; i < 9; i++) { const a = -1.2 + i * 0.3; k.cyl(0.05, 0.3, 1.5 + (i % 3) * 0.5, '#ffffff', { p: [Math.sin(a) * 1.7, 1.1 + Math.cos(a) * 0.9, -1], r: [-0.7, 0, -a * 0.9] }, 6); } k.cyl(0.1, 0.34, 0.8, '#ffffff', { p: [0, 0.7, 1.65], r: [1.4, 0, 0] }, 6).cyl(0.08, 0.24, 0.6, '#ffffff', { p: [0.42, 0.35, 1.5], r: [1.3, 0, -0.4] }, 6).cyl(0.08, 0.24, 0.6, '#ffffff', { p: [-0.42, 0.95, 1.5], r: [1.3, 0, 0.4] }, 6);
     this.salt3d = new THREE.Mesh(k.build(), this.saltMat); this.salt3d.castShadow = true; this.salt3d.add(new THREE.Mesh(this.salt3d.geometry, outlineMaterial(0.03))); this.torso.add(this.salt3d);
     this.core = glow('#ffffff', 3, 0.4); this.core.position.set(0, 0.7, 2); this.torso.add(this.core);

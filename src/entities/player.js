@@ -61,7 +61,7 @@ export class Player {
     } else {
       this.swimming = false;
       if (this.pos.y <= ground + 0.02 || (was && this.vel.y <= 0 && this.pos.y - ground < 0.55)) {
-        if (!was && this.vel.y < -6) this.world.vfx?.emit('soft', this.pos, 7, { color: '#e8dcc0', speed: 2.4, up: 0.8, g: 0, s0: 0.3, s1: 0.9, a: 0.5, life: 0.5 });
+        if (!was && this.vel.y < -6) { this.world.rain?.hit(this.pos, 0.2); this.world.vfx?.emit('soft', this.pos, 7, { color: '#e8dcc0', speed: 2.4, up: 0.8, g: 0, s0: 0.3, s1: 0.9, a: 0.5, life: 0.5 }); }
         this.pos.y = this.pos.y < ground ? ground : damp(this.pos.y, ground, 30, dt); this.vel.y = 0; this.grounded = true; this.gliding = false;
       } else this.grounded = false;
     }
@@ -69,6 +69,8 @@ export class Player {
     this.inWater = this.swimming || (this.world.waterAt(this.pos.x, this.pos.z) && this.pos.y < WATER_Y + 0.02);
     if (this.inWater && this.hydration < this.maxHydration) { this.hydration = Math.min(this.maxHydration, this.hydration + 14 * dt); if (!this._wetMsg) { this._wetMsg = true; bus.emit('hydrated', { by: 'spring' }); } }
     if (!this.inWater) this._wetMsg = false;
+    // so does rain, slowly
+    const rain = this.world.env.clock.rain; this.rained = rain > 0.4 && !this.inWater && this.hydration < this.maxHydration; if (this.rained) this.hydration = Math.min(this.maxHydration, this.hydration + 2 * rain * dt);
     if (sprint) { this.stamina = Math.max(0, this.stamina - 11 * dt); this.lockStam = 0.5; }
     if (!this.gliding && this.lockStam <= 0) this.stamina = Math.min(100, this.stamina + 30 * dt);
     this.speed = Math.hypot(this.vel.x, this.vel.z); this.sprinting = sprint;

@@ -15,6 +15,7 @@
 | 3 Crystal Terrace | 6.8, 6.9 | Crystals, Salt Forge |
 | 4 Ember Field | 6.10 | Nine ore pillars, three gas vents |
 | 5 Golem Arena | 6.11 | Four anion pillars, five confirmatory reagents, the boss |
+| Ion City | None, everyday uses only | Shop signs, element tiles, Ion Spire to climb, puddles |
 
 All zones are open from the start and linked by paths and waypoints. Quests give the order.
 

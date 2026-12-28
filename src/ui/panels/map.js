@@ -7,7 +7,7 @@ export default {
   title: () => T('ui.map'),
   draw(el, d, ui) {
     const g = ui.g, Q = g.quests, pct = (v) => ((v + 176) / 352) * 100;
-    el.innerHTML = `<div class="two"><div class="mapwrap"><canvas width="704" height="704"></canvas>${ZONES.map((z) => `<button class="pin" data-z="${z.id}" style="left:${pct(z.waypoint[0])}%;top:${pct(z.waypoint[1])}%">${T(`zone.${z.id}`)}</button>`).join('')}${[...g.coop.friends.values()].filter((f) => f.seen).map((f) => `<span class="mate here" style="--c:${f.color};left:${pct(f.to.x)}%;top:${pct(f.to.z)}%">${f.name}</span>`).join('')}</div>
+    el.innerHTML = `<div class="two"><div class="mapwrap"><canvas width="704" height="704"></canvas>${ZONES.map((z) => [z, ...(z.tag || z.waypoint)]).map(([z, px, pz]) => `<button class="pin" data-z="${z.id}" style="left:${pct(px)}%;top:${pct(pz)}%">${T(`zone.${z.id}`)}</button>`).join('')}${[...g.coop.friends.values()].filter((f) => f.seen).map((f) => `<span class="mate here" style="--c:${f.color};left:${pct(f.to.x)}%;top:${pct(f.to.z)}%">${f.name}</span>`).join('')}</div>
       <div class="col"><p>${T('map.how')}</p>${Q.defs.map((q) => { const i = Q.current(q), done = i < 0, on1 = Q.active === q; return `<button class="opt ${done ? 'done' : ''}" style="width:100%;margin-top:8px" data-q="${q.id}" aria-pressed="${on1}"><b>${q.subtopic} ${L(q.title)}</b><br>${done ? T('map.done') : LC(q.steps[i].text)}</button>`; }).join('')}</div></div>`;
     const c = el.querySelector('canvas').getContext('2d'), k = 2; c.fillStyle = '#5ba7cf'; c.fillRect(0, 0, 704, 704); c.imageSmoothingQuality = 'high'; if (g.mapImage) c.drawImage(g.mapImage, (176 - SIZE / 2) * k, (176 - SIZE / 2) * k, SIZE * k, SIZE * k);
     const p = g.player.pos, m = g.marker(), X = (v) => (v + 176) * k;

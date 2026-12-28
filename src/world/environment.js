@@ -1,6 +1,9 @@
 // Sky, sun, water, grass and planted things.
 import { THREE, Geo, rng, fbm, noise, clamp, damp, toon, dist2, smooth } from './util3d.js';
-import { SIZE, WATER_Y, LAKE, POND, PATCHES, PLACES, ZONES, EDGE, ORES } from './layout.js';
+import { SIZE, WATER_Y, LAKE, POND, PATCHES, PLACES, ZONES, EDGE, CITY, rainShadow } from './layout.js';
+import { AIR, MIRRORED } from './air.js';
+import { SkyClock, sunAt } from './sky.js';
+import { BEAM } from './beam.js';
 import { pathDistance } from './terrain.js';
 
 const noiseTex = () => {
@@ -20,20 +23,25 @@ const MOODS = {
   z3: { top: '#1f7f9e', mid: '#86d6cd', low: '#e2f5dc', fog: '#bfe6db', sun: '#f3ffe0', sunI: 2.3, hemi: 1.3 },
   z4: { top: '#7a4a5e', mid: '#e08a5f', low: '#ffd58a', fog: '#e5a883', sun: '#ffcf96', sunI: 2.5, hemi: 1.05 },
   z5: { top: '#4b4a94', mid: '#a58fd0', low: '#ffd9cf', fog: '#c9b7dc', sun: '#ffe1cf', sunI: 2.3, hemi: 1.2 },
+  z6: { top: '#2d73b8', mid: '#9cc3dc', low: '#ffe9c9', fog: '#cdd9dd', sun: '#fff0d4', sunI: 2.5, hemi: 1.15 },
 };
-for (const m of Object.values(MOODS)) for (const k of ['top', 'mid', 'low', 'fog', 'sun']) m[k] = new THREE.Color(m[k]);
+const NIGHT = { top: '#0a1230', mid: '#1a2b58', low: '#3a4a7c', fog: '#1d2b50', sun: '#a9c2ff' }, DUSK = { mid: '#e59a86', low: '#ffab62', fog: '#e0a48c', sun: '#ff9d55' }, STORM = new THREE.Color('#7f8d9a'), WHITE = new THREE.Color('#ffffff'), HEMI = ['#e6f6ff', '#7f98dc', '#8d8a62', '#2e3654'].map((c) => new THREE.Color(c));
+for (const m of [...Object.values(MOODS), NIGHT, DUSK]) for (const k of ['top', 'mid', 'low', 'fog', 'sun']) if (m[k]) m[k] = new THREE.Color(m[k]);
 
 export class Environment {
   constructor(scene, terrain) {
     this.scene = scene; this.terrain = terrain;
-    this.sunDir = new THREE.Vector3(0.55, 0.62, 0.42).normalize();
+    this.clock = new SkyClock(); this.sunDir = new THREE.Vector3(0.55, 0.62, 0.42).normalize(); this.sunAt = new THREE.Vector3(); this.moonAt = new THREE.Vector3(); this.night = 0; this.tmp = new THREE.Color();
     this.sun = new THREE.DirectionalLight(0xffffff, 2.5);
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     const s = this.sun.shadow.camera; s.left = s.bottom = -34; s.right = s.top = 34; s.near = 1; s.far = 160;
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.05;
     this.hemi = new THREE.HemisphereLight(0xe6f6ff, 0x8d8a62, 1.25);
-    scene.add(this.sun, this.sun.target, this.hemi);
+    // a warm lantern light round the hero after dark, so nobody works in the gloom
+    this.lamp = new THREE.PointLight('#ffe2bd', 0, 17, 0.7);
+    scene.add(this.sun, this.sun.target, this.hemi, this.lamp);
+    for (const l of [this.sun, this.hemi, this.lamp]) l.layers.enable(MIRRORED);
     scene.fog = new THREE.Fog(0xcfe6dc, 60, 260);
     this.noise = noiseTex();
     this._sky(); this._water(); this._grass(); this._plants();
@@ -41,45 +49,47 @@ export class Environment {
   }
 
   _sky() {
-    this.skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, low: { value: new THREE.Color() }, sunDir: { value: this.sunDir }, tn: { value: this.noise }, t: { value: 0 } };
+    this.skyU = { top: { value: new THREE.Color() }, mid: { value: new THREE.Color() }, low: { value: new THREE.Color() }, sunDir: { value: this.sunAt }, moonDir: { value: this.moonAt }, glare: { value: new THREE.Color() }, cloud: { value: new THREE.Color(1, 1, 1) }, cover: { value: 0 }, uNight: AIR.uNight, tn: { value: this.noise }, t: { value: 0 } };
     const m = new THREE.ShaderMaterial({
       side: THREE.BackSide, depthWrite: false, fog: false, uniforms: this.skyU,
       vertexShader: 'varying vec3 d; void main(){ d = position; vec4 p = projectionMatrix * modelViewMatrix * vec4(position,1.); gl_Position = p.xyww; }',
-      fragmentShader: `varying vec3 d; uniform vec3 top, mid, low, sunDir; uniform sampler2D tn; uniform float t;
+      fragmentShader: `varying vec3 d; uniform vec3 top, mid, low, sunDir, moonDir, glare, cloud; uniform sampler2D tn; uniform float t, cover, uNight;
         void main(){ vec3 n = normalize(d); float h = max(n.y, 0.);
           vec3 c = mix(low, mid, smoothstep(0., .22, h)); c = mix(c, top, smoothstep(.12, .75, h));
-          float s = max(dot(n, sunDir), 0.); c += vec3(1., .9, .7) * (pow(s, 900.) * 1.5 + pow(s, 14.) * .16);
+          float s = max(dot(n, sunDir), 0.); c += glare * (pow(s, 900.) * 1.5 + pow(s, 14.) * .16 + pow(s, 4.) * .1);
+          if (uNight > .01) { vec3 g = n * 130.; float r = fract(sin(dot(floor(g), vec3(12.99, 78.23, 37.72))) * 43758.55); c += step(.9955, r) * smoothstep(.5, .08, length(fract(g) - .5)) * (.65 + .35 * sin(t * 2.6 + r * 9e3)) * uNight * smoothstep(.02, .3, h) * vec3(.9, .95, 1.2);
+            float m = dot(n, moonDir); c += uNight * (vec3(.95, .97, 1.) * smoothstep(.99905, .9992, m) * (.72 + .5 * texture2D(tn, n.xy * 9.).r) * 1.25 + vec3(.3, .42, .8) * (pow(max(m, 0.), 60.) * .3 + pow(max(m, 0.), 700.) * .5)); }
           if (n.y > 0.015) { vec2 u = n.xz / (n.y + .22); 
             float a = texture2D(tn, u * .13 + t * .0012).r * .68 + texture2D(tn, u * .37 - t * .002).r * .32;
             float b = texture2D(tn, (u + sunDir.xz * .12) * .13 + t * .0012).r;
-            float k = smoothstep(.5, .6, a) * smoothstep(.02, .16, n.y) * .92;
-            c = mix(c, mix(vec3(1.), mix(mid, vec3(.86,.89,.95), .6), smoothstep(-.02, .1, b - a + .06)), k); }
+            float k = smoothstep(.5 - cover * .26, .6 - cover * .14, a) * smoothstep(.02, .16, n.y) * (.92 - uNight * .2 * (1. - cover));
+            c = mix(c, cloud * mix(vec3(1.), mix(mid, vec3(.86,.89,.95), .6 * (1. - uNight)), smoothstep(-.02, .1, b - a + .06)) * (1. - cover * .25), k); }
           gl_FragColor = vec4(c, 1.); 
           #include <colorspace_fragment>
         }`,
     });
     this.sky = new THREE.Mesh(new THREE.SphereGeometry(500, 24, 16), m);
-    this.sky.frustumCulled = false; this.sky.renderOrder = -10;
+    this.sky.frustumCulled = false; this.sky.renderOrder = -10; this.sky.layers.enable(MIRRORED);
     this.scene.add(this.sky);
   }
 
   _water() {
-    this.waterU = { t: { value: 0 }, tn: { value: this.noise }, th: { value: this.terrain.heightTex }, fogColor: { value: this.scene.fog.color }, sunDir: { value: this.sunDir }, sky: { value: new THREE.Color('#bfe6ef') } };
+    this.waterU = { t: { value: 0 }, tn: { value: this.noise }, th: { value: this.terrain.heightTex }, fogColor: { value: this.scene.fog.color }, sunDir: { value: this.sunDir }, sky: { value: new THREE.Color('#bfe6ef') }, uLight: AIR.uLight, glint: { value: new THREE.Color(1, 0.95, 0.8) } };
     const m = new THREE.ShaderMaterial({
       transparent: true, uniforms: this.waterU,
       vertexShader: 'varying vec3 w; void main(){ vec4 p = modelMatrix * vec4(position,1.); w = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
-      fragmentShader: `varying vec3 w; uniform sampler2D tn, th; uniform float t; uniform vec3 fogColor, sunDir, sky;
+      fragmentShader: `varying vec3 w; uniform sampler2D tn, th; uniform float t; uniform vec3 fogColor, sunDir, sky, uLight, glint;
         void main(){ vec2 huv = (w.xz + ${(SIZE / 2).toFixed(1)}) / ${SIZE.toFixed(1)}; huv = huv * ${(200 / 201).toFixed(5)} + ${(0.5 / 201).toFixed(5)};
           float depth = ${WATER_Y.toFixed(1)} - texture2D(th, huv).r;
           if (depth < -.05) discard;
           float a = texture2D(tn, w.xz * .06 + t * .012).r, b = texture2D(tn, w.xz * .1 - t * .015 + a * .15).r;
           vec3 n = normalize(vec3((a - .5) * .5, 1., (b - .5) * .5)); vec3 v = normalize(cameraPosition - w);
           float fr = pow(1. - max(dot(n, v), 0.), 3.);
-          vec3 c = mix(vec3(.36,.82,.78), vec3(.05,.36,.48), smoothstep(.1, 3., depth));
+          vec3 c = mix(vec3(.36,.82,.78), vec3(.05,.36,.48), smoothstep(.1, 3., depth)) * uLight;
           c = mix(c, sky, fr * .7);
-          c += pow(max(dot(reflect(-sunDir, n), v), 0.), 160.) * vec3(1.,.95,.8);
+          c += pow(max(dot(reflect(-sunDir, n), v), 0.), 160.) * glint;
           float line = smoothstep(.5, .0, depth + (b - .5) * .9) ; float cau = smoothstep(.52,.56, b) * smoothstep(.5,.54,a);
-          c = mix(c, vec3(1.), line * .8 + cau * .18);
+          c = mix(c, uLight, line * .8 + cau * .18);
           float f = smoothstep(60., 260., length(cameraPosition - w));
           gl_FragColor = vec4(mix(c, fogColor, f), mix(.72, .93, smoothstep(0., 2., depth)));
           #include <colorspace_fragment>
@@ -143,7 +153,7 @@ export class Environment {
         }); return g; },
     };
     const mat = toon();
-    const blocked = (x, z, pad) => pathDistance(x, z) < 2.6 + pad || PATCHES.some((p) => dist2(x, z, p.x, p.z) < p.r + pad) || Object.values(PLACES).some(([a, b]) => dist2(x, z, a, b) < 9 + pad) || dist2(x, z, ...PLACES.arena) < 27 + pad || dist2(x, z, ...PLACES.ores) < 21 + pad || dist2(x, z, ...PLACES.spill) < 14 + pad || dist2(x, z, ...PLACES.bog) < 14 + pad || dist2(x, z, ...PLACES.forge) < 13 + pad || dist2(x, z, LAKE.x, LAKE.z) < LAKE.r + 3 + pad || dist2(x, z, POND.x, POND.z) < POND.r + 2 + pad || ZONES.some((q) => dist2(x, z, ...q.waypoint) < 4 + pad);
+    const blocked = (x, z, pad) => pathDistance(x, z) < 2.6 + pad || PATCHES.some((p) => dist2(x, z, p.x, p.z) < p.r + pad) || Object.values(PLACES).some(([a, b]) => dist2(x, z, a, b) < 9 + pad) || dist2(x, z, CITY.x, CITY.z) < CITY.r + 6 + pad || dist2(x, z, ...PLACES.arena) < 27 + pad || dist2(x, z, ...PLACES.ores) < 21 + pad || dist2(x, z, ...PLACES.spill) < 14 + pad || dist2(x, z, ...PLACES.bog) < 14 + pad || dist2(x, z, ...PLACES.forge) < 13 + pad || dist2(x, z, LAKE.x, LAKE.z) < LAKE.r + 3 + pad || dist2(x, z, POND.x, POND.z) < POND.r + 2 + pad || ZONES.some((q) => dist2(x, z, ...q.waypoint) < 4 + pad);
     this.colliders = [];
     const place = (k, x, z, s, col = 0, top = 99, sink = 0.1) => {
       (sets[k] ||= []).push([x, T.heightAt(x, z) - sink * s, z, r() * 6.28, s]);
@@ -182,25 +192,36 @@ export class Environment {
   setQuality(q) {
     this.grass.visible = q > 0;
     this.grass.geometry.instanceCount = q >= 2 ? this.grassMax : Math.floor(this.grassMax * 0.4);
-    this.sun.castShadow = q > 0;
+    this.sun.castShadow = this.lamp.visible = q > 0; this.low = q === 0;
     const size = q >= 2 ? 2048 : 1024;
     if (this.sun.shadow.mapSize.x !== size) { this.sun.shadow.mapSize.set(size, size); this.sun.shadow.map?.dispose(); this.sun.shadow.map = null; }
   }
 
   update(dt, t, focus, camera, zone) {
-    const m = MOODS[zone] || MOODS.z1, c = this.cur;
-    const k = 1 - Math.exp(-0.9 * dt);
-    for (const n of ['top', 'mid', 'low', 'fog', 'sun']) c[n].lerp(m[n], k);
-    c.sunI = damp(c.sunI, m.sunI, 0.9, dt); c.hemi = damp(c.hemi, m.hemi, 0.9, dt);
-    this.skyU.top.value.copy(c.top); this.skyU.mid.value.copy(c.mid); this.skyU.low.value.copy(c.low); this.skyU.t.value = t;
-    this.scene.fog.color.copy(c.fog);
-    this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.intensity = c.hemi;
-    this.waterU.t.value = t; this.waterU.sky.value.copy(c.mid);
-    this.grassU.t.value = t; this.grassU.c.value.copy(focus); this.grassU.sunC.value.copy(c.sun).multiplyScalar(1.12);
+    this.cam = camera; const clock = this.clock, m = MOODS[zone] || MOODS.z1, c = this.cur, tmp = this.tmp, first = !this.begun; this.begun = true; clock.update(dt, rainShadow(focus.x, focus.z));
+    const S = sunAt(clock.t), rain = clock.rain, k = first ? 1 : 1 - Math.exp(-1.1 * dt); this.night += (1 - S.day - this.night) * (first ? 1 : 1 - Math.exp(-2.2 * dt)); const n = this.night, day = 1 - n, dusk = S.dusk * (1 - rain * 0.7);
+    for (const q of ['top', 'mid', 'low', 'fog', 'sun']) { tmp.copy(m[q]).lerp(NIGHT[q], n * 0.96); if (DUSK[q]) tmp.lerp(DUSK[q], dusk * (q === 'fog' ? 0.45 : 0.72)); if (q !== 'sun') tmp.lerp(this.t2.copy(STORM).multiplyScalar(0.16 + day * 0.84), rain * 0.62); c[q].lerp(tmp, k); }
+    // one lamp in the sky: the sun, then the moon once the sun is under the hills
+    const up = S.up > 0.01, power = up ? m.sunI * smooth(0.01, 0.24, S.up) : 0.9 * smooth(0.01, -0.13, S.up); this.sunAt.set(...S.sun); this.moonAt.set(...S.moon); this.sunDir.copy(up ? this.sunAt : this.moonAt);
+    c.sunI = damp(first ? power : c.sunI, power * (1 - rain * 0.62), 2.2, dt); c.hemi = damp(c.hemi, (m.hemi * day + (this.low ? 1.1 : 0.82) * n) * (1 - rain * 0.12), 1.4, dt);
+    this.skyU.top.value.copy(c.top); this.skyU.mid.value.copy(c.mid); this.skyU.low.value.copy(c.low); this.skyU.t.value = t; this.skyU.cover.value = rain; this.skyU.glare.value.setRGB(1, 0.9 - dusk * 0.35, 0.7 - dusk * 0.5).multiplyScalar((1 - rain * 0.9) * smooth(-0.1, 0.05, S.up)); this.skyU.cloud.value.copy(WHITE).lerp(DUSK.low, dusk * 0.5).multiplyScalar(day * (1 - rain * 0.42) + n * 0.2);
+    const fog = this.scene.fog; fog.color.copy(c.fog); fog.near = 60 - rain * 26 - n * 8; fog.far = 260 - rain * 60 - n * 10;
+    this.sun.color.copy(c.sun); this.sun.intensity = c.sunI; this.hemi.intensity = c.hemi; this.hemi.color.copy(HEMI[0]).lerp(HEMI[1], n); this.hemi.groundColor.copy(HEMI[2]).lerp(HEMI[3], n);
+    this.lamp.position.set(focus.x, focus.y + 2.6, focus.z); this.lamp.intensity = n * 2.7 + rain * day * 0.35; this.scene.environmentIntensity = 0.95 - n * 0.15;
+    // the values every material shares
+    AIR.uNight.value = n; AIR.uWet.value = clock.wet; AIR.uTime.value = t; AIR.uKeep.value = 0.3 + n * 0.5 + rain * day * 0.12; AIR.uLight.value.copy(WHITE).lerp(this.t2.setRGB(0.3, 0.39, 0.62), n).lerp(this.t2.setRGB(1, 0.74, 0.55), dusk * 0.4 * day).multiplyScalar(1 - rain * 0.28);
+    const M = AIR.uMist.value, thick = 0.0005 + n * 0.0016 + dusk * 0.0016 + rain * 0.0046 + (zone === 'z6' ? n * 0.0022 : 0); M.x = damp(M.x, thick, 1.2, dt); M.y = first ? focus.y : damp(M.y, focus.y - 1, 1.5, dt); AIR.uSunD.value.copy(this.sunDir); AIR.uSunC.value.setRGB(0.5, 0.3, 0.1).multiplyScalar((0.35 * day + dusk) * (1 - rain * 0.8)).lerp(this.t2.setRGB(0.25, 0.35, 0.7), n * 0.6);
+    BEAM.uFog.value = damp(BEAM.uFog.value, n * 0.95 + dusk * 0.3 + rain * (0.25 + n * 0.55), 1.6, dt);
+    this.waterU.t.value = t; this.waterU.sky.value.copy(c.mid); this.waterU.glint.value.copy(c.sun).multiplyScalar(Math.min(1, c.sunI));
+    this.grassU.t.value = t; this.grassU.c.value.copy(focus); this.grassU.sunC.value.copy(c.sun).lerp(WHITE, n).multiply(AIR.uLight.value).multiplyScalar(0.74 + 0.38 * Math.min(1, c.sunI / 2.2));
     this.sky.position.copy(camera.position);
     // snap the shadow box to texels so edges do not crawl
     const g = 68 / this.sun.shadow.mapSize.x * 8, x = Math.round(focus.x / g) * g, z = Math.round(focus.z / g) * g;
     this.sun.target.position.set(x, focus.y, z);
     this.sun.position.set(x, focus.y, z).addScaledVector(this.sunDir, 80);
   }
+  t2 = new THREE.Color();
+
+  /** The gust that bends the grass here, read from the same moving map, so grass and capes sway together. */
+  gust(x, z, t) { const n = 128, d = this.noise.image.data, u = (((x * 0.012 + t * 0.035) % 1) + 1) % 1, v = (((z * 0.012 + t * 0.035) % 1) + 1) % 1; return (d[(Math.floor(v * n) * n + Math.floor(u * n)) * 4] / 255 - 0.45) * 1.5; }
 }

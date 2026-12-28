@@ -2,7 +2,9 @@
 import { THREE, dist2 } from '../world/util3d.js';
 import { World } from '../world/world.js';
 import { VFX } from '../world/vfx.js';
-import { ZONES, ENEMY_SPAWNS, PLACES, SPAWN, PATCHES, SIZE } from '../world/layout.js';
+import { EnvLight } from '../world/pbr.js';
+import { Post } from '../world/post.js';
+import { ZONES, ENEMY_SPAWNS, PLACES, SPAWN, PATCHES, SIZE, CITY } from '../world/layout.js';
 import { Player, OrbitCamera } from '../entities/player.js';
 import { Enemy } from '../entities/enemies.js';
 import { Boss } from '../entities/boss.js';
@@ -34,8 +36,8 @@ export class Game {
     this.data = data; this.input = input; this.time = 0; this.playing = false; this.onceKeys = new Set(); this.hazardState = {}; this.lastRx = {}; this.phHere = 7; this.zone = 'z1'; this.calm = 9;
     const r = this.renderer = new THREE.WebGLRenderer({ canvas: input.canvas, antialias: true, powerPreference: 'high-performance' }); r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFSoftShadowMap;
     this.scene = new THREE.Scene(); this.cam = new THREE.PerspectiveCamera(55, 1, 0.1, 900);
-    this.portraits = this.makePortraits();
-    this.world = new World(this.scene, data); this.vfx = this.world.vfx = new VFX(this.scene);
+    this.light = new EnvLight(r); this.post = new Post(r); this.portraits = this.makePortraits();
+    this.world = new World(this.scene, data); this.light.sky.material = this.world.env.sky.material; this.vfx = this.world.vfx = new VFX(this.scene);
     this.player = new Player(this.scene, this.world); this.camera = new OrbitCamera(this.cam, this.world);
     this.enemies = ENEMY_SPAWNS.map(([k, x, z, c]) => { const e = new Enemy(k, c, x, z, this.world); this.scene.add(e.root); return e; }); this.enemies.forEach((e, i) => { e.index = i; });
     this.boss = new Boss(this.scene, this.world, this.vfx);
@@ -58,8 +60,8 @@ export class Game {
 
   /* ---------- one-off images ---------- */
   makePortraits() {
-    const r = this.renderer, s = new THREE.Scene(), c = new THREE.PerspectiveCamera(26, 1, 0.1, 20); r.setPixelRatio(1); r.setSize(128, 128, false); s.add(new THREE.HemisphereLight('#ffffff', '#b9a88a', 2.2)); const d = new THREE.DirectionalLight('#fff3d6', 2.4); d.position.set(2, 3, 4); s.add(d);
-    return HEROES.map((h) => { const m = new HeroModel(h); s.add(m.root); s.background = new THREE.Color(h.main); const head = new THREE.Box3().setFromObject(m.root), y = Math.min(head.max.y, 1.9) - 0.62; c.position.set(0.45, y + 0.1, 2.9); c.lookAt(0, y, 0); r.render(s, c); const url = r.domElement.toDataURL('image/png'); s.remove(m.root); return url; });
+    const r = this.renderer, s = new THREE.Scene(), c = new THREE.PerspectiveCamera(26, 1, 0.1, 20); s.environment = this.light.make(true); r.setPixelRatio(1); r.setSize(128, 128, false); s.add(new THREE.HemisphereLight('#ffffff', '#b9a88a', 2.2)); const d = new THREE.DirectionalLight('#fff3d6', 2.4); d.position.set(2, 3, 4); s.add(d);
+    return HEROES.map((h) => { const m = new HeroModel(h); s.add(m.root); s.background = new THREE.Color(h.main); const head = new THREE.Box3().setFromObject(m.root), y = Math.min(head.max.y, 1.9) - 0.62; c.position.set(0.45, y + 0.1, 2.9); c.lookAt(0, y, 0); r.render(s, c); const url = r.domElement.toDataURL('image/png'); s.remove(m.root); m.dispose(); return url; });
   }
   makeMap() {
     const N = 400, c = document.createElement('canvas'); c.width = c.height = N; const x = c.getContext('2d'), im = x.createImageData(N, N), W = this.world, a = W.terrain.mesh.geometry.attributes.color, w = Math.sqrt(a.count), col = new THREE.Color();
@@ -67,14 +69,14 @@ export class Game {
       const wx = (i / N - 0.5) * SIZE, wz = (j / N - 0.5) * SIZE, h = W.heightAt(wx, wz), k = (Math.min(w - 1, Math.round((j / N) * (w - 1))) * w + Math.min(w - 1, Math.round((i / N) * (w - 1)))), sh = 1 + Math.max(-0.35, Math.min(0.3, (h - W.heightAt(wx + 2, wz + 2)) * 0.16)), o = (j * N + i) * 4;
       col.setRGB(a.getX(k), a.getY(k), a.getZ(k)); let { r, g, b } = col.convertLinearToSRGB(); if (W.waterAt(wx, wz) || h < -0.4) [r, g, b] = [0.33, 0.7, 0.86]; im.data[o] = r * 255 * sh; im.data[o + 1] = g * 255 * sh; im.data[o + 2] = b * 255 * sh; im.data[o + 3] = 255;
     }
-    x.putImageData(im, 0, 0); return c;
+    x.putImageData(im, 0, 0); const at = (v) => (v / SIZE + 0.5) * N; x.lineWidth = 0.8; x.strokeStyle = '#2c3a44'; for (const b of W.city.plots) { x.fillStyle = b.color; x.beginPath(); b.plan.forEach(([px, pz], i) => x[i ? 'lineTo' : 'moveTo'](at(b.x + px), at(b.z + pz))); x.closePath(); x.fill(); x.stroke(); } return c;
   }
 
   /* ---------- settings and save ---------- */
   applySettings() {
-    const s = this.progress.s.settings; sound.setOn(s.sound); sound.setMusic(s.music); this.input.sens = s.sens; this.input.invert = s.invert; const q = s.quality === 'auto' ? this.tier ?? 2 : +s.quality; this.setQuality(q);
+    const s = this.progress.s.settings; sound.setOn(s.sound); sound.setMusic(s.music); this.input.sens = s.sens; this.input.invert = s.invert; const q = s.quality === 'auto' ? this.tier ?? (matchMedia('(pointer: coarse)').matches ? 1 : 2) : +s.quality; this.setQuality(q); Object.assign(this.world.env.clock, { time: s.time, weather: s.weather });
   }
-  setQuality(q) { if (this.q === q) return; this.q = q; this.world.env.setQuality(q); this.pr = Math.min(devicePixelRatio || 1, [0.8, 1.15, 1.75][q]); this.resize(); }
+  setQuality(q) { if (this.q === q) return; this.q = q; this.world.setQuality(q, this.post.ok); this.post.setQuality(q); this.pr = Math.min(devicePixelRatio || 1, [0.8, 1.15, 1.75][q]); this.resize(); }
   resize() { const w = innerWidth, h = innerHeight; this.renderer.setPixelRatio(this.pr || 1); this.renderer.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); this.vfx?.setHeight(h * (this.pr || 1)); if (this.labels) { this.labels.w = w; this.labels.h = h; } }
   /** Puts the saved state back into the world. */
   afterLoad(first) {
@@ -108,7 +110,7 @@ export class Game {
     bus.on('quest_done', ({ q }) => { if (!this.playing) return; sound.play('unlock'); this.hud.banner(T('quest.done'), `${q.subtopic} ${L(q.title)}`); this.addEnergy(50); });
     bus.on('hydrated', ({ by }) => { if (by === 'spring' && this.once('spring')) this.hud.say(T('lili.spring'), { time: 7 }); });
     bus.on('swap', () => { this.hud.stance(); const i = this.player.active; if (this.once(`hero${i}`) && Object.keys(this.progress.s.codex).length < 12) this.hud.say(T(`lili.hero${i}`), { time: 7 }); });
-    bus.on('lang', () => { this.progress.s.settings.lang = lang.cur; if (this.hud) this.hud.sayT = 0; });
+    bus.on('lang', () => { this.progress.s.settings.lang = lang.cur; this.world.city.relabel(); if (this.hud) this.hud.sayT = 0; });
     addEventListener('pagehide', () => this.progress.save()); document.addEventListener('visibilitychange', () => { if (document.hidden) this.progress.save(); });
     document.addEventListener('pointerlockchange', () => { if (document.pointerLockElement) { if (this.ui.open || this.debugOpen || !this.playing) this.input.unlock(); return; } if (!document.pointerLockElement && this.playing && !this.ui.open && !this.debugOpen) this.ui.show('settings'); });
     addEventListener('keydown', (e) => { if (e.code === 'Backquote' && this.playing && !e.target.closest('input')) { e.preventDefault(); this.toggleDebug(); } });
@@ -129,7 +131,7 @@ export class Game {
   }
   toTitle() { this.coop.leave(); this.playing = false; this.qaFight.leave(); this.progress.save(); this.input.enabled = false; this.input.unlock(); $('#hud').hidden = true; $('#touch').hidden = true; this.labels.clear(); this.showTitle?.(); this.heroesOnShow(true); }
   heroesOnShow(v) { this.show = v; const at = [[-2.7, 0], [-0.95, 0.9], [0.95, 0.9], [2.7, 0]]; this.player.models.forEach((m, i) => { m.root.visible = v || i === this.player.active; if (v) { const x = 3.4 + at[i][0], z = 127 - at[i][1]; m.root.position.set(x, this.world.heightAt(x, z), z); m.root.rotation.y = -0.12 * (i - 1.5) - 0.1; } }); }
-  travel(z, quiet) { const w = ZONES.find((x) => x.id === z).waypoint; if (this.fight && z !== 'z5') this.qaFight.leave(); this.player.teleport(w[0] + 1.6, w[1] + 1.8); const [cx, cz] = z === 'z1' ? [0, 100] : z === 'z2' ? PLACES.bench : z === 'z3' ? PLACES.forge : z === 'z4' ? PLACES.ores : PLACES.arena; this.camera.yaw = Math.atan2(this.player.pos.x - cx, this.player.pos.z - cz); this.camera.pitch = 0.2; this.camera.first = true; this.player.yaw = this.camera.yaw + Math.PI; this.heal(100); if (!quiet) sound.play('unlock'); this.vfx.play('ions', { x: this.player.pos.x, y: this.player.pos.y + 1, z: this.player.pos.z }, '#8ff0e0'); }
+  travel(z, quiet) { const w = ZONES.find((x) => x.id === z).waypoint; if (this.fight && z !== 'z5') this.qaFight.leave(); this.player.teleport(w[0] + 1.6, w[1] + 1.8); const [cx, cz] = z === 'z1' ? [0, 100] : z === 'z2' ? PLACES.bench : z === 'z3' ? PLACES.forge : z === 'z4' ? PLACES.ores : z === 'z6' ? [CITY.x, CITY.z] : PLACES.arena; this.camera.yaw = Math.atan2(this.player.pos.x - cx, this.player.pos.z - cz); this.camera.pitch = 0.2; this.camera.first = true; this.player.yaw = this.camera.yaw + Math.PI; this.heal(100); if (!quiet) sound.play('unlock'); this.vfx.play('ions', { x: this.player.pos.x, y: this.player.pos.y + 1, z: this.player.pos.z }, '#8ff0e0'); }
 
   swap(i) { if (this.player.swap(i)) this.vfx.play('ions', { x: this.player.pos.x, y: this.player.pos.y + 1, z: this.player.pos.z }, HEROES[i].main); }
   /** Where the current quest step is, for the minimap and the world marker. */
@@ -171,8 +173,13 @@ export class Game {
   /* ---------- the loop ---------- */
   frame(now) {
     const raw = Math.min(0.25, (now - (this.lastT || now)) / 1000); this.lastT = now; const dt = Math.min(0.05, raw); this.perf(raw);
-    if (!this.playing) this.idle(dt); else if (!this.ui.open || this.coop.on) this.play(dt); else { this.world.env.update(dt * 0.3, this.time, this.player.pos, this.cam, this.zone); }
-    this.renderer.render(this.scene, this.cam); this.input.endFrame();
+    if (!this.playing) this.idle(dt); else if (!this.ui.open || this.coop.on) this.play(dt); else { const w = this.world, p = this.player.pos; w.env.update(dt * 0.3, this.time, p, this.cam, this.zone); w.rain.update(dt, w.env.clock.rain, this.cam, 0); }
+    this.draw(dt); this.input.endFrame();
+  }
+  /** Reflections first, then the puddles' mirror image, then the picture itself. */
+  draw(dt) {
+    const { env, city } = this.world, n = env.night, town = this.playing && this.zone === 'z6' && n > 0.35; this.light.town.visible = town; this.light.update(dt, this.scene, `${Math.round(n * 6)},${Math.round(env.clock.rain * 2)},${town}`, n, this.q ? 2.5 : 8);
+    city.reflect(this.renderer, this.scene, this.cam, innerHeight * (this.pr || 1)); this.post.render(this.scene, this.cam, n);
   }
   idle(dt) {
     this.time += dt; const a = Math.sin(this.time * 0.09) * 0.09, x = 3.2, z = 126.6, y = this.world.heightAt(x, z) + 1.25, wide = innerWidth / innerHeight, side = wide > 1.15 ? 2.4 : 0, d = wide > 1.15 ? 8.6 : 13;
@@ -180,7 +187,7 @@ export class Game {
     const f = { x, y, z }; this.world.env.update(dt, this.time, f, this.cam, 'z1'); this.world.update(dt, this.time, f, this.vfx); this.vfx.update(dt);
   }
   play(dt) {
-    this.time += dt; const I = this.input, p = this.player, C = this.combat, g = this; this.progress.s.play += dt; this.calm += dt;
+    this.time += dt; const I = this.input, p = this.player, C = this.combat, g = this; this.world.env.clock.shared = this.coop.on; this.progress.s.play += dt; this.calm += dt;
     if (I.enabled && !this.dead) {
       if (I.hit('KeyT')) this.quick.toggle(); if (!this.quick.keys(I)) for (let i = 0; i < 4; i++) if (I.hit(`Digit${i + 1}`)) this.swap(i);
       if (I.hit('KeyR')) this.cycleStance(); if (I.down('Attack') || I.hit('Attack')) C.normal(); this.skillKey(I, C, p); if (I.hit('KeyQ')) C.burst();
@@ -188,10 +195,12 @@ export class Game {
       if (this.ui.open) return;
     }
     const reading = this.ui.open; p.update(dt, I, this.camera.yaw, this.dead || reading); this.camera.update(dt, I, p, reading); p.model.root.visible = this.camera.cur > 1.25 && !(p.inv > 0.6 && Math.floor(this.time * 14) % 2);
+    const ions = p.hero.role === 'hydro' || p.hero.role === 'heat' || p.hydration >= 1; p.model.tint(C.color(), ions ? 1 : 0.12);
     C.update(dt); this.world.env.update(dt, this.time, p.pos, this.cam, this.zone); this.world.update(dt, this.time, p.pos, this.vfx); this.stations.update(dt);
     // ground pH and damage
     this.phHere = this.world.phAt(p.pos.x, p.pos.z); const burn = p.grounded && (this.phHere < 3.5 || this.phHere > 10.5); if (burn && !reading) { this.calm = 0; const deep = this.phHere < 1.5 || this.phHere > 12.6; p.hp -= (deep ? 6 : 2.2) * dt; if (this.once(this.phHere < 7 ? 'burnA' : 'burnB')) this.hud.say(chem(T(this.phHere < 7 ? 'lili.acidSoil' : 'lili.alkaliSoil')), { time: 6 }); if (p.hp <= 0 && !this.dead) this.down(); } else if (this.calm > 5) this.heal(5 * dt);
-    const z = this.world.zoneAt(p.pos.x, p.pos.z); if (z !== this.zone) { this.zone = z; if (!this.fight) this.hud.banner(T(`zone.${z}`), T(`zone.${z}.sub`)); }
+    const z = this.world.zoneAt(p.pos.x, p.pos.z); if (z !== this.zone) { this.zone = z; if (!this.fight) this.hud.banner(T(`zone.${z}`), T(`zone.${z}.sub`)); if (z === 'z6' && this.once('city')) this.hud.say(chem(T('lili.city')), { time: 9 }); }
+    if (p.rained && this.once('rain')) this.hud.say(T('lili.rain'), { time: 7 });
     // enemies
     const co = this.coop, away = co.guest, prey = co.targets(), bite = (x, who) => co.bite(x, who); co.update(dt);
     for (const e of this.enemies) {
@@ -203,7 +212,7 @@ export class Game {
     for (const c of this.world.crystals) if (!c.on && c.back < this.time) { c.on = true; c.model.root.visible = true; }
     // nearest thing to use
     let best = null, bd = 9; for (const it of this.world.interact) if (it.on && Math.abs(it.y - p.pos.y) < 4) { const d = dist2(it.x, it.z, p.pos.x, p.pos.z) - it.r; if (d < 0 && d < bd) { bd = d; best = it; } } this.near = best;
-    this.mark(); this.vfx.update(dt); this.labels.update(dt); this.hud.update(dt); sound.tick(this.zone, !!this.fight);
+    this.mark(); this.vfx.update(dt); this.labels.update(dt); this.hud.update(dt); sound.tick(this.zone, !!this.fight); sound.rain(this.world.env.clock.rain);
     this.saveT = (this.saveT || 0) + dt; if (this.saveT > 12) { this.saveT = 0; this.progress.save(); }
   }
   codexTab() { return this.lastEntry ? this.codex.byId[this.lastEntry].subs[0] : null; }

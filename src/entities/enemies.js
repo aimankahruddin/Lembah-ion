@@ -1,8 +1,9 @@
-import { THREE, Geo, outlineMaterial, toon, damp, glow, dist2 } from '../world/util3d.js';
+import { THREE, Geo, outlineMaterial, toon, chemMat, damp, glow, dist2 } from '../world/util3d.js';
+import { pbrMat, MET, SAT } from '../world/pbr.js';
 import { makeTarget } from '../chem/engine.js';
 import { formulaText } from '../ui/format.js';
 
-const ink = outlineMaterial(0.022);
+const ink = outlineMaterial(0.022), jelly = (opacity) => { const m = toon({ transparent: true, opacity }); m.userData.keep = 1; return m; };
 const SOLID = { Mg: ['#d9dee3', '#aab3bd'], Zn: ['#a9b4c2', '#76828f'], Fe: ['#7d7f86', '#54565e'], Cu: ['#d07a45', '#9c4f27'], CuO: ['#2b2b30', '#17171b'], CaCO3: ['#f1ede2', '#d5cdb8'], CuCO3: ['#4ba877', '#2f7f59'], ZnCO3: ['#eef1f3', '#cfd6db'] };
 const ION = { Cu: '#2f86e0', Fe2: '#a7d99a', Fe3: '#b9752c', Zn: '#dfeaf0' };
 
@@ -13,27 +14,27 @@ const BUILD = {
     const g = new Geo().ball(0.62, '#e9d7a4', { p: [0, 0.48, 0], s: [1, 0.82, 1] }, 18);
     for (let i = 0; i < 9; i++) { const a = i * 0.7; g.ico(0.2, i % 2 ? '#cdb67c' : '#f3e6bf', { p: [Math.cos(a) * 0.46, 0.72 + (i % 3) * 0.1, Math.sin(a) * 0.46 - 0.06], r: [a, a, 0] }); }
     eyes(g, 0.5, 0.585);
-    return { body: g.mesh({ outline: ink }), h: 1.25 };
+    return { body: g.mesh({ outline: ink, mat: chemMat }), h: 1.25 };
   },
   ionSlime(core) {
-    const c = ION[core], m = new Geo().ball(0.6, c, { p: [0, 0.48, 0], s: [1, 0.84, 1] }, 20).mesh({ outline: ink, mat: toon({ transparent: true, opacity: 0.86 }) });
+    const c = ION[core], m = new Geo().ball(0.6, c, { p: [0, 0.48, 0], s: [1, 0.84, 1] }, 20).mesh({ outline: ink, mat: jelly(0.86) });
     m.add(eyes(new Geo(), 0.52, 0.565).ball(0.16, '#ffffff', { p: [0, 0.4, 0] }, 10).cone(0.16, 0.3, c, { p: [0, 1.05, 0] }).mesh());
     return { body: m, h: 1.3 };
   },
-  beetle(core) {
+  beetle(core) { // real metal: polished wing cases, brushed legs
     const [a, b] = SOLID[core], g = new Geo();
-    g.ball(0.62, a, { p: [0, 0.52, -0.08], s: [1, 0.72, 1.15] }, 16).box(0.05, 0.1, 1.2, b, { p: [0, 0.93, -0.12] }).ball(0.32, b, { p: [0, 0.42, 0.66] }, 12);
+    g.as(MET).ball(0.62, a, { p: [0, 0.52, -0.08], s: [1, 0.72, 1.15] }, 24).as(SAT).box(0.05, 0.1, 1.2, b, { p: [0, 0.93, -0.12] }).ball(0.32, b, { p: [0, 0.42, 0.66] }, 12);
     for (let i = 0; i < 3; i++) for (const s of [-1, 1]) g.cap(0.06, 0.4, b, { p: [s * 0.68, 0.22, -0.4 + i * 0.42], r: [0, 0, s * 0.95] });
     for (const s of [-1, 1]) g.cone(0.08, 0.42, a, { p: [s * 0.16, 0.42, 1.02], r: [1.5, 0, s * 0.35] }, 6).cyl(0.13, 0.13, 0.05, b, { p: [s * 0.3, 0.86, 0.1], r: [0.2, 0, -s * 0.4] }, 6);
-    eyes(g, 0.55, 0.93, 0.85, 0.14, '#ffdc5a');
-    return { body: g.mesh({ outline: ink }), h: 1.35 };
+    eyes(g.as([0.3, 0, 0]), 0.55, 0.93, 0.85, 0.14, '#ffdc5a');
+    return { body: g.mesh({ outline: ink, mat: pbrMat({ keep: 0.6 }) }), h: 1.35, own: true };
   },
   carbonate(core) {
     const [a, b] = SOLID[core], g = new Geo();
     g.ico(0.78, a, { p: [0, 1.35, 0], s: [1.1, 0.95, 0.85] }, 1).ico(0.42, b, { p: [0, 2.2, 0.08] }, 1).ico(0.5, b, { p: [0, 0.68, 0] }, 0);
     for (const s of [-1, 1]) g.ico(0.42, b, { p: [s * 1.02, 1.62, 0] }).ico(0.5, a, { p: [s * 1.2, 0.86, 0.12], s: [0.85, 1.1, 0.85] }, 1).ico(0.34, a, { p: [s * 0.4, 0.28, 0.04], s: [1, 0.9, 1.2] });
     eyes(g, 2.24, 0.42, 0.95, 0.15, '#ffb84a');
-    return { body: g.mesh({ outline: ink }), h: 2.9 };
+    return { body: g.mesh({ outline: ink, mat: chemMat }), h: 2.9 };
   },
   wisp() {
     const m = new Geo().ball(0.42, '#efeaff', { p: [0, 1.05, 0] }, 16).cone(0.38, 0.75, '#d6cdf6', { p: [0, 0.62, 0], r: [Math.PI, 0, 0] }).cone(0.12, 0.4, '#efeaff', { p: [0, 1.55, 0] }).mesh({ outline: ink, mat: toon({ transparent: true, opacity: 0.9 }) });
@@ -48,7 +49,7 @@ export class Enemy {
   constructor(kind, core, x, z, world) {
     this.kind = kind; this.core = core; this.world = world; this.home = [x, z];
     this.root = new THREE.Group();
-    const b = BUILD[kind](core); this.body = b.body; this.h = b.h; this.root.add(this.body);
+    const b = BUILD[kind](core); this.body = b.body; this.h = b.h; this.root.add(this.body); if (b.own) this._own = this.body.material;
     this.pos = this.root.position; this.pos.set(x, world.heightAt(x, z), z);
     Object.assign(this, STATS[kind]); this.maxHp = this.hp; this.radius = kind === 'carbonate' ? 1.1 : 0.7;
     this.t = Math.random() * 9; this.state = 'idle'; this.cool = 0; this.snare = 0; this.flash = 0; this.dots = []; this.dead = false; this.yaw = Math.random() * 6; this.seen = false;
@@ -130,7 +131,7 @@ export class Enemy {
   }
   freeze(sec, hex) {
     this.snare = sec;
-    if (!this.crust) { const g = new Geo(); for (let i = 0; i < 12; i++) { const a = i * 0.55; g.ico(0.22 + (i % 3) * 0.08, '#ffffff', { p: [Math.cos(a) * (this.radius + 0.05), 0.12 + (i % 2) * 0.22, Math.sin(a) * (this.radius + 0.05)] }); } this.crust = g.mesh({ mat: toon() }); this.root.add(this.crust); }
+    if (!this.crust) { const g = new Geo(); for (let i = 0; i < 12; i++) { const a = i * 0.55; g.ico(0.22 + (i % 3) * 0.08, '#ffffff', { p: [Math.cos(a) * (this.radius + 0.05), 0.12 + (i % 2) * 0.22, Math.sin(a) * (this.radius + 0.05)] }); } this.crust = g.mesh({ mat: jelly(1) }); this.root.add(this.crust); }
     this.crust.material.color.set(hex);
   }
 }

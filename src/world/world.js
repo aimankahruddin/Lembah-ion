@@ -3,11 +3,14 @@ import { THREE, clamp, dist2, smooth, lerp } from './util3d.js';
 import { Terrain } from './terrain.js';
 import { Environment } from './environment.js';
 import * as P from './props.js';
+import { City } from './city.js';
+import { Rain } from './rain.js';
 import { ZONES, LAKE, POND, PATCHES, PLACES, VENTS, CRYSTALS, ORES, WATER_Y, ENEMY_SPAWNS } from './layout.js';
 import { makeTarget } from '../chem/engine.js';
 import { indicatorBand } from '../chem/calc.js';
 import { saltColour } from '../chem/solubility.js';
 import { formulaText } from '../ui/format.js';
+import { AROUND } from '../entities/cape.js';
 
 export const HAZARD_LOOK = { acid: ['#b33a24', '#ef9a2c'], alkali: ['#5b46b8', '#b9aaf2'], neutral: ['#3f9fb0', '#8fe0d6'] };
 const FULL_GAS = 18;
@@ -19,10 +22,17 @@ export class World {
     this.env = new Environment(scene, this.terrain);
     this.colliders = this.env.colliders; this.anim = []; this.interact = []; this.targets = []; this.hazards = {}; this.patchPH = {};
     this._cells = null;
-    this._props();
-    this._index();
+    this._props(); this.city = new City(this, data, this.env); this.rain = new Rain(scene, this.terrain.heightTex);
+    this._index(); this._around();
   }
   heightAt(x, z) { return this.terrain.heightAt(x, z); }
+  /** What capes feel here: the same gusts as the grass, and whatever is solid next to them. */
+  _around() {
+    let foot = 0; const out = []; this.time = 0;
+    AROUND.wind = (x, y, z, o) => { const s = this.env.clock.storm, g = 0.5 + this.env.gust(x, z, this.time) * (2.6 + s * 2), k = g * (1 + Math.max(0, y - this.heightAt(x, z)) * 0.03); o[0] = k * 1.6; o[1] = g * 0.12; o[2] = k * 0.8; };
+    AROUND.posts = (x, y, z) => { foot = y; out.length = 0; for (const c of this._near(x, z)) if (!c.off && c.y0 < y + 1.2 && c.top > y + 0.1 && Math.hypot(x - c.x, z - c.z) < c.r + 2) out.push(c.x, c.z, c.r, c.top); return out; };
+    AROUND.ground = (x, z) => this.groundAt(x, z, foot + 0.4);
+  }
 
   /* ---------- collision: a coarse grid over circle colliders ---------- */
   _index() { this._cells = new Map(); for (const c of this.colliders) for (let i = Math.floor((c.x - c.r) / 8); i <= Math.floor((c.x + c.r) / 8); i++) for (let j = Math.floor((c.z - c.r) / 8); j <= Math.floor((c.z + c.r) / 8); j++) { const k = i * 1000 + j; (this._cells.get(k) || this._cells.set(k, []).get(k)).push(c); } }
@@ -110,6 +120,8 @@ export class World {
     this.use('arena', ax, az + 20, 5, 'use.arena', { kind: 'arena' });
   }
 
+  setQuality(q, half) { this.env.setQuality(q); this.city.setQuality(q, half); this.rain.setQuality(q); }
+
   setHazard(id, state, pH) {
     const h = this.hazards[id]; h.state = state; h.pH = pH; h.model.setColors(...HAZARD_LOOK[state]);
     this.terrain.paint(h.x, h.z, h.r + 6, { acid: '#b5573a', alkali: '#a79ae0', neutral: '#79b24a' }[state], 0.7);
@@ -123,7 +135,7 @@ export class World {
   }
 
   update(dt, t, focus, vfx) {
-    for (const a of this.anim) a.update(dt, t);
+    this.time = t; AROUND.wet = this.env.clock.wet; for (const a of this.anim) a.update(dt, t);
     this._drip = (this._drip || 0) - dt;
     if (this._drip <= 0 && dist2(focus.x, focus.z, 0, 50) < 70) { this._drip = 0.09; vfx.emit('soft', { x: this.spring.x, y: 0.25, z: this.spring.z }, 2, { color: '#ffffff', speed: 1.8, up: 1.6, g: -2, s0: 0.5, s1: 1.1, a: 0.55, life: 0.9, spread: 1.1 }); }
     for (const o of this.ores) {
@@ -134,6 +146,7 @@ export class World {
       if (o.gasT > 0) { o.gasT -= dt; o.puff = (o.puff || 0) - dt; if (o.puff <= 0) { o.puff = 0.32; const p = { x: o.pos.x, y: o.pos.y + 2.4, z: o.pos.z }; if (o.gases.includes('NO2')) vfx.emit('soft', p, 2, { color: ['#a4521d', '#c06a28'], speed: 0.8, up: 1.3, g: 0.3, s0: 0.6, s1: 2.1, a: 0.55, life: 2 }); else if (o.gases.length) vfx.emit('bubble', p, 2, { color: '#ffffff', speed: 0.6, up: 1.3, g: 0.4, s0: 0.24, s1: 0.5, life: 1.8 }); } if (o.gasT <= 0) o.use.on = false; }
       if (o.t > 34) { o.state = 'cold'; o.vanish = false; o.model.ore.scale.setScalar(1); o.model.setColor(o.hex); this.targets.find((x) => x.ore === o).chem = makeTarget({ solid: o.salt }); }
     }
+    this.city.update(dt, t, this.env.cam, this.env.clock, this.env.cur.mid); this.rain.update(dt, this.env.clock.rain, this.env.cam, this.env.gust(focus.x, focus.z, t));
     const GC = { SO2: '#f2f4ec', Cl2: '#c9e06a', H2: '#ffffff', NH3: '#e8e2ff', HCl: '#f6f3ee', CO2: '#ffffff', O2: '#ffffff', NO2: '#a4521d' };
     for (const v of this.vents) { v.t -= dt; if (v.t <= 0 && dist2(focus.x, focus.z, v.x, v.z) < 60) { v.t = 0.28; const col = ['Cl2', 'NO2'].includes(v.gas); vfx.emit(col ? 'soft' : 'bubble', { x: v.x, y: v.y, z: v.z }, 2, { color: GC[v.gas], speed: 0.7, up: 2.2, g: 0.3, s0: 0.45, s1: 1.4, a: col ? 0.6 : 0.85, life: 2, spread: 0.35 }); } }
   }
